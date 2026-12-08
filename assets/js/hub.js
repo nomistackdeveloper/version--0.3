@@ -1,6 +1,6 @@
 /* ==========================================================================
    OryoHub Hub Controller (assets/js/hub.js)
-   Handles search, category filtering, and dynamic tool card rendering.
+   Handles search, category filtering, ARIA tab states, and tool card rendering.
    ========================================================================== */
 
 (function () {
@@ -69,6 +69,10 @@
                 return '<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>';
             case "table":
                 return '<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 3v18"></path><path d="M15 3v18"></path></svg>';
+            case "file-user":
+                return '<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><circle cx="12" cy="13" r="2"></circle><path d="M15 18a3 3 0 0 0-6 0"></path></svg>';
+            case "wand-2":
+                return '<svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 4-1 1 4 4 1-1a2.12 2.12 0 1 0-3-3Z"></path><path d="m13 6-9.5 9.5a2.12 2.12 0 1 0 3 3L16 9"></path></svg>';
             case "image":
             case "image-down":
             case "file-image":
@@ -169,9 +173,21 @@
 
     function filterCategory(cat) {
         currentCategory = cat || "all";
+        let activeTabId = "tab-all";
+
         document.querySelectorAll(".cat-btn").forEach((btn) => {
-            btn.classList.toggle("active", btn.dataset.cat === currentCategory);
+            const isSelected = btn.dataset.cat === currentCategory;
+            btn.classList.toggle("active", isSelected);
+            btn.setAttribute("aria-selected", String(isSelected));
+            if (isSelected && btn.id) {
+                activeTabId = btn.id;
+            }
         });
+
+        if (toolsGrid) {
+            toolsGrid.setAttribute("aria-labelledby", activeTabId);
+        }
+
         renderTools();
     }
 
