@@ -1,0 +1,44 @@
+{
+  "name": "OryoHub – Free Online Web Tools",
+  "short_name": "OryoHub",
+  "description": "18+ free online calculators, converters, generators, and checkers in one fast browser hub.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "categories": [
+    "utilities",
+    "productivity",
+    "finance"
+  ],
+  "icons": [
+    {
+      "src": "/assets/images/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "BMI Calculator",
+      "short_name": "BMI",
+      "url": "/tools/bmi-calculator/",
+      "description": "Calculate Body Mass Index instantly"
+    },
+    {
+      "name": "Image to PDF",
+      "short_name": "Img to PDF",
+      "url": "/tools/image-to-pdf/",
+      "description": "Convert images into a PDF file"
+    },
+    {
+      "name": "QR Code Generator",
+      "short_name": "QR Code",
+      "url": "/tools/qr-code-generator/",
+      "description": "Generate downloadable QR codes"
+    }
+  ]
+}

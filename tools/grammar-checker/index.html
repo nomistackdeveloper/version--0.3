@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grammar Checker — OryoHub</title>
+  <meta name="description" content="Check grammar, punctuation, capitalization, spacing, and repeated words locally in your browser on OryoHub." />
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Sticky OryoHub Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand + Home Link -->
+      <a href="https://oryohub.com" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform">
+          <img
+            src="../../assets/images/icon.svg"
+            alt="OryoHub Logo"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg style="display:none" class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="oryoGradGram" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="22" stroke="url(#oryoGradGram)" stroke-width="7" stroke-linecap="round" stroke-dasharray="95 35"/>
+            <path d="M16 40C20 22 44 16 54 26" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 bg-clip-text text-transparent">OryoHub</span>
+          <span class="hidden sm:inline-block text-xs font-medium text-slate-400 dark:text-slate-500 ml-1.5">/ Grammar Checker</span>
+        </div>
+      </a>
+
+      <!-- Right Navigation & Theme Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="sampleBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+        >
+          Try Sample
+        </button>
+
+        <a
+          href="https://oryohub.com"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span class="hidden sm:inline">All Tools</span>
+        </a>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle dark or light theme"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <!-- Title Header -->
+    <div>
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 border border-blue-200/70 dark:border-blue-800/60 mb-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+        Writing &amp; Editing Utility
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        Grammar Checker
+      </h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        Spot grammar, punctuation, capitalization, spacing, and repeated-word issues in real time and apply quick fixes.
+      </p>
+    </div>
+
+    <!-- Stats Row -->
+    <section aria-label="Text statistics" class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Issues Found</span>
+        <span id="issuesCountDisplay" class="block text-2xl sm:text-3xl font-extrabold font-mono text-amber-600 dark:text-amber-400 mt-1">0</span>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Words</span>
+        <span id="wordsCountDisplay" class="block text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white mt-1">0</span>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Sentences</span>
+        <span id="sentencesCountDisplay" class="block text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white mt-1">0</span>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Read Time</span>
+        <span id="readTimeDisplay" class="block text-2xl sm:text-3xl font-extrabold font-mono text-blue-600 dark:text-sky-400 mt-1">0m</span>
+      </div>
+    </section>
+
+    <!-- 2-Column Workspace: Editor Left (7 cols), Suggestions Right (5 cols) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Editor Panel -->
+      <section aria-label="Text editor" class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3.5">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">Your Draft</h2>
+          <div class="flex items-center gap-2">
+            <button
+              id="autoFixAllBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:opacity-95 text-white shadow-xs transition-all cursor-pointer"
+            >
+              Auto-Fix All
+            </button>
+            <button
+              id="copyTextBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+            >
+              <span id="copyTextLabel">Copy Text</span>
+            </button>
+            <button
+              id="clearTextBtn"
+              type="button"
+              class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <textarea
+          id="editorTextarea"
+          rows="13"
+          placeholder="Type or paste your paragraph, essay, email, or caption here..."
+          class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-4 text-sm leading-relaxed text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        ></textarea>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 font-mono">
+          <span id="charsCountLabel">0 characters</span>
+          <span>100% local check</span>
+        </div>
+      </section>
+
+      <!-- Suggestions & Fixes Panel -->
+      <section aria-label="Grammar suggestions" class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">Suggestions &amp; Fixes</h2>
+          <span id="badgeCountLabel" class="text-xs font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">0 items</span>
+        </div>
+
+        <div id="issuesList" class="space-y-3 max-h-[430px] overflow-y-auto pr-1">
+          <div class="rounded-xl p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Start typing or click <strong>Try Sample</strong> to check grammar, punctuation, and spacing.
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- OryoHub Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span>Part of</span>
+        <a href="https://oryohub.com" class="font-semibold text-blue-600 dark:text-sky-400 hover:underline">OryoHub.com</a>
+        <span>• Free Browser Utilities</span>
+      </div>
+      <span>Runs locally in your browser — no external API required.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SAMPLE_TEXT =
+        'this is a sample draft for testing. i think it have a few small mistakes   and repeated repeated words. ' +
+        'make sure to check spacing before commas , and end your sentences properly';
+
+      const el = {
+        html: document.documentElement,
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        sampleBtn: document.getElementById('sampleBtn'),
+
+        issuesCountDisplay: document.getElementById('issuesCountDisplay'),
+        wordsCountDisplay: document.getElementById('wordsCountDisplay'),
+        sentencesCountDisplay: document.getElementById('sentencesCountDisplay'),
+        readTimeDisplay: document.getElementById('readTimeDisplay'),
+        charsCountLabel: document.getElementById('charsCountLabel'),
+
+        autoFixAllBtn: document.getElementById('autoFixAllBtn'),
+        copyTextBtn: document.getElementById('copyTextBtn'),
+        copyTextLabel: document.getElementById('copyTextLabel'),
+        clearTextBtn: document.getElementById('clearTextBtn'),
+        editorTextarea: document.getElementById('editorTextarea'),
+
+        badgeCountLabel: document.getElementById('badgeCountLabel'),
+        issuesList: document.getElementById('issuesList')
+      };
+
+      let currentIssues = [];
+
+      function initTheme() {
+        try {
+          const saved = localStorage.getItem('oryohub_theme');
+          if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            el.html.classList.add('dark');
+          }
+        } catch (_) {}
+      }
+
+      function toggleTheme() {
+        const isDark = el.html.classList.toggle('dark');
+        try {
+          localStorage.setItem('oryohub_theme', isDark ? 'dark' : 'light');
+        } catch (_) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function updateStats(text) {
+        const trimmed = text.trim();
+        const words = trimmed ? trimmed.split(/\s+/).filter(Boolean) : [];
+        const sentences = trimmed ? trimmed.split(/[.!?]+/).filter((s) => s.trim().length > 0) : [];
+        const readMinutes = words.length === 0 ? 0 : Math.max(1, Math.ceil(words.length / 200));
+
+        el.wordsCountDisplay.textContent = words.length.toLocaleString();
+        el.sentencesCountDisplay.textContent = sentences.length.toLocaleString();
+        el.readTimeDisplay.textContent = `${readMinutes}m`;
+        el.charsCountLabel.textContent = `${text.length.toLocaleString()} ${text.length === 1 ? 'character' : 'characters'}`;
+      }
+
+      function findIssues(text) {
+        const issues = [];
+        if (!text.trim()) return issues;
+
+        // 1. Multiple consecutive spaces
+        const multiSpaceMatch = text.match(/[^\S\r\n]{2,}/);
+        if (multiSpaceMatch) {
+          issues.push({
+            id: 'multi-space',
+            type: 'Spacing',
+            badgeColor: 'bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400',
+            message: 'Multiple consecutive spaces detected.',
+            suggestion: 'Collapse extra spaces into a single space.',
+            apply: (src) => src.replace(/([^\S\r\n]){2,}/g, '$1')
+          });
+        }
+
+        // 2. Space before punctuation (, . ! ? ; :)
+        if (/\s+[,.!?;:]/.test(text)) {
+          issues.push({
+            id: 'space-before-punct',
+            type: 'Punctuation',
+            badgeColor: 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400',
+            message: 'Extra space found before punctuation mark.',
+            suggestion: 'Remove space before punctuation.',
+            apply: (src) => src.replace(/\s+([,.!?;:])/g, '$1')
+          });
+        }
+
+        // 3. Lowercase standalone "i"
+        if (/(^|[^A-Za-z'])i([^A-Za-z']|$)/.test(text)) {
+          issues.push({
+            id: 'lowercase-i',
+            type: 'Capitalization',
+            badgeColor: 'bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400',
+            message: 'Standalone pronoun "i" should be capitalized as "I".',
+            suggestion: 'Replace standalone "i" with "I".',
+            apply: (src) => src.replace(/(^|[^A-Za-z'])i(?=[^A-Za-z']|$)/g, '$1I')
+          });
+        }
+
+        // 4. Sentence start capitalization
+        if (/(^|[.!?]\s+)([a-z])/.test(text)) {
+          issues.push({
+            id: 'sentence-cap',
+            type: 'Capitalization',
+            badgeColor: 'bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400',
+            message: 'A sentence starts with a lowercase letter.',
+            suggestion: 'Capitalize the first letter of each sentence.',
+            apply: (src) => src.replace(/(^|[.!?]\s+)([a-z])/g, (_, prefix, ch) => prefix + ch.toUpperCase())
+          });
+        }
+
+        // 5. Repeated consecutive words
+        const repeatMatch = text.match(/\b([A-Za-z']+)\s+\1\b/i);
+        if (repeatMatch) {
+          issues.push({
+            id: 'repeated-word',
+            type: 'Repetition',
+            badgeColor: 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400',
+            message: `Repeated word detected: "${repeatMatch[1]}".`,
+            suggestion: `Remove duplicate "${repeatMatch[1]}".`,
+            apply: (src) => src.replace(/\b([A-Za-z']+)\s+\1\b/gi, '$1')
+          });
+        }
+
+        // 6. Common grammar / phrasing patterns ("it have" -> "it has", "they was" -> "they were")
+        if (/\b(it|he|she)\s+have\b/i.test(text)) {
+          issues.push({
+            id: 'it-have',
+            type: 'Grammar',
+            badgeColor: 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400',
+            message: 'Singular subject paired with "have" instead of "has".',
+            suggestion: 'Use "has" with he, she, or it.',
+            apply: (src) => src.replace(/\b(it|he|she)\s+have\b/gi, (_, subj) => `${subj} has`)
+          });
+        }
+
+        if (/\b(they|we|you)\s+was\b/i.test(text)) {
+          issues.push({
+            id: 'they-was',
+            type: 'Grammar',
+            badgeColor: 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400',
+            message: 'Plural/second-person subject paired with "was" instead of "were".',
+            suggestion: 'Use "were" with they, we, or you.',
+            apply: (src) => src.replace(/\b(they|we|you)\s+was\b/gi, (_, subj) => `${subj} were`)
+          });
+        }
+
+        // 7. Missing ending punctuation on multi-word text
+        const trimmed = text.trim();
+        if (trimmed.split(/\s+/).length >= 3 && !/[.!?"']$/.test(trimmed)) {
+          issues.push({
+            id: 'missing-end-punct',
+            type: 'Punctuation',
+            badgeColor: 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400',
+            message: 'Text does not end with terminal punctuation (. ! ?).',
+            suggestion: 'Add a period at the end.',
+            apply: (src) => `${src.trimEnd()}.`
+          });
+        }
+
+        return issues;
+      }
+
+      function runCheck() {
+        const text = el.editorTextarea.value;
+        updateStats(text);
+
+        currentIssues = findIssues(text);
+        el.issuesCountDisplay.textContent = String(currentIssues.length);
+        el.badgeCountLabel.textContent = `${currentIssues.length} ${currentIssues.length === 1 ? 'item' : 'items'}`;
+
+        if (!text.trim()) {
+          el.issuesList.innerHTML =
+            '<div class="rounded-xl p-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-sm text-slate-500 dark:text-slate-400">Start typing or click <strong>Try Sample</strong> to check grammar, punctuation, and spacing.</div>';
+          return;
+        }
+
+        if (currentIssues.length === 0) {
+          el.issuesList.innerHTML =
+            '<div class="rounded-xl p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-300">No grammar, punctuation, or spacing issues detected!</div>';
+          return;
+        }
+
+        el.issuesList.innerHTML = currentIssues
+          .map(
+            (iss) => `
+              <div class="rounded-xl p-3.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${iss.badgeColor}">${escapeHtml(iss.type)}</span>
+                  <button
+                    type="button"
+                    data-fix-id="${iss.id}"
+                    class="fix-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors cursor-pointer"
+                  >
+                    Fix
+                  </button>
+                </div>
+                <p class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100">${escapeHtml(iss.message)}</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(iss.suggestion)}</p>
+              </div>
+            `
+          )
+          .join('');
+
+        el.issuesList.querySelectorAll('.fix-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const issue = currentIssues.find((x) => x.id === btn.dataset.fixId);
+            if (!issue) return;
+            el.editorTextarea.value = issue.apply(el.editorTextarea.value);
+            runCheck();
+          });
+        });
+      }
+
+      function applyAllFixes() {
+        let updated = el.editorTextarea.value;
+        if (!updated.trim()) return;
+        for (let pass = 0; pass < 3; pass++) {
+          const batch = findIssues(updated);
+          if (!batch.length) break;
+          batch.forEach((iss) => {
+            updated = iss.apply(updated);
+          });
+        }
+        el.editorTextarea.value = updated;
+        runCheck();
+      }
+
+      function copyEditorText() {
+        const txt = el.editorTextarea.value;
+        if (!txt) return;
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          el.copyTextLabel.textContent = 'Copied!';
+          setTimeout(() => {
+            el.copyTextLabel.textContent = 'Copy Text';
+          }, 1500);
+        } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      // Bind Events
+      el.themeToggleBtn.addEventListener('click', toggleTheme);
+      el.editorTextarea.addEventListener('input', runCheck);
+      el.autoFixAllBtn.addEventListener('click', applyAllFixes);
+      el.copyTextBtn.addEventListener('click', copyEditorText);
+
+      el.sampleBtn.addEventListener('click', () => {
+        el.editorTextarea.value = SAMPLE_TEXT;
+        runCheck();
+      });
+
+      el.clearTextBtn.addEventListener('click', () => {
+        el.editorTextarea.value = '';
+        runCheck();
+      });
+
+      initTheme();
+      runCheck();
+    })();
+  </script>
+</body>
+</html>

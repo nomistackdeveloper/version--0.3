@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full XLSX Editor (Single File)</title>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --text: #0f172a;
+      --muted: #64748b;
+      --header-bg: #f1f5f9;
+      --focus-bg: #f0fdfa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh; }
+
+    .toolbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--primary); margin-right: 8px; }
+
+    button, .file-label, input[type="text"].ctrl {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    button, .file-label { cursor: pointer; transition: background 0.15s ease; }
+    button:hover, .file-label:hover { background: var(--header-bg); }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.primary:hover { background: var(--primary-hover); }
+    button.danger { color: #b91c1c; border-color: #fecaca; }
+    button.danger:hover { background: #fef2f2; }
+    input[type="file"] { display: none; }
+
+    .sheet-tabs {
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 16px 0;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      align-items: center;
+    }
+
+    .tab {
+      padding: 6px 12px;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.84rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .grid-container {
+      flex: 1;
+      overflow: auto;
+      background: var(--surface);
+    }
+
+    table {
+      border-collapse: collapse;
+      min-width: 100%;
+      table-layout: fixed;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      min-width: 130px;
+      height: 32px;
+      padding: 4px 8px;
+      font-size: 0.85rem;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    th {
+      background: var(--header-bg);
+      color: var(--muted);
+      font-weight: 600;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      user-select: none;
+    }
+
+    th.row-num {
+      min-width: 54px;
+      width: 54px;
+      left: 0;
+      z-index: 3;
+    }
+
+    td.row-num {
+      background: var(--header-bg);
+      color: var(--muted);
+      text-align: center;
+      font-weight: 500;
+      min-width: 54px;
+      width: 54px;
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      user-select: none;
+    }
+
+    td[contenteditable="true"]:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+      background: var(--focus-bg);
+      white-space: normal;
+      overflow: visible;
+      z-index: 2;
+    }
+
+    .status-bar {
+      background: var(--header-bg);
+      border-top: 1px solid var(--border);
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+  </style>
+  
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <span class="brand">XLSX Full Editor</span>
+      <label class="file-label">
+        Open XLSX / CSV
+        <input type="file" id="fileInput" accept=".xlsx, .xls, .csv, .ods" />
+      </label>
+      <button type="button" onclick="createNewWorkbook()">New Sheet</button>
+      <button type="button" onclick="addSheetTab()">+ Tab</button>
+      <button type="button" onclick="addRow()">+ Row</button>
+      <button type="button" onclick="addColumn()">+ Col</button>
+      <button type="button" class="danger" onclick="deleteLastRow()">- Row</button>
+      <button type="button" class="danger" onclick="deleteLastCol()">- Col</button>
+    </div>
+
+    <div class="toolbar-group">
+      <input type="text" id="searchInput" class="ctrl" placeholder="Filter rows..." oninput="renderGrid()" />
+      <input type="text" id="fileNameInput" class="ctrl" value="edited-workbook.xlsx" />
+      <button type="button" class="primary" onclick="exportXLSX()">Download XLSX</button>
+    </div>
+  </div>
+
+  <div class="sheet-tabs" id="sheetTabs"></div>
+
+  <div class="grid-container">
+    <table id="gridTable"></table>
+  </div>
+
+  <div class="status-bar">
+    <span id="statusText">Ready</span>
+    <span id="dimensionsText">0 rows × 0 cols</span>
+  </div>
+
+  <script>
+    let workbook = null;
+    let currentSheetName = "";
+    let gridData = []; // 2D array of display strings/values
+
+    window.onload = () => createNewWorkbook();
+
+    function createNewWorkbook() {
+      workbook = XLSX.utils.book_new();
+      const initialData = Array.from({ length: 15 }, () => Array(8).fill(""));
+      const ws = XLSX.utils.aoa_to_sheet(initialData);
+      XLSX.utils.book_append_sheet(workbook, ws, "Sheet1");
+      document.getElementById("fileNameInput").value = "new-workbook.xlsx";
+      loadSheet("Sheet1");
+      updateStatus("Created blank workbook (15 rows × 8 cols).");
+    }
+
+    function addSheetTab() {
+      if (!workbook) return;
+      saveCurrentSheetToWorkbook();
+      let idx = workbook.SheetNames.length + 1;
+      let name = `Sheet${idx}`;
+      while (workbook.SheetNames.includes(name)) {
+        idx++;
+        name = `Sheet${idx}`;
+      }
+      const ws = XLSX.utils.aoa_to_sheet(Array.from({ length: 10 }, () => Array(6).fill("")));
+      XLSX.utils.book_append_sheet(workbook, ws, name);
+      loadSheet(name);
+      updateStatus(`Added tab "${name}".`);
+    }
+
+    document.getElementById("fileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      document.getElementById("fileNameInput").value =
+        file.name.replace(/\.[^/.]+$/, "") + "_edited.xlsx";
+
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          const data = new Uint8Array(evt.target.result);
+          workbook = XLSX.read(data, {
+            type: "array",
+            cellDates: true,
+            cellNF: true,
+            cellText: true
+          });
+
+          if (!workbook.SheetNames || workbook.SheetNames.length === 0) {
+            updateStatus("No sheets found in file.");
+            return;
+          }
+
+          loadSheet(workbook.SheetNames[0]);
+          updateStatus(`Loaded "${file.name}" (${workbook.SheetNames.length} sheet(s)).`);
+        } catch (err) {
+          updateStatus(`Error reading file: ${err.message}`);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    });
+
+    // Extracts ALL cells across both !ref and every cell key so no rows/columns are missed
+    function extractFullGrid(ws) {
+      let maxR = 0;
+      let maxC = 0;
+
+      if (ws["!ref"]) {
+        const refRange = XLSX.utils.decode_range(ws["!ref"]);
+        maxR = Math.max(maxR, refRange.e.r);
+        maxC = Math.max(maxC, refRange.e.c);
+      }
+
+      const cellEntries = [];
+      for (const key of Object.keys(ws)) {
+        if (key.startsWith("!")) continue;
+        const addr = XLSX.utils.decode_cell(key);
+        maxR = Math.max(maxR, addr.r);
+        maxC = Math.max(maxC, addr.c);
+        cellEntries.push({ r: addr.r, c: addr.c, cell: ws[key] });
+      }
+
+      const rows = Array.from({ length: maxR + 1 }, () => Array(maxC + 1).fill(""));
+
+      for (const { r, c, cell } of cellEntries) {
+        if (!cell) continue;
+        if (cell.w !== undefined) {
+          rows[r][c] = String(cell.w);
+        } else if (cell.v !== undefined && cell.v !== null) {
+          if (cell.v instanceof Date && !isNaN(cell.v.getTime())) {
+            rows[r][c] = cell.v.toISOString().slice(0, 10);
+          } else {
+            rows[r][c] = String(cell.v);
+          }
+        }
+      }
+
+      return rows;
+    }
+
+    function loadSheet(sheetName) {
+      currentSheetName = sheetName;
+      const ws = workbook.Sheets[sheetName];
+      gridData = extractFullGrid(ws);
+      renderTabs();
+      renderGrid();
+    }
+
+    function renderTabs() {
+      const tabsContainer = document.getElementById("sheetTabs");
+      tabsContainer.innerHTML = "";
+      workbook.SheetNames.forEach((name) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab" + (name === currentSheetName ? " active" : "");
+        btn.textContent = name;
+        btn.onclick = () => {
+          saveCurrentSheetToWorkbook();
+          loadSheet(name);
+        };
+        tabsContainer.appendChild(btn);
+      });
+    }
+
+    function getColumnLetter(index) {
+      let letter = "";
+      while (index >= 0) {
+        letter = String.fromCharCode((index % 26) + 65) + letter;
+        index = Math.floor(index / 26) - 1;
+      }
+      return letter;
+    }
+
+    function renderGrid() {
+      const table = document.getElementById("gridTable");
+      const filterText = document.getElementById("searchInput").value.trim().toLowerCase();
+      table.innerHTML = "";
+
+      const numRows = gridData.length;
+      const numCols = gridData[0] ? gridData[0].length : 0;
+
+      const thead = document.createElement("thead");
+      const headerRow = document.createElement("tr");
+      const cornerTh = document.createElement("th");
+      cornerTh.className = "row-num";
+      cornerTh.textContent = "#";
+      headerRow.appendChild(cornerTh);
+
+      for (let c = 0; c < numCols; c++) {
+        const th = document.createElement("th");
+        th.textContent = getColumnLetter(c);
+        headerRow.appendChild(th);
+      }
+      thead.appendChild(headerRow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+      let visibleCount = 0;
+
+      for (let r = 0; r < numRows; r++) {
+        const rowMatches =
+          !filterText ||
+          gridData[r].some((val) => String(val).toLowerCase().includes(filterText));
+
+        if (!rowMatches) continue;
+        visibleCount++;
+
+        const tr = document.createElement("tr");
+        const rowHeader = document.createElement("td");
+        rowHeader.className = "row-num";
+        rowHeader.textContent = r + 1;
+        tr.appendChild(rowHeader);
+
+        for (let c = 0; c < numCols; c++) {
+          const td = document.createElement("td");
+          td.contentEditable = "true";
+          td.textContent = gridData[r][c] ?? "";
+
+          td.addEventListener("input", (e) => {
+            gridData[r][c] = e.target.textContent;
+          });
+
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+
+      table.appendChild(tbody);
+      document.getElementById("dimensionsText").textContent =
+        filterText
+          ? `${visibleCount} of ${numRows} rows × ${numCols} cols`
+          : `${numRows} rows × ${numCols} cols`;
+    }
+
+    function addRow() {
+      const numCols = gridData[0] ? gridData[0].length : 5;
+      gridData.push(Array(numCols).fill(""));
+      renderGrid();
+      updateStatus("Added row.");
+    }
+
+    function addColumn() {
+      gridData.forEach((row) => row.push(""));
+      renderGrid();
+      updateStatus("Added column.");
+    }
+
+    function deleteLastRow() {
+      if (gridData.length > 1) {
+        gridData.pop();
+        renderGrid();
+        updateStatus("Removed last row.");
+      }
+    }
+
+    function deleteLastCol() {
+      if (gridData[0] && gridData[0].length > 1) {
+        gridData.forEach((row) => row.pop());
+        renderGrid();
+        updateStatus("Removed last column.");
+      }
+    }
+
+    function parseCellValue(raw) {
+      if (typeof raw !== "string") return raw;
+      const trimmed = raw.trim();
+      if (trimmed === "") return "";
+      // Keep leading-zero strings (like IDs or phone numbers) as text
+      if (/^0\d+$/.test(trimmed)) return trimmed;
+      if (/^-?\d+(\.\d+)?$/.test(trimmed)) return Number(trimmed);
+      return raw;
+    }
+
+    function saveCurrentSheetToWorkbook() {
+      if (!workbook || !currentSheetName) return;
+      const typedRows = gridData.map((row) => row.map(parseCellValue));
+      workbook.Sheets[currentSheetName] = XLSX.utils.aoa_to_sheet(typedRows);
+    }
+
+    function exportXLSX() {
+      saveCurrentSheetToWorkbook();
+      let fileName = document.getElementById("fileNameInput").value.trim() || "workbook.xlsx";
+      if (!fileName.toLowerCase().endsWith(".xlsx")) fileName += ".xlsx";
+      XLSX.writeFile(workbook, fileName);
+      updateStatus(`Exported "${fileName}".`);
+    }
+
+    function updateStatus(msg) {
+      document.getElementById("statusText").textContent = msg;
+    }
+  </script>
+</body>
+</html>

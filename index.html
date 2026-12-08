@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OryoHub – Free Online Calculators, Converters, Generators &amp; AI Tools</title>
+  <meta name="description" content="OryoHub offers 18+ free online web tools including BMI, Loan &amp; Salary Calculators, Image to PDF, QR Code Generator, Plagiarism Checker, and AI Tools." />
+  <meta name="keywords" content="online tools, free calculators, pdf converter, qr code generator, password generator, plagiarism checker, oryohub" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://oryohub.com/index.html" />
+  <link rel="icon" href="assets/images/icon.png" type="image/png" />
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="OryoHub – All-in-One Free Online Web Tools" />
+  <meta property="og:description" content="Fast, free, browser-based calculators, converters, generators, and checkers in one place." />
+  <meta property="og:url" content="https://oryohub.com/index.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://oryohub.com/assets/images/og-banner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OryoHub – All-in-One Free Online Web Tools" />
+  <meta name="twitter:description" content="Fast, free, browser-based calculators, converters, generators, and checkers in one place." />
+  <meta name="twitter:image" content="https://oryohub.com/assets/images/og-banner.png" />
+
+  <!-- Global Stylesheet -->
+  <link rel="stylesheet" href="assets/css/main.css" />
+
+  <!-- Google Tag Manager / Analytics -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  </script>
+
+  <!-- Google AdSense Script (Uncomment when applying/activating and replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID) -->
+  <!--
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+    crossorigin="anonymous"
+  ></script>
+  -->
+</head>
+<body class="page-body">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe
+      src="https://www.googletagmanager.com/ns.html?id=GTM-K94ZNMXV"
+      height="0"
+      width="0"
+      style="display:none;visibility:hidden"
+    ></iframe>
+  </noscript>
+
+  <!-- Top Navigation Bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="OryoHub Home">
+        <img
+          src="assets/images/logo.png"
+          alt="OryoHub Logo"
+          class="brand-logo-img"
+          width="160"
+          height="44"
+          decoding="async"
+        />
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#tools-section" onclick="filterCategory('all')" class="nav-link">All Tools</a>
+        <a href="#tools-section" onclick="filterCategory('calculator')" class="nav-link">Calculators</a>
+        <a href="#tools-section" onclick="filterCategory('converter')" class="nav-link">Converters</a>
+        <a href="#tools-section" onclick="filterCategory('generator')" class="nav-link">Generators</a>
+        <a href="#tools-section" onclick="filterCategory('checker')" class="nav-link">Checkers</a>
+        <a href="pages/about.html" class="nav-link">About</a>
+      </nav>
+
+      <button
+        type="button"
+        aria-label="Focus search input"
+        onclick="document.getElementById('searchInput').focus()"
+        class="search-shortcut-btn"
+      >
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <span class="shortcut-label">Find a tool...</span>
+        <kbd class="shortcut-kbd">/</kbd>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-inner">
+      <span class="hero-pill">
+        <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"></path>
+        </svg>
+        <span>100% Free &bull; Fast &bull; No Sign-Up Required</span>
+      </span>
+
+      <h1 class="hero-title">
+        Every Everyday Tool You Need, <span class="text-accent">In One Hub.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Instant calculators, file converters, smart generators, and SEO/content checkers built to save your time right in your browser.
+      </p>
+
+      <div class="search-box-wrap">
+        <svg class="search-box-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          aria-label="Search tools"
+          placeholder="Search 18+ tools (e.g., BMI, Image to PDF, QR Code, Salary)..."
+          class="search-input"
+        />
+        <button
+          type="button"
+          id="clearSearchBtn"
+          aria-label="Clear search"
+          onclick="clearSearch()"
+          class="clear-search-btn hidden"
+        >
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="m15 9-6 6"></path>
+            <path d="m9 9 6 6"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Tools Directory -->
+  <main id="tools-section" class="main-directory">
+    <div class="container">
+      <h2 id="toolsDirectoryHeading" class="section-heading">Browse Tools</h2>
+
+      <!-- AdSense Portion 1: Top Banner Slot (Uncomment when AdSense is active) -->
+      <!--
+      <section aria-label="Sponsored banner" class="ad-slot" style="background:#ffffff;border:1px solid #cbd5e1;padding:12px;flex-direction:column;">
+        <p style="margin:0 0 6px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#475569;">Advertisement</p>
+        <ins
+          class="adsbygoogle"
+          style="display:block;width:100%;"
+          data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+          data-ad-slot="1111111111"
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </section>
+      -->
+
+      <!-- Category Filter Tabs -->
+      <div class="filter-bar">
+        <div id="categoryTabs" class="category-tabs no-scrollbar" role="tablist" aria-label="Tool categories">
+          <button type="button" data-cat="all" onclick="filterCategory('all')" class="cat-btn active">All Tools</button>
+          <button type="button" data-cat="calculator" onclick="filterCategory('calculator')" class="cat-btn">Calculators</button>
+          <button type="button" data-cat="converter" onclick="filterCategory('converter')" class="cat-btn">Converters</button>
+          <button type="button" data-cat="generator" onclick="filterCategory('generator')" class="cat-btn">Generators</button>
+          <button type="button" data-cat="checker" onclick="filterCategory('checker')" class="cat-btn">Checkers</button>
+          <button type="button" data-cat="ai" onclick="filterCategory('ai')" class="cat-btn">AI Tools</button>
+        </div>
+
+        <span id="toolCountLabel" class="tool-count-label">Showing 18 tools</span>
+      </div>
+
+      <!-- Tools Grid Container -->
+      <div id="toolsGrid" class="tools-grid"></div>
+
+      <!-- Empty Search State -->
+      <div id="noResults" class="no-results hidden">
+        <div class="no-results-icon" aria-hidden="true">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </div>
+        <h3 class="no-results-title">No matching tools found</h3>
+        <p class="no-results-copy">Try searching for another keyword like "PDF", "Calculator", or "AI".</p>
+        <button type="button" onclick="clearSearch()" class="reset-filter-btn">Reset Filters</button>
+      </div>
+
+      <!-- AdSense Portion 2: Mid/Lower Content Slot (Uncomment when AdSense is active) -->
+      <!--
+      <section aria-label="Sponsored placement" class="ad-slot" style="background:#ffffff;border:1px solid #cbd5e1;padding:12px;flex-direction:column;">
+        <p style="margin:0 0 6px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#475569;">Advertisement</p>
+        <ins
+          class="adsbygoogle"
+          style="display:block;width:100%;"
+          data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+          data-ad-slot="2222222222"
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        ></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </section>
+      -->
+
+      <!-- Why OryoHub Section -->
+      <section class="why-section" aria-labelledby="whyOryoHubHeading">
+        <div class="why-header">
+          <h2 id="whyOryoHubHeading" class="why-title">Why Use OryoHub Tools?</h2>
+          <p class="why-subtitle">Designed for speed, privacy, and everyday productivity across desktop and mobile devices.</p>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon why-icon-emerald" aria-hidden="true">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3 class="why-card-title">Privacy First</h3>
+            <p class="why-card-copy">Most calculations and file conversions run directly in your browser without storing your personal files on external servers.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon why-icon-indigo" aria-hidden="true">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <h3 class="why-card-title">Instant &amp; Lightweight</h3>
+            <p class="why-card-copy">No bloated software installations or mandatory registrations. Open any tool and get results in seconds.</p>
+          </div>
+
+          <div class="why-card">
+            <div class="why-icon why-icon-purple" aria-hidden="true">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </div>
+            <h3 class="why-card-title">Works Everywhere</h3>
+            <p class="why-card-copy">Fully responsive interfaces tailored for phones, tablets, and laptops.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="brand-link" aria-label="OryoHub Home">
+        <img
+          src="assets/images/logo.png"
+          alt="OryoHub Logo"
+          class="footer-logo-img"
+          width="140"
+          height="40"
+          decoding="async"
+        />
+      </a>
+
+      <nav class="footer-links" aria-label="Footer Links">
+        <a href="pages/about.html">About Us</a>
+        <a href="pages/contact.html">Contact</a>
+        <a href="pages/privacy-policy.html">Privacy Policy</a>
+        <a href="pages/terms.html">Terms of Service</a>
+      </nav>
+
+      <p class="footer-copy">
+        &copy; <span id="year">2026</span> OryoHub.com. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/js/tools-data.js" defer></script>
+  <script src="assets/js/hub.js" defer></script>
+</body>
+</html>

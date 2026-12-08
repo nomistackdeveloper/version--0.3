@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>OryoHub PDF Editor – Free Online Multi-Page PDF Editor, Text &amp; Image Tool</title>
+  <meta name="description" content="Edit PDF files free online with OryoHub PDF Editor. Add or edit text, whiteout old text, insert, crop &amp; custom-resize images, and manage multi-page PDFs right in your browser with 100% privacy." />
+  <meta name="keywords" content="OryoHub PDF Editor, free online PDF editor, edit PDF text online, add image to PDF, crop image in PDF, multi-page PDF editor, browser PDF editor, oryohub" />
+  <meta name="author" content="OryoHub" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://oryohub.com/tools/pdf-editor/" />
+
+  <!-- Tab Logo (Matches Main index.html) -->
+  <link rel="icon" href="../../assets/images/icon.png" type="image/png" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OryoHub PDF Editor" />
+  <meta property="og:title" content="OryoHub PDF Editor – Free Online Multi-Page PDF Editor" />
+  <meta property="og:description" content="Add text, whiteout old text, insert, crop &amp; resize images freely, and manage multi-page PDFs directly in your browser. Fast, private, and 100% free." />
+  <meta property="og:url" content="https://oryohub.com/tools/pdf-editor/" />
+  <meta property="og:image" content="https://oryohub.com/assets/images/og-banner.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OryoHub PDF Editor – Free Online Multi-Page PDF Editor" />
+  <meta name="twitter:description" content="Edit PDFs in your browser with zero uploads. Add text, crop &amp; custom-resize images, whiteout text, and organize multi-page PDFs." />
+  <meta name="twitter:image" content="https://oryohub.com/assets/images/og-banner.png" />
+
+  <!-- Structured Data: SoftwareApplication + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "OryoHub PDF Editor",
+        "url": "https://oryohub.com/tools/pdf-editor/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser (Windows, macOS, Linux, iOS, Android)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free browser-based multi-page PDF editor to add and edit text, whiteout old text, insert, crop, and freely resize images, and reorder or merge PDF pages locally.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "OryoHub",
+          "url": "https://oryohub.com"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is OryoHub PDF Editor completely free and private?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. OryoHub PDF Editor runs 100% locally inside your web browser. Your PDF files and images are never uploaded to any external server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I crop and freely resize images to any custom size on a PDF page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can upload or drag-and-drop PNG, JPG, or WebP images onto any page, crop them freely or with aspect-ratio presets, and resize them freely to any custom width and height."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does OryoHub PDF Editor work on mobile phones and tablets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. OryoHub PDF Editor renders crisp high-DPI PDF pages on mobile screens with pinch-to-zoom, button-controlled positioning, and dedicated resize and crop tools."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Tailwind CSS & Stylesheets -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/editor.css" />
+
+  <!-- Lucide Icons & Fonts -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- PDF.js & pdf-lib -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Hidden File Inputs -->
+  <input type="file" id="pdf-upload-input" accept="application/pdf,.pdf" class="hidden" multiple />
+  <input type="file" id="pdf-merge-input" accept="application/pdf,.pdf" class="hidden" multiple />
+  <input type="file" id="image-upload-input" accept="image/png,image/jpeg,image/jpg,image/webp" class="hidden" />
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="../../index.html" class="flex items-center group">
+        <img src="../../assets/images/logo.svg" alt="OryoHub Logo" class="h-20 w-auto object-contain">
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="../../index.html#tools-section" class="hover:text-brand-600 transition">All Tools</a>
+        <a href="../../index.html#tools-section" class="hover:text-brand-600 transition">Calculators</a>
+        <a href="../../index.html#tools-section" class="hover:text-brand-600 transition">Converters</a>
+        <a href="../../index.html#tools-section" class="hover:text-brand-600 transition">Generators</a>
+        <a href="../../index.html#tools-section" class="hover:text-brand-600 transition">Checkers</a>
+        <a href="../../pages/about.html" class="hover:text-brand-600 transition">About</a>
+      </nav>
+
+      <button type="button" id="header-upload-btn" class="flex items-center gap-2 text-xs font-medium text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg border border-slate-200 transition" title="Open PDF File">
+        <i data-lucide="file-up" class="w-3.5 h-3.5 text-brand-600"></i>
+        <span class="hidden sm:inline">Open PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-10 pb-8 sm:pt-14 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold mb-4">
+      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      100% Browser-Based • No Server Uploads • Free Forever
+    </div>
+
+    <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight max-w-3xl mx-auto leading-tight">
+      Edit Multi-Page PDFs, Crop &amp; Resize Images <span class="text-blue-600">Instantly</span>
+    </h1>
+    <p class="mt-3 sm:mt-4 text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto">
+      Add text, whiteout old text, insert, crop, and freely customize image sizes to any exact dimension, and organize multi-page PDFs right on your laptop or phone.
+    </p>
+
+    <div id="hero-dropzone" class="mt-7 max-w-2xl mx-auto bg-white border-2 border-dashed border-slate-300 rounded-2xl p-6 sm:p-8 shadow-sm hover:border-blue-500 transition cursor-pointer">
+      <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+        </svg>
+      </div>
+      <p class="text-base sm:text-lg font-bold text-slate-800">Drop your PDF file(s) here or tap to browse</p>
+      <p class="text-xs sm:text-sm text-slate-500 mt-1">Supports single &amp; multi-page PDFs • Drop multiple PDFs to merge automatically</p>
+
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+        <button type="button" id="hero-upload-btn" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition">
+          Choose PDF File
+        </button>
+        <button type="button" id="loadSampleBtn" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold border border-slate-200 transition">
+          Try Multi-Page Sample
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive PDF Editor Workspace -->
+  <main id="editor-workspace" class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 pb-14">
+    <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-clip">
+
+      <!-- Sticky Floating Navy Pill Toolbar -->
+      <div class="orio-toolbar-dock">
+        <div class="orio-pill-bar no-scrollbar">
+
+          <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+            <button type="button" data-tool="select" class="tool-btn orio-tool-item active-tool" title="Select & Inspect">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5" />
+              </svg>
+              <span>Select</span>
+            </button>
+
+            <div class="orio-divider"></div>
+
+            <button type="button" data-tool="text" class="tool-btn orio-tool-item" title="Click on PDF page to add text">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M12 6v14" />
+              </svg>
+              <span>Add Text</span>
+            </button>
+
+            <div class="orio-divider"></div>
+
+            <button type="button" data-tool="whiteout" class="tool-btn orio-tool-item" title="Cover old text with whiteout box">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <rect x="4" y="5" width="16" height="14" rx="3" />
+              </svg>
+              <span>Whiteout</span>
+            </button>
+
+            <div class="orio-divider"></div>
+
+            <button type="button" id="add-image-tool-btn" class="orio-tool-item" title="Upload or drop an image onto this page">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span>Add Image</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="undo-btn" disabled class="orio-circle-btn" title="Undo (Ctrl+Z)">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a5 5 0 015 5v2M3 10l4-4m-4 4l4 4" />
+              </svg>
+            </button>
+
+            <button type="button" id="redo-btn" disabled class="orio-circle-btn" title="Redo (Ctrl+Y)">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 10H11a5 5 0 00-5 5v2m15-7l-4-4m4 4l-4 4" />
+              </svg>
+            </button>
+
+            <div class="orio-zoom-pill">
+              <button type="button" id="zoom-out-btn" class="w-7 h-7 rounded-md text-sm font-bold text-slate-200 hover:bg-white/10 transition" title="Zoom Out">−</button>
+              <span id="zoom-level-label" class="px-1.5 text-xs font-semibold text-white">100%</span>
+              <button type="button" id="zoom-fit-btn" class="px-1.5 py-0.5 rounded text-[10px] font-semibold text-blue-300 hover:bg-white/10 transition" title="Fit Page to Screen">Fit</button>
+              <button type="button" id="zoom-in-btn" class="w-7 h-7 rounded-md text-sm font-bold text-slate-200 hover:bg-white/10 transition" title="Zoom In">+</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="preview-doc-btn" class="orio-preview-btn" title="Preview your document in PDF, DOC, TEXT, or DOCX format">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span>Preview</span>
+            </button>
+
+            <button type="button" id="open-download-modal-btn" class="orio-download-btn" title="Choose file name and format (PDF, Text, DOC, DOCX)">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Download</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Contextual Properties & Mobile Positioning Bar -->
+      <div id="properties-bar" class="bg-slate-50 border-b border-slate-200 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div id="default-tool-hint" class="text-slate-600 flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>
+          <span id="tool-instruction-text">Select an item on the page to move, crop, or customize its size, or choose <strong>Add Text</strong> / <strong>Add Image</strong>.</span>
+        </div>
+
+        <div id="selected-controls" class="hidden flex-wrap items-center gap-2 w-full justify-between">
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="text-props" class="hidden flex-wrap items-center gap-1.5">
+              <label class="font-semibold text-slate-600">Size (pt):</label>
+              <input type="number" id="prop-font-size" min="4" max="200" step="0.5" value="12" class="w-16 px-1.5 py-1 rounded border border-slate-300 bg-white text-slate-800 font-semibold" />
+              <div class="flex items-center bg-white border border-slate-300 rounded overflow-hidden">
+                <button type="button" id="font-size-minus" class="px-1.5 py-1 hover:bg-slate-100 font-bold text-slate-700" title="Decrease Font Size">A−</button>
+                <button type="button" id="font-size-plus" class="px-1.5 py-1 hover:bg-slate-100 font-bold text-slate-700 border-l border-slate-200" title="Increase Font Size">A+</button>
+              </div>
+              <input type="color" id="prop-font-color" value="#0f172a" class="w-7 h-7 p-0.5 rounded border border-slate-300 bg-white cursor-pointer" title="Text Color" />
+              <button type="button" id="prop-font-bold" class="px-2 py-1 rounded border border-slate-300 bg-white font-bold text-slate-700 hover:bg-slate-100" title="Toggle Bold">B</button>
+              <button type="button" id="prop-copy-text" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-100" title="Copy Text">Copy</button>
+              <button type="button" id="prop-paste-text" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-100" title="Paste Text">Paste</button>
+            </div>
+
+            <div id="box-props" class="hidden flex-wrap items-center gap-1.5">
+              <button type="button" id="prop-crop-image" class="hidden px-2.5 py-1 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white font-semibold flex items-center gap-1 shadow-xs transition" title="Crop Image">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 2v14a2 2 0 002 2h14M18 22V8a2 2 0 00-2-2H2" /></svg>
+                <span>Crop</span>
+              </button>
+
+              <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-md px-1.5 py-0.5">
+                <span class="text-[11px] font-semibold text-slate-500">W:</span>
+                <input type="number" id="prop-box-width" min="10" max="2000" value="150" class="w-14 text-xs font-mono font-semibold text-slate-800 focus:outline-none" title="Custom Width (pt)" />
+                <span class="text-slate-300">|</span>
+                <span class="text-[11px] font-semibold text-slate-500">H:</span>
+                <input type="number" id="prop-box-height" min="10" max="2000" value="100" class="w-14 text-xs font-mono font-semibold text-slate-800 focus:outline-none" title="Custom Height (pt)" />
+              </div>
+
+              <button type="button" id="prop-aspect-lock" class="px-2 py-1 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 font-semibold flex items-center gap-1 transition" title="Toggle Aspect Ratio Lock">
+                <span id="aspect-lock-icon">🔓</span>
+                <span id="aspect-lock-label">Free Size</span>
+              </button>
+
+              <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-md p-0.5">
+                <button type="button" id="size-w-minus" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 font-bold text-slate-700" title="Decrease Width">W−</button>
+                <button type="button" id="size-w-plus" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 font-bold text-slate-700" title="Increase Width">W+</button>
+                <button type="button" id="size-h-minus" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 font-bold text-slate-700" title="Decrease Height">H−</button>
+                <button type="button" id="size-h-plus" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 font-bold text-slate-700" title="Increase Height">H+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-1.5 py-0.5 shadow-2xs">
+              <span class="text-[11px] font-semibold text-slate-500 mr-0.5">Move:</span>
+              <button type="button" data-nudge="left" class="nudge-btn w-7 h-7 rounded bg-slate-100 hover:bg-blue-600 hover:text-white active:bg-blue-700 font-bold text-slate-800 flex items-center justify-center transition" title="Move Left">◀</button>
+              <button type="button" data-nudge="up" class="nudge-btn w-7 h-7 rounded bg-slate-100 hover:bg-blue-600 hover:text-white active:bg-blue-700 font-bold text-slate-800 flex items-center justify-center transition" title="Move Up">▲</button>
+              <button type="button" data-nudge="down" class="nudge-btn w-7 h-7 rounded bg-slate-100 hover:bg-blue-600 hover:text-white active:bg-blue-700 font-bold text-slate-800 flex items-center justify-center transition" title="Move Down">▼</button>
+              <button type="button" data-nudge="right" class="nudge-btn w-7 h-7 rounded bg-slate-100 hover:bg-blue-600 hover:text-white active:bg-blue-700 font-bold text-slate-800 flex items-center justify-center transition" title="Move Right">▶</button>
+
+              <select id="nudge-step-select" class="ml-1 text-[11px] font-semibold bg-slate-100 border border-slate-200 rounded px-1 py-1 text-slate-700" title="Step distance">
+                <option value="1">1px</option>
+                <option value="5" selected>5px</option>
+                <option value="15">15px</option>
+              </select>
+            </div>
+
+            <button type="button" id="delete-selected-btn" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 font-semibold transition" title="Delete Selected Item">
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workspace Body -->
+      <div class="flex flex-col md:flex-row min-h-[560px]">
+        <aside id="pages-sidebar" class="w-full md:w-60 bg-slate-100 border-b md:border-b-0 md:border-r border-slate-200 p-3 flex flex-col gap-2.5 shrink-0">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Pages (<span id="page-count-badge">1</span>)</span>
+            <div class="flex items-center gap-1">
+              <button type="button" id="add-blank-page-btn" class="px-2 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold transition" title="Insert Blank Page">
+                + Page
+              </button>
+              <button type="button" id="merge-pdf-btn" class="px-2 py-1 rounded bg-white hover:bg-slate-200 text-slate-700 border border-slate-300 text-[11px] font-semibold transition" title="Append another PDF">
+                + Merge
+              </button>
+            </div>
+          </div>
+
+          <div id="thumbnails-container" class="flex md:flex-col gap-2.5 overflow-x-auto md:overflow-y-auto md:max-h-[560px] pb-1 no-scrollbar"></div>
+        </aside>
+
+        <div id="canvas-scroll-container" class="flex-1 bg-slate-200/80 overflow-auto p-3 sm:p-6 flex items-start justify-center relative min-h-[500px]">
+          <div id="pdf-stage-wrapper" class="relative bg-white shadow-xl border border-slate-300 my-auto select-none">
+            <canvas id="pdf-render-canvas" class="block"></canvas>
+            <div id="annotations-layer" class="absolute inset-0 overflow-visible"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Status Bar -->
+      <div class="bg-white border-t border-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+        <div class="flex items-center gap-2">
+          <button type="button" id="prev-page-btn" class="px-2.5 py-1 rounded-md border border-slate-300 hover:bg-slate-100 font-semibold disabled:opacity-40">← Prev</button>
+          <span class="font-semibold text-slate-800">Page <span id="current-page-num">1</span> of <span id="total-pages-num">1</span></span>
+          <button type="button" id="next-page-btn" class="px-2.5 py-1 rounded-md border border-slate-300 hover:bg-slate-100 font-semibold disabled:opacity-40">Next →</button>
+        </div>
+        <div class="text-[11px] text-slate-500">
+          <span class="hidden md:inline">Desktop: Drag items or corner handles freely • </span>
+          <span>Mobile: Tap text to type or use Move / Size buttons</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Features Section -->
+  <section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-slate-200">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Everything You Need to Edit PDFs</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">Built for speed, precision, and privacy across desktop, tablet, and mobile devices.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold mb-3">T</div>
+        <h3 class="font-bold text-slate-900">Add &amp; Edit Text</h3>
+        <p class="mt-1.5 text-xs sm:text-sm text-slate-600">Place new text anywhere on any page—automatically matching nearby PDF font size—and customize weight and color.</p>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold mb-3">✂️</div>
+        <h3 class="font-bold text-slate-900">Crop &amp; Free Custom Image Size</h3>
+        <p class="mt-1.5 text-xs sm:text-sm text-slate-600">Insert signatures, logos, or photos, crop them with precision, and stretch or scale width &amp; height freely to any custom size.</p>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold mb-3">📄</div>
+        <h3 class="font-bold text-slate-900">Multi-Page Organizer</h3>
+        <p class="mt-1.5 text-xs sm:text-sm text-slate-600">Insert blank pages, merge multiple PDFs together, reorder thumbnails, or delete unwanted pages in one click.</p>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold mb-3">🔒</div>
+        <h3 class="font-bold text-slate-900">100% Client-Side Privacy</h3>
+        <p class="mt-1.5 text-xs sm:text-sm text-slate-600">Your documents never leave your device. All rendering, cropping, and PDF generation happens locally in your browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <h2 class="text-2xl font-extrabold text-slate-900 text-center mb-6">Frequently Asked Questions</h2>
+    <div class="space-y-3">
+      <details class="bg-white border border-slate-200 rounded-xl p-4" open>
+        <summary class="font-bold text-sm sm:text-base text-slate-900 cursor-pointer">Is OryoHub PDF Editor completely free and private?</summary>
+        <p class="mt-2 text-xs sm:text-sm text-slate-600">Yes. OryoHub PDF Editor runs 100% locally inside your web browser. Your PDF files and images are never uploaded to any server.</p>
+      </details>
+
+      <details class="bg-white border border-slate-200 rounded-xl p-4">
+        <summary class="font-bold text-sm sm:text-base text-slate-900 cursor-pointer">Does my PDF get saved on your server?</summary>
+        <p class="mt-2 text-xs sm:text-sm text-slate-600">No. Your PDF never leaves your device. Everything happens locally in your browser. We don't upload or store your files.</p>
+      </details>
+
+      <details class="bg-white border border-slate-200 rounded-xl p-4">
+        <summary class="font-bold text-sm sm:text-base text-slate-900 cursor-pointer">Can I crop and freely resize images to any custom size on a PDF page?</summary>
+        <p class="mt-2 text-xs sm:text-sm text-slate-600">Yes! Select any placed image and click <strong>Crop</strong> to trim it freely, then resize it freely to any custom width and height.</p>
+      </details>
+
+      <details class="bg-white border border-slate-200 rounded-xl p-4">
+        <summary class="font-bold text-sm sm:text-base text-slate-900 cursor-pointer">Does OryoHub PDF Editor work on mobile phones and tablets?</summary>
+        <p class="mt-2 text-xs sm:text-sm text-slate-600">Yes. Mobile devices get crisp high-DPI rendering, pinch-to-zoom, and button-controlled positioning and sizing so scrolling never shifts your layout accidentally.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-8 px-4 sm:px-6 text-center text-xs sm:text-sm text-slate-500">
+    <p class="font-semibold text-slate-700">OryoHub PDF Editor — <a href="../../index.html" class="text-blue-600 hover:underline">oryohub.com</a></p>
+    <p class="mt-1">© <span id="footer-year">2026</span> OryoHub. All processing occurs securely in your browser.</p>
+  </footer>
+
+  <!-- Multi-Format Document Preview Modal -->
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-4xl w-full overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-sm">Document Preview</span>
+          <span id="preview-page-summary" class="text-[11px] font-mono bg-slate-800 text-blue-300 px-2 py-0.5 rounded">0 Pages</span>
+        </div>
+        <button type="button" id="close-preview-modal-btn" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+
+      <div class="px-4 py-2.5 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-bold text-slate-600 mr-1">Preview Format:</span>
+          <button type="button" data-preview-format="pdf" class="preview-format-tab active-preview-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-bold transition">
+            PDF (.pdf)
+          </button>
+          <button type="button" data-preview-format="doc" class="preview-format-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-bold transition">
+            DOC (.doc)
+          </button>
+          <button type="button" data-preview-format="txt" class="preview-format-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-bold transition">
+            TEXT (.txt)
+          </button>
+          <button type="button" data-preview-format="docx" class="preview-format-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-bold transition">
+            DOCX (.docx)
+          </button>
+        </div>
+        <span id="preview-format-badge" class="text-[11px] font-semibold text-slate-500">Full visual layout, images &amp; annotations</span>
+      </div>
+
+      <div id="preview-pages-container" class="flex-1 bg-slate-200/90 p-4 sm:p-6 overflow-y-auto flex flex-col items-center gap-6"></div>
+
+      <div class="px-4 py-3 bg-white border-t border-slate-200 flex items-center justify-between gap-2">
+        <span id="preview-footer-note" class="text-xs text-slate-500 hidden sm:inline">Previewing as PDF (.pdf)</span>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" id="close-preview-footer-btn" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-100">Close</button>
+          <button type="button" id="preview-to-download-btn" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">Download as PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Download File Name & Format Modal -->
+  <div id="download-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden">
+      <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+        <h2 class="font-bold text-sm sm:text-base">Download Document</h2>
+        <button type="button" id="close-download-modal-btn" class="text-slate-400 hover:text-white text-lg font-bold px-1">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div>
+          <label for="export-filename-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            File Name
+          </label>
+          <div class="flex items-center rounded-xl border border-slate-300 bg-slate-50 focus-within:border-blue-600 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-500/20 overflow-hidden transition">
+            <input
+              type="text"
+              id="export-filename-input"
+              value="oryohub-edited-document"
+              placeholder="Enter file name..."
+              class="flex-1 px-3.5 py-2.5 text-sm font-medium text-slate-900 bg-transparent focus:outline-none"
+            />
+            <span id="export-extension-badge" class="px-3 py-2.5 text-xs font-mono font-bold text-blue-700 bg-blue-50 border-l border-slate-200">
+              .pdf
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+            Choose Format
+          </span>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-export-format="pdf" class="format-option-card active-format text-left p-3 rounded-xl border border-slate-200 hover:border-blue-400 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-slate-900">PDF Document</span>
+                <span class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-700">.pdf</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">Full layout, images &amp; edits</p>
+            </button>
+
+            <button type="button" data-export-format="docx" class="format-option-card text-left p-3 rounded-xl border border-slate-200 hover:border-blue-400 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-slate-900">Word (DOCX)</span>
+                <span class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-700">.docx</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">Modern Word document</p>
+            </button>
+
+            <button type="button" data-export-format="doc" class="format-option-card text-left p-3 rounded-xl border border-slate-200 hover:border-blue-400 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-slate-900">Word (DOC)</span>
+                <span class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700">.doc</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">Classic Word format</p>
+            </button>
+
+            <button type="button" data-export-format="txt" class="format-option-card text-left p-3 rounded-xl border border-slate-200 hover:border-blue-400 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-slate-900">Plain Text</span>
+                <span class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">.txt</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">Clean text from all pages</p>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+        <button type="button" id="cancel-download-btn" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-100">
+          Cancel
+        </button>
+        <button type="button" id="confirm-download-btn" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+          Download Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Image Crop Modal -->
+  <div id="crop-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-3xl w-full overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-sm">Crop Image</span>
+          <span id="crop-dimensions-badge" class="text-[11px] font-mono bg-slate-800 text-blue-300 px-2 py-0.5 rounded">0 × 0 px</span>
+        </div>
+        <button type="button" id="close-crop-modal-btn" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+
+      <div class="px-4 py-2 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-semibold text-slate-600">Ratio:</span>
+          <button type="button" data-crop-ratio="free" class="crop-ratio-btn active px-2.5 py-1 rounded bg-blue-600 text-white font-semibold">Free</button>
+          <button type="button" data-crop-ratio="original" class="crop-ratio-btn px-2.5 py-1 rounded bg-white border border-slate-300 text-slate-700 font-semibold">Original</button>
+          <button type="button" data-crop-ratio="1" class="crop-ratio-btn px-2.5 py-1 rounded bg-white border border-slate-300 text-slate-700 font-semibold">1:1</button>
+          <button type="button" data-crop-ratio="1.3333" class="crop-ratio-btn px-2.5 py-1 rounded bg-white border border-slate-300 text-slate-700 font-semibold">4:3</button>
+          <button type="button" data-crop-ratio="1.7778" class="crop-ratio-btn px-2.5 py-1 rounded bg-white border border-slate-300 text-slate-700 font-semibold">16:9</button>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <button type="button" id="crop-inset-btn" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-slate-200 font-semibold text-slate-700">Inset −</button>
+          <button type="button" id="crop-expand-btn" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-slate-200 font-semibold text-slate-700">Expand +</button>
+          <button type="button" id="crop-reset-btn" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-slate-200 font-semibold text-slate-700">Reset</button>
+        </div>
+      </div>
+
+      <div class="flex-1 bg-slate-900 p-4 flex items-center justify-center overflow-auto min-h-[280px]">
+        <div id="crop-stage" class="relative inline-block select-none">
+          <img id="crop-preview-img" src="" alt="Crop Preview" class="max-h-[55vh] max-w-full block pointer-events-none" />
+          <div id="crop-box" class="absolute border-2 border-blue-400 bg-blue-500/10 shadow-[0_0_0_9999px_rgba(15,23,42,0.62)] cursor-move touch-none">
+            <div class="crop-handle nw" data-crop-dir="nw"></div>
+            <div class="crop-handle ne" data-crop-dir="ne"></div>
+            <div class="crop-handle sw" data-crop-dir="sw"></div>
+            <div class="crop-handle se" data-crop-dir="se"></div>
+            <div class="crop-handle n"  data-crop-dir="n"></div>
+            <div class="crop-handle s"  data-crop-dir="s"></div>
+            <div class="crop-handle w"  data-crop-dir="w"></div>
+            <div class="crop-handle e"  data-crop-dir="e"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 py-3 bg-white border-t border-slate-200 flex items-center justify-end gap-2">
+        <button type="button" id="cancel-crop-btn" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-100">Cancel</button>
+        <button type="button" id="apply-crop-btn" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm">Apply Crop</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg border border-slate-700"></div>
+
+  <!-- Modular Editor Scripts -->
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/pdf-engine.js"></script>
+  <script src="assets/js/annotations.js"></script>
+  <script src="assets/js/crop-modal.js"></script>
+  <script src="assets/js/preview-export.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loan &amp; EMI Calculator — OryoHub</title>
+  <meta name="description" content="Calculate monthly loan payments (EMI), total interest, payoff timeline, and full amortization schedule instantly on OryoHub." />
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    input[type="range"].oryo-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      outline: none;
+    }
+
+    .dark input[type="range"].oryo-slider {
+      background: #334155;
+    }
+
+    input[type="range"].oryo-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].oryo-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"].oryo-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+  </style>
+  
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Sticky OryoHub Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand + Home Link -->
+      <a href="https://oryohub.com" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform">
+          <img
+            src="../../assets/images/icon.svg"
+            alt="OryoHub Logo"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg style="display:none" class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="oryoGradLoan" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="22" stroke="url(#oryoGradLoan)" stroke-width="7" stroke-linecap="round" stroke-dasharray="95 35"/>
+            <path d="M16 40C20 22 44 16 54 26" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 bg-clip-text text-transparent">OryoHub</span>
+          <span class="hidden sm:inline-block text-xs font-medium text-slate-400 dark:text-slate-500 ml-1.5">/ Loan Calculator</span>
+        </div>
+      </a>
+
+      <!-- Right Navigation & Theme Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="https://oryohub.com"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span>All Tools</span>
+        </a>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle dark or light theme"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <!-- Title + Currency Selector -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 border border-blue-200/70 dark:border-blue-800/60 mb-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+          Finance &amp; EMI Utility
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Loan &amp; EMI Calculator
+        </h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          Estimate monthly installments, total interest cost, and full amortization breakdown in real time.
+        </p>
+      </div>
+
+      <!-- Currency Switcher -->
+      <div class="inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800 self-start sm:self-auto">
+        <button type="button" data-curr="$" class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer">USD ($)</button>
+        <button type="button" data-curr="Rs " class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">PKR (Rs)</button>
+        <button type="button" data-curr="€" class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">EUR (€)</button>
+        <button type="button" data-curr="£" class="curr-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">GBP (£)</button>
+      </div>
+    </div>
+
+    <!-- Main 2-Column Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column: Loan Inputs (5 cols) -->
+      <section aria-label="Loan parameters" class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-6">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">Loan Details</h2>
+          <button
+            id="resetBtn"
+            type="button"
+            class="text-xs font-semibold text-blue-600 dark:text-sky-400 hover:underline cursor-pointer"
+          >
+            Reset
+          </button>
+        </div>
+
+        <!-- Loan Amount -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="loanAmountInput" class="text-sm font-semibold text-slate-700 dark:text-slate-200">Loan Amount</label>
+            <div class="flex items-center gap-1.5">
+              <span id="amountPrefix" class="text-xs font-mono font-semibold text-slate-400">$</span>
+              <input
+                id="loanAmountInput"
+                type="number"
+                min="100"
+                max="100000000"
+                step="500"
+                value="25000"
+                class="w-32 text-right rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-sm font-mono font-bold text-blue-600 dark:text-sky-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+          </div>
+          <input id="loanAmountSlider" type="range" min="1000" max="500000" step="1000" value="25000" class="oryo-slider w-full" />
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span>1,000</span>
+            <span>250,000</span>
+            <span>500,000</span>
+          </div>
+        </div>
+
+        <!-- Annual Interest Rate (%) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="interestRateInput" class="text-sm font-semibold text-slate-700 dark:text-slate-200">Interest Rate (APR)</label>
+            <div class="flex items-center gap-1.5">
+              <input
+                id="interestRateInput"
+                type="number"
+                min="0"
+                max="50"
+                step="0.1"
+                value="7.5"
+                class="w-24 text-right rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-sm font-mono font-bold text-blue-600 dark:text-sky-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+              <span class="text-xs font-mono font-semibold text-slate-400">%</span>
+            </div>
+          </div>
+          <input id="interestRateSlider" type="range" min="0.5" max="30" step="0.1" value="7.5" class="oryo-slider w-full" />
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span>0.5%</span>
+            <span>15%</span>
+            <span>30%</span>
+          </div>
+        </div>
+
+        <!-- Loan Term -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="loanTermInput" class="text-sm font-semibold text-slate-700 dark:text-slate-200">Loan Term</label>
+            <div class="flex items-center gap-1.5">
+              <input
+                id="loanTermInput"
+                type="number"
+                min="1"
+                max="480"
+                step="1"
+                value="5"
+                class="w-20 text-right rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-sm font-mono font-bold text-blue-600 dark:text-sky-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+              <div class="inline-flex p-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <button id="termYearsBtn" type="button" class="px-2 py-1 rounded-md text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer">Yrs</button>
+                <button id="termMonthsBtn" type="button" class="px-2 py-1 rounded-md text-xs font-semibold text-slate-500 dark:text-slate-400 cursor-pointer">Mos</button>
+              </div>
+            </div>
+          </div>
+          <input id="loanTermSlider" type="range" min="1" max="30" step="1" value="5" class="oryo-slider w-full" />
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span id="termMinLabel">1 Yr</span>
+            <span id="termMidLabel">15 Yrs</span>
+            <span id="termMaxLabel">30 Yrs</span>
+          </div>
+        </div>
+
+        <!-- Extra Monthly Payment (Optional) -->
+        <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between gap-2">
+            <label for="extraPaymentInput" class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
+              Extra Monthly Payment <span class="text-xs font-normal text-slate-400">(Optional)</span>
+            </label>
+            <div class="flex items-center gap-1.5">
+              <span id="extraPrefix" class="text-xs font-mono font-semibold text-slate-400">$</span>
+              <input
+                id="extraPaymentInput"
+                type="number"
+                min="0"
+                max="1000000"
+                step="50"
+                value="0"
+                class="w-28 text-right rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 text-sm font-mono font-bold text-violet-600 dark:text-violet-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Copy Summary Button -->
+        <div class="pt-1">
+          <button
+            id="copySummaryBtn"
+            type="button"
+            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copySummaryText">Copy Loan Summary</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: EMI Summary & Amortization Schedule (7 cols) -->
+      <section aria-label="Loan calculation results" class="lg:col-span-7 space-y-6">
+
+        <!-- Main Monthly Payment & Breakdown Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-6">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Monthly Payment (EMI)</span>
+              <div class="flex items-baseline gap-2.5 mt-1">
+                <span id="monthlyEmiDisplay" class="text-3xl sm:text-5xl font-extrabold font-mono tracking-tight text-blue-600 dark:text-sky-400">$500.95</span>
+                <span class="text-xs font-medium text-slate-400">/ month</span>
+              </div>
+            </div>
+
+            <div class="text-left sm:text-right">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Estimated Payoff</span>
+              <p id="payoffDateDisplay" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-1">November 2031</p>
+              <span id="interestSavedBadge" class="hidden inline-block mt-1 px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
+                Saves $0 interest
+              </span>
+            </div>
+          </div>
+
+          <!-- Principal vs Interest Visual Stacked Bar -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span class="flex items-center gap-1.5 text-slate-700 dark:text-slate-200">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                Principal (<span id="principalPctLabel">83%</span>)
+              </span>
+              <span class="flex items-center gap-1.5 text-slate-700 dark:text-slate-200">
+                <span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>
+                Total Interest (<span id="interestPctLabel">17%</span>)
+              </span>
+            </div>
+
+            <div class="h-3.5 rounded-full overflow-hidden flex bg-slate-200 dark:bg-slate-800">
+              <div id="principalBar" class="h-full bg-gradient-to-r from-sky-500 to-blue-600 transition-all duration-200" style="width: 83%;"></div>
+              <div id="interestBar" class="h-full bg-violet-500 transition-all duration-200" style="width: 17%;"></div>
+            </div>
+          </div>
+
+          <!-- 3 Summary Boxes -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800">
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Loan Principal</span>
+              <span id="principalTotalDisplay" class="block text-sm sm:text-base font-bold font-mono text-slate-900 dark:text-white mt-1">$25,000.00</span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800">
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Interest</span>
+              <span id="interestTotalDisplay" class="block text-sm sm:text-base font-bold font-mono text-violet-600 dark:text-violet-400 mt-1">$5,056.92</span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800">
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Repayment</span>
+              <span id="grandTotalDisplay" class="block text-sm sm:text-base font-bold font-mono text-slate-900 dark:text-white mt-1">$30,056.92</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Amortization Schedule Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Amortization Schedule</h3>
+              <div class="inline-flex p-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold">
+                <button id="schedYearlyBtn" type="button" class="px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer">Yearly</button>
+                <button id="schedMonthlyBtn" type="button" class="px-2.5 py-1 rounded-md text-slate-500 dark:text-slate-400 cursor-pointer">Monthly</button>
+              </div>
+            </div>
+
+            <button
+              id="exportCsvBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+            >
+              Export CSV
+            </button>
+          </div>
+
+          <div class="custom-scrollbar max-h-72 overflow-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead class="sticky top-0 bg-slate-50 dark:bg-slate-800/95 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+                <tr>
+                  <th id="schedPeriodHeader" class="py-2.5 px-4 font-semibold">Year</th>
+                  <th class="py-2.5 px-4 font-semibold">Principal</th>
+                  <th class="py-2.5 px-4 font-semibold">Interest</th>
+                  <th class="py-2.5 px-4 font-semibold text-right">Balance</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 font-mono text-xs">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- OryoHub Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span>Part of</span>
+        <a href="https://oryohub.com" class="font-semibold text-blue-600 dark:text-sky-400 hover:underline">OryoHub.com</a>
+        <span>• Free Browser Utilities</span>
+      </div>
+      <span>Standard reducing-balance amortization formula.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const state = {
+        currency: '$',
+        amount: 25000,
+        rate: 7.5,
+        termValue: 5,
+        termUnit: 'years', // 'years' | 'months'
+        extraPayment: 0,
+        scheduleView: 'yearly', // 'yearly' | 'monthly'
+        monthlyRows: [],
+        yearlyRows: [],
+        summaryText: ''
+      };
+
+      const el = {
+        html: document.documentElement,
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        currBtns: document.querySelectorAll('.curr-btn'),
+        resetBtn: document.getElementById('resetBtn'),
+
+        amountPrefix: document.getElementById('amountPrefix'),
+        extraPrefix: document.getElementById('extraPrefix'),
+        loanAmountInput: document.getElementById('loanAmountInput'),
+        loanAmountSlider: document.getElementById('loanAmountSlider'),
+        interestRateInput: document.getElementById('interestRateInput'),
+        interestRateSlider: document.getElementById('interestRateSlider'),
+
+        loanTermInput: document.getElementById('loanTermInput'),
+        loanTermSlider: document.getElementById('loanTermSlider'),
+        termYearsBtn: document.getElementById('termYearsBtn'),
+        termMonthsBtn: document.getElementById('termMonthsBtn'),
+        termMinLabel: document.getElementById('termMinLabel'),
+        termMidLabel: document.getElementById('termMidLabel'),
+        termMaxLabel: document.getElementById('termMaxLabel'),
+
+        extraPaymentInput: document.getElementById('extraPaymentInput'),
+        copySummaryBtn: document.getElementById('copySummaryBtn'),
+        copySummaryText: document.getElementById('copySummaryText'),
+
+        monthlyEmiDisplay: document.getElementById('monthlyEmiDisplay'),
+        payoffDateDisplay: document.getElementById('payoffDateDisplay'),
+        interestSavedBadge: document.getElementById('interestSavedBadge'),
+
+        principalPctLabel: document.getElementById('principalPctLabel'),
+        interestPctLabel: document.getElementById('interestPctLabel'),
+        principalBar: document.getElementById('principalBar'),
+        interestBar: document.getElementById('interestBar'),
+
+        principalTotalDisplay: document.getElementById('principalTotalDisplay'),
+        interestTotalDisplay: document.getElementById('interestTotalDisplay'),
+        grandTotalDisplay: document.getElementById('grandTotalDisplay'),
+
+        schedYearlyBtn: document.getElementById('schedYearlyBtn'),
+        schedMonthlyBtn: document.getElementById('schedMonthlyBtn'),
+        schedPeriodHeader: document.getElementById('schedPeriodHeader'),
+        scheduleTableBody: document.getElementById('scheduleTableBody'),
+        exportCsvBtn: document.getElementById('exportCsvBtn')
+      };
+
+      function initTheme() {
+        try {
+          const saved = localStorage.getItem('oryohub_theme');
+          if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            el.html.classList.add('dark');
+          }
+        } catch (_) {}
+      }
+
+      function toggleTheme() {
+        const isDark = el.html.classList.toggle('dark');
+        try {
+          localStorage.setItem('oryohub_theme', isDark ? 'dark' : 'light');
+        } catch (_) {}
+      }
+
+      function formatMoney(val) {
+        const num = Number.isFinite(val) ? val : 0;
+        return `${state.currency}${num.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        })}`;
+      }
+
+      function setCurrency(symbol) {
+        state.currency = symbol;
+        el.amountPrefix.textContent = symbol.trim();
+        el.extraPrefix.textContent = symbol.trim();
+
+        el.currBtns.forEach((btn) => {
+          const active = btn.dataset.curr === symbol;
+          btn.className = active
+            ? 'curr-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer'
+            : 'curr-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer';
+        });
+
+        calculateLoan();
+      }
+
+      function setTermUnit(unit) {
+        if (state.termUnit === unit) return;
+        if (unit === 'months') {
+          state.termValue = Math.min(480, Math.max(1, Math.round(state.termValue * 12)));
+          el.loanTermSlider.min = '6';
+          el.loanTermSlider.max = '360';
+          el.loanTermSlider.step = '6';
+          el.termMinLabel.textContent = '6 Mos';
+          el.termMidLabel.textContent = '180 Mos';
+          el.termMaxLabel.textContent = '360 Mos';
+        } else {
+          state.termValue = Math.min(40, Math.max(1, Math.round(state.termValue / 12)));
+          el.loanTermSlider.min = '1';
+          el.loanTermSlider.max = '30';
+          el.loanTermSlider.step = '1';
+          el.termMinLabel.textContent = '1 Yr';
+          el.termMidLabel.textContent = '15 Yrs';
+          el.termMaxLabel.textContent = '30 Yrs';
+        }
+
+        state.termUnit = unit;
+        el.loanTermInput.value = state.termValue;
+        el.loanTermSlider.value = Math.min(Number(el.loanTermSlider.max), Math.max(Number(el.loanTermSlider.min), state.termValue));
+
+        el.termYearsBtn.className = unit === 'years'
+          ? 'px-2 py-1 rounded-md text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer'
+          : 'px-2 py-1 rounded-md text-xs font-semibold text-slate-500 dark:text-slate-400 cursor-pointer';
+        el.termMonthsBtn.className = unit === 'months'
+          ? 'px-2 py-1 rounded-md text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer'
+          : 'px-2 py-1 rounded-md text-xs font-semibold text-slate-500 dark:text-slate-400 cursor-pointer';
+
+        calculateLoan();
+      }
+
+      function calculateLoan() {
+        const principal = Math.max(1, state.amount);
+        const annualRate = Math.max(0, state.rate);
+        const totalMonths = Math.max(1, state.termUnit === 'years' ? Math.round(state.termValue * 12) : Math.round(state.termValue));
+        const monthlyRate = annualRate / 100 / 12;
+        const extra = Math.max(0, state.extraPayment);
+
+        // Standard monthly EMI
+        let baseEmi = 0;
+        if (monthlyRate === 0) {
+          baseEmi = principal / totalMonths;
+        } else {
+          const factor = Math.pow(1 + monthlyRate, totalMonths);
+          baseEmi = (principal * monthlyRate * factor) / (factor - 1);
+        }
+
+        const baselineTotalInterest = Math.max(0, baseEmi * totalMonths - principal);
+
+        // Simulate month-by-month amortization (handles extra payments cleanly)
+        let balance = principal;
+        let totalInterestPaid = 0;
+        let actualMonths = 0;
+        const monthlyRows = [];
+        const yearlyRows = [];
+
+        let yearPrincipal = 0;
+        let yearInterest = 0;
+
+        for (let m = 1; m <= totalMonths && balance > 0.005; m++) {
+          actualMonths = m;
+          const interestForMonth = balance * monthlyRate;
+          let principalForMonth = baseEmi + extra - interestForMonth;
+
+          if (principalForMonth > balance) {
+            principalForMonth = balance;
+          }
+
+          balance = Math.max(0, balance - principalForMonth);
+          totalInterestPaid += interestForMonth;
+
+          monthlyRows.push({
+            period: `Month ${m}`,
+            principal: principalForMonth,
+            interest: interestForMonth,
+            balance
+          });
+
+          yearPrincipal += principalForMonth;
+          yearInterest += interestForMonth;
+
+          if (m % 12 === 0 || balance <= 0.005) {
+            const yearNum = Math.ceil(m / 12);
+            yearlyRows.push({
+              period: `Year ${yearNum}`,
+              principal: yearPrincipal,
+              interest: yearInterest,
+              balance
+            });
+            yearPrincipal = 0;
+            yearInterest = 0;
+          }
+        }
+
+        state.monthlyRows = monthlyRows;
+        state.yearlyRows = yearlyRows;
+
+        const grandTotal = principal + totalInterestPaid;
+        const principalPct = grandTotal > 0 ? Math.round((principal / grandTotal) * 100) : 100;
+        const interestPct = 100 - principalPct;
+
+        el.monthlyEmiDisplay.textContent = formatMoney(baseEmi + extra);
+        el.principalTotalDisplay.textContent = formatMoney(principal);
+        el.interestTotalDisplay.textContent = formatMoney(totalInterestPaid);
+        el.grandTotalDisplay.textContent = formatMoney(grandTotal);
+
+        el.principalPctLabel.textContent = `${principalPct}%`;
+        el.interestPctLabel.textContent = `${interestPct}%`;
+        el.principalBar.style.width = `${principalPct}%`;
+        el.interestBar.style.width = `${interestPct}%`;
+
+        // Payoff date
+        const payoffDate = new Date();
+        payoffDate.setMonth(payoffDate.getMonth() + actualMonths);
+        el.payoffDateDisplay.textContent = payoffDate.toLocaleDateString('en-US', {
+          month: 'long',
+          year: 'numeric'
+        });
+
+        const savedInterest = Math.max(0, baselineTotalInterest - totalInterestPaid);
+        if (extra > 0 && savedInterest > 1) {
+          el.interestSavedBadge.classList.remove('hidden');
+          el.interestSavedBadge.textContent = `Saves ${formatMoney(savedInterest)} interest`;
+        } else {
+          el.interestSavedBadge.classList.add('hidden');
+        }
+
+        state.summaryText = `Loan Summary (OryoHub): Amount ${formatMoney(principal)} @ ${annualRate}% for ${totalMonths} mos | Monthly Payment: ${formatMoney(baseEmi + extra)} | Total Interest: ${formatMoney(totalInterestPaid)} | Total Repayment: ${formatMoney(grandTotal)}`;
+
+        renderScheduleTable();
+      }
+
+      function renderScheduleTable() {
+        const rows = state.scheduleView === 'yearly' ? state.yearlyRows : state.monthlyRows;
+        el.schedPeriodHeader.textContent = state.scheduleView === 'yearly' ? 'Year' : 'Month';
+
+        el.scheduleTableBody.innerHTML = rows
+          .map(
+            (r) => `
+              <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                <td class="py-2.5 px-4 font-sans font-semibold text-slate-700 dark:text-slate-200">${r.period}</td>
+                <td class="py-2.5 px-4 text-slate-600 dark:text-slate-300">${formatMoney(r.principal)}</td>
+                <td class="py-2.5 px-4 text-violet-600 dark:text-violet-400">${formatMoney(r.interest)}</td>
+                <td class="py-2.5 px-4 text-right font-semibold text-slate-900 dark:text-white">${formatMoney(r.balance)}</td>
+              </tr>
+            `
+          )
+          .join('');
+      }
+
+      function exportCsv() {
+        const rows = state.scheduleView === 'yearly' ? state.yearlyRows : state.monthlyRows;
+        if (!rows.length) return;
+
+        const lines = [
+          ['Period', 'Principal', 'Interest', 'Remaining Balance'].join(','),
+          ...rows.map((r) => [r.period, r.principal.toFixed(2), r.interest.toFixed(2), r.balance.toFixed(2)].join(','))
+        ];
+
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `oryohub-loan-schedule-${state.scheduleView}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function copySummary() {
+        if (!state.summaryText) return;
+        const ta = document.createElement('textarea');
+        ta.value = state.summaryText;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          el.copySummaryText.textContent = 'Copied to Clipboard!';
+          setTimeout(() => {
+            el.copySummaryText.textContent = 'Copy Loan Summary';
+          }, 1800);
+        } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      function resetAll() {
+        state.amount = 25000;
+        state.rate = 7.5;
+        state.termValue = 5;
+        state.extraPayment = 0;
+
+        el.loanAmountInput.value = 25000;
+        el.loanAmountSlider.value = 25000;
+        el.interestRateInput.value = 7.5;
+        el.interestRateSlider.value = 7.5;
+        el.extraPaymentInput.value = 0;
+
+        if (state.termUnit !== 'years') {
+          setTermUnit('years');
+        } else {
+          el.loanTermInput.value = 5;
+          el.loanTermSlider.value = 5;
+          calculateLoan();
+        }
+      }
+
+      // Bind Events
+      el.themeToggleBtn.addEventListener('click', toggleTheme);
+      el.resetBtn.addEventListener('click', resetAll);
+      el.copySummaryBtn.addEventListener('click', copySummary);
+      el.exportCsvBtn.addEventListener('click', exportCsv);
+
+      el.currBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setCurrency(btn.dataset.curr));
+      });
+
+      el.loanAmountInput.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        if (!Number.isNaN(val) && val > 0) {
+          state.amount = val;
+          el.loanAmountSlider.value = Math.min(500000, Math.max(1000, val));
+          calculateLoan();
+        }
+      });
+
+      el.loanAmountSlider.addEventListener('input', (e) => {
+        state.amount = parseFloat(e.target.value);
+        el.loanAmountInput.value = state.amount;
+        calculateLoan();
+      });
+
+      el.interestRateInput.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        if (!Number.isNaN(val) && val >= 0) {
+          state.rate = val;
+          el.interestRateSlider.value = Math.min(30, Math.max(0.5, val));
+          calculateLoan();
+        }
+      });
+
+      el.interestRateSlider.addEventListener('input', (e) => {
+        state.rate = parseFloat(e.target.value);
+        el.interestRateInput.value = state.rate;
+        calculateLoan();
+      });
+
+      el.loanTermInput.addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        if (!Number.isNaN(val) && val >= 1) {
+          state.termValue = val;
+          el.loanTermSlider.value = Math.min(Number(el.loanTermSlider.max), Math.max(Number(el.loanTermSlider.min), val));
+          calculateLoan();
+        }
+      });
+
+      el.loanTermSlider.addEventListener('input', (e) => {
+        state.termValue = parseInt(e.target.value, 10);
+        el.loanTermInput.value = state.termValue;
+        calculateLoan();
+      });
+
+      el.termYearsBtn.addEventListener('click', () => setTermUnit('years'));
+      el.termMonthsBtn.addEventListener('click', () => setTermUnit('months'));
+
+      el.extraPaymentInput.addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        state.extraPayment = !Number.isNaN(val) && val >= 0 ? val : 0;
+        calculateLoan();
+      });
+
+      el.schedYearlyBtn.addEventListener('click', () => {
+        state.scheduleView = 'yearly';
+        el.schedYearlyBtn.className = 'px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer';
+        el.schedMonthlyBtn.className = 'px-2.5 py-1 rounded-md text-slate-500 dark:text-slate-400 cursor-pointer';
+        renderScheduleTable();
+      });
+
+      el.schedMonthlyBtn.addEventListener('click', () => {
+        state.scheduleView = 'monthly';
+        el.schedMonthlyBtn.className = 'px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs cursor-pointer';
+        el.schedYearlyBtn.className = 'px-2.5 py-1 rounded-md text-slate-500 dark:text-slate-400 cursor-pointer';
+        renderScheduleTable();
+      });
+
+      initTheme();
+      calculateLoan();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,368 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+  overflow-x: hidden;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* === Custom Floating Navy Pill Toolbar & Mobile Sticky Bar === */
+.orio-toolbar-dock {
+  position: sticky;
+  top: 64px;
+  z-index: 35;
+  background-color: #f1f5f9;
+  padding: 8px 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.orio-pill-bar {
+  background-color: #132245;
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 8px 14px;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.28), 0 4px 10px -4px rgba(15, 23, 42, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.orio-pill-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.orio-tool-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 62px;
+  height: 50px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.orio-tool-item:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.orio-tool-item.active-tool {
+  background-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+}
+
+.orio-divider {
+  width: 1px;
+  height: 32px;
+  background-color: rgba(148, 163, 184, 0.28);
+  flex-shrink: 0;
+}
+
+.orio-circle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  background-color: #243763;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+  flex-shrink: 0;
+}
+
+.orio-circle-btn:hover:not(:disabled) {
+  background-color: #324a82;
+}
+
+.orio-circle-btn:disabled {
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.orio-zoom-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 6px;
+  border-radius: 11px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background-color: rgba(255, 255, 255, 0.04);
+  flex-shrink: 0;
+}
+
+.orio-preview-btn {
+  height: 42px;
+  padding: 0 15px;
+  border-radius: 12px;
+  background-color: #243763;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  transition: background-color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.orio-preview-btn:hover {
+  background-color: #324a82;
+}
+
+.orio-download-btn {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background-color: #059669;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+  transition: background-color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.orio-download-btn:hover {
+  background-color: #10b981;
+}
+
+/* Mobile-specific fixed sizing & sticky positioning */
+@media (max-width: 767px) {
+  .orio-toolbar-dock {
+    top: 64px;
+    padding: 6px 8px;
+  }
+
+  .orio-pill-bar {
+    border-radius: 14px;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .orio-tool-item {
+    min-width: 54px;
+    height: 44px;
+    padding: 3px 6px;
+    font-size: 10px;
+    gap: 3px;
+  }
+
+  .orio-tool-item svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .orio-divider {
+    height: 26px;
+  }
+
+  .orio-circle-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .orio-zoom-pill {
+    height: 34px;
+    padding: 0 4px;
+  }
+
+  .orio-preview-btn,
+  .orio-download-btn {
+    height: 36px;
+    padding: 0 11px;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+
+  #properties-bar {
+    position: sticky;
+    top: 134px;
+    z-index: 34;
+    box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.08);
+  }
+}
+
+/* Annotation Overlays */
+.pdf-annotation {
+  position: absolute;
+  user-select: none;
+  transition: box-shadow 0.15s ease, outline-color 0.15s ease;
+}
+
+.pdf-annotation.text-annotation {
+  user-select: text;
+}
+
+@media (pointer: fine) and (min-width: 768px) {
+  .pdf-annotation {
+    cursor: grab;
+  }
+  .pdf-annotation:active {
+    cursor: grabbing;
+  }
+  .pdf-annotation.text-annotation.selected {
+    cursor: text;
+  }
+}
+
+@media (pointer: coarse), (max-width: 767px) {
+  .pdf-annotation {
+    cursor: pointer;
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+}
+
+.pdf-annotation.selected {
+  outline: 2px solid #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.22), 0 8px 20px -4px rgba(15, 23, 42, 0.25);
+  z-index: 30 !important;
+}
+
+.pdf-annotation.pulse-move {
+  outline: 2.5px solid #10b981;
+  box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.28);
+}
+
+.text-drag-bar {
+  position: absolute;
+  top: -22px;
+  right: 0;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px 4px 0 0;
+  cursor: grab;
+  user-select: none;
+  letter-spacing: 0.03em;
+  z-index: 45;
+}
+.text-drag-bar:active {
+  cursor: grabbing;
+}
+
+.annotation-hud {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  z-index: 45;
+}
+
+.resize-handle {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: #ffffff;
+  border: 2px solid #2563eb;
+  border-radius: 9999px;
+  z-index: 40;
+  display: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+@media (pointer: fine) and (min-width: 768px) {
+  .pdf-annotation.selected .resize-handle {
+    display: block;
+  }
+}
+
+.resize-handle.nw { top: -6px; left: -6px; cursor: nwse-resize; }
+.resize-handle.ne { top: -6px; right: -6px; cursor: nesw-resize; }
+.resize-handle.sw { bottom: -6px; left: -6px; cursor: nesw-resize; }
+.resize-handle.se { bottom: -6px; right: -6px; cursor: nwse-resize; }
+.resize-handle.e  { top: 50%; right: -6px; transform: translateY(-50%); cursor: ew-resize; }
+.resize-handle.s  { bottom: -6px; left: 50%; transform: translateX(-50%); cursor: ns-resize; }
+
+/* Crop Box Handles */
+.crop-handle {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #2563eb;
+  border: 2.5px solid #ffffff;
+  border-radius: 9999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  z-index: 20;
+  touch-action: none;
+}
+.crop-handle.nw { top: -9px; left: -9px; cursor: nwse-resize; }
+.crop-handle.ne { top: -9px; right: -9px; cursor: nesw-resize; }
+.crop-handle.sw { bottom: -9px; left: -9px; cursor: nesw-resize; }
+.crop-handle.se { bottom: -9px; right: -9px; cursor: nwse-resize; }
+.crop-handle.n  { top: -9px; left: 50%; transform: translateX(-50%); cursor: ns-resize; }
+.crop-handle.s  { bottom: -9px; left: 50%; transform: translateX(-50%); cursor: ns-resize; }
+.crop-handle.w  { top: 50%; left: -9px; transform: translateY(-50%); cursor: ew-resize; }
+.crop-handle.e  { top: 50%; right: -9px; transform: translateY(-50%); cursor: ew-resize; }
+
+.text-editable-box {
+  outline: none;
+  min-width: 40px;
+  min-height: 1.2em;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.25;
+  padding: 2px 4px;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  cursor: text;
+  -webkit-tap-highlight-color: rgba(37, 99, 235, 0.2);
+}
+
+.drop-active {
+  border-color: #2563eb !important;
+  background-color: rgba(37, 99, 235, 0.06) !important;
+}
+
+.format-option-card.active-format {
+  border-color: #2563eb;
+  background-color: #eff6ff;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+}
+
+.preview-format-tab.active-preview-tab {
+  background-color: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+}

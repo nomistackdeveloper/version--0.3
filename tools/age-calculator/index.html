@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Age Calculator — Exact Age, Generation, Zodiac &amp; Next Birthday | OryoHub</title>
+  <meta name="description" content="Calculate your exact age in years, months, days, weeks, and hours, plus your next birthday countdown, generation, and Western zodiac sign with descriptions locally in your browser on OryoHub." />
+  <meta name="keywords" content="age calculator, exact age calculator, date of birth calculator, birthday countdown, generation calculator, zodiac sign calculator, oryohub" />
+  <meta name="author" content="OryoHub" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://oryohub.com/tools/age-calculator/" />
+
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OryoHub" />
+  <meta property="og:url" content="https://oryohub.com/tools/age-calculator/" />
+  <meta property="og:title" content="Age Calculator — Exact Age, Generation &amp; Western Zodiac | OryoHub" />
+  <meta property="og:description" content="Calculate your exact age, total life stats, next birthday countdown, generation, and Western zodiac sign locally in your browser." />
+  <meta property="og:image" content="https://oryohub.com/assets/images/icon.png" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Age Calculator — OryoHub" />
+  <meta name="twitter:description" content="Calculate your exact age, next birthday countdown, generation, and zodiac sign locally in your browser with zero uploads." />
+  <meta name="twitter:image" content="https://oryohub.com/assets/images/icon.png" />
+
+  <!-- Brand Icons -->
+  <link rel="icon" type="image/png" href="../../assets/images/icon.png" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.png" />
+  <link rel="apple-touch-icon" href="../../assets/images/icon.png" />
+
+  <!-- JSON-LD Structured Data for SEO, AEO & GEO -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Age Calculator — OryoHub",
+          "url": "https://oryohub.com/tools/age-calculator/",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Runs 100% locally in browser.",
+          "description": "Free client-side Age Calculator showing exact age in years, months, and days, total weeks and hours lived, next birthday countdown, generation profile, and Western zodiac sign.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "OryoHub",
+            "url": "https://oryohub.com"
+          }
+        },
+        {
+          "@type": "HowTo",
+          "name": "How to Use the Age Calculator on OryoHub",
+          "description": "Calculate your exact chronological age, next birthday countdown, generation, and Western zodiac sign in four simple steps.",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Enter Your Date of Birth",
+              "text": "Select your birth date (day, month, and year) in the Date of Birth field."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Add Optional Birth Time or Target Date",
+              "text": "Optionally enter your exact birth time for precision down to the hour and minute, or change the target date to calculate your age on any past or future date."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Explore Your Age, Generation & Zodiac Profile",
+              "text": "View your exact age breakdown, total weeks and hours lived, next birthday countdown, generation description, and Western zodiac sign traits."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 4,
+              "name": "Copy Your Age Summary",
+              "text": "Click Copy Age Summary to save or share your formatted age breakdown, next birthday countdown, generation, and zodiac sign."
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How is exact age calculated across months with different lengths and leap years?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The OryoHub Age Calculator uses exact calendar arithmetic, accounting for 28-, 29-, 30-, and 31-day months as well as leap years (such as February 29) to display your true years, months, and remaining days."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I have to enter my exact birth time to use the Age Calculator?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Birth time is completely optional. If you leave the time field blank, the calculator automatically uses the start of your birth day (00:00) to compute your age, next birthday countdown, generation, and zodiac sign."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my date of birth and personal details saved on OryoHub servers?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The OryoHub Age Calculator runs 100% locally inside your web browser. Your date of birth, birth time, and calculated results are never uploaded, logged, or stored on any server."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-muted: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --accent: #1d4ed8;
+      --trust-bg: #ecfdf5;
+      --trust-border: #a7f3d0;
+      --trust-text: #065f46;
+      --trust-dot: #059669;
+      --border-color: #cbd5e1;
+      --container-max: 1200px;
+      --header-height: 68px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    /* Sticky Header matching OryoHub */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      min-height: var(--header-height);
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: var(--header-height);
+      padding-block: 8px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 170px;
+      height: 44px;
+      min-width: 170px;
+      min-height: 44px;
+      max-width: 170px;
+      max-height: 44px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      background-color: #e2e8f0;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--trust-bg);
+      border: 1px solid var(--trust-border);
+      color: var(--trust-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--trust-dot);
+      flex-shrink: 0;
+    }
+
+    /* Main Layout */
+    .main-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 1024px;
+      margin-inline: auto;
+      padding: 28px 16px 36px;
+    }
+
+    .page-head {
+      margin-bottom: 24px;
+    }
+
+    .page-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 8px;
+    }
+
+    .page-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #4f46e5;
+    }
+
+    .page-title {
+      font-size: clamp(1.6rem, 3.2vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .page-subtitle {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 24px;
+      }
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .two-col-grid {
+        grid-template-columns: 5fr 7fr;
+      }
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .link-action {
+      border: none;
+      background: transparent;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #1d4ed8;
+      cursor: pointer;
+    }
+
+    .link-action:hover {
+      text-decoration: underline;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .optional-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: #f1f5f9;
+      color: #475569;
+    }
+
+    .required-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .date-input {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .date-input:focus {
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+      background-color: #ffffff;
+    }
+
+    .field-hint {
+      font-size: 0.76rem;
+      color: #475569;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      color: #334155;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      background-color: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(90deg, #0284c7, #1d4ed8, #4f46e5);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .primary-btn:hover {
+      opacity: 0.95;
+    }
+
+    .error-banner {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .error-banner.visible {
+      display: block;
+    }
+
+    /* Results Column */
+    .results-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-age-box {
+      border-radius: 14px;
+      padding: 18px;
+      background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+      border: 1px solid #dbeafe;
+    }
+
+    .eyebrow-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1d4ed8;
+    }
+
+    .age-headline {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .age-unit-block {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .age-big-num {
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+
+    .age-unit-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .born-day-line {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    /* Next Birthday Countdown Card */
+    .birthday-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bday-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #065f46;
+    }
+
+    .bday-main {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #064e3b;
+      margin-top: 2px;
+    }
+
+    .bday-sub {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #047857;
+    }
+
+    /* Total Time Stats Grid */
+    .stats-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .stat-tile {
+      padding: 12px;
+      border-radius: 12px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .stat-name {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+    }
+
+    .stat-val {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 3px;
+    }
+
+    /* Generation & Western Zodiac Cards */
+    .persona-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .persona-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .persona-card {
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      background-color: #ffffff;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .persona-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .persona-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1d4ed8;
+    }
+
+    .persona-range {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: #f1f5f9;
+      color: #334155;
+    }
+
+    .persona-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .persona-desc {
+      font-size: 0.84rem;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    .persona-traits {
+      margin-top: 2px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    /* How to Use & FAQ Sections (SEO / AEO / GEO) */
+    .info-section {
+      margin-top: 24px;
+    }
+
+    .section-eyebrow {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1d4ed8;
+    }
+
+    .section-heading {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 4px;
+    }
+
+    .section-desc {
+      font-size: 0.875rem;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-card {
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+      padding: 16px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background-color: #1d4ed8;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .step-text {
+      font-size: 0.78rem;
+      color: #475569;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .faq-list {
+      margin-top: 8px;
+    }
+
+    .faq-item {
+      border-top: 1px solid #e2e8f0;
+      padding: 14px 0;
+    }
+
+    .faq-item:first-child {
+      border-top: none;
+    }
+
+    .faq-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f172a;
+      user-select: none;
+    }
+
+    .faq-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-plus {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background-color: #f1f5f9;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    details[open] .faq-plus {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #475569;
+      line-height: 1.6;
+      padding-right: 16px;
+    }
+
+    /* Shared Single-Row Footer matching OryoHub */
+    .site-footer {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 22px 0;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .footer-icon {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      min-height: 28px;
+      max-width: 28px;
+      max-height: 28px;
+      object-fit: contain;
+    }
+
+    .footer-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+
+    .footer-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .footer-nav a {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .footer-nav a:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .brand-logo {
+        width: 154px;
+        height: 40px;
+        min-width: 154px;
+        min-height: 40px;
+        max-width: 154px;
+        max-height: 40px;
+      }
+
+      .header-badge {
+        display: none;
+      }
+
+      .footer-nav {
+        gap: 10px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+  <!-- Google Tag Manager / Analytics -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  </script>
+
+  <!-- Google AdSense Script (Uncomment when applying/activating and replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID) -->
+  <!--
+  <script
+    async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+    crossorigin="anonymous"
+  ></script>
+  -->
+</head>
+<body>
+
+  <!-- Clean Sticky Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="../../index.html" class="brand-link" aria-label="OryoHub Home">
+        <img
+          src="../../assets/images/logo.png"
+          alt="OryoHub Logo"
+          class="brand-logo"
+          width="170"
+          height="44"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </a>
+
+      <div class="header-actions">
+        <a href="../../index.html" class="pill-btn">All Tools</a>
+        <div class="header-badge" aria-label="100% Client-Side Privacy">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>100% Client-Side &bull; Zero Server Storage</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-wrap">
+    <div class="page-head">
+      <div class="page-badge">
+        <span class="page-badge-dot" aria-hidden="true"></span>
+        Date &amp; Time Utility
+      </div>
+      <h1 class="page-title">Age Calculator</h1>
+      <p class="page-subtitle">
+        Find your exact age in years, months, days, weeks, and hours, plus your next birthday countdown, generation, and Western zodiac sign locally in your browser.
+      </p>
+    </div>
+
+    <!-- AdSense Portion 1: Top Banner Slot (Uncomment when AdSense is active) -->
+    <!--
+    <section aria-label="Sponsored banner" class="card" style="padding: 12px; text-align: center; margin-bottom: 20px;">
+      <p style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; margin-bottom: 6px;">Advertisement</p>
+      <ins
+        class="adsbygoogle"
+        style="display:block;width:100%;"
+        data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+        data-ad-slot="1111111111"
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      ></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </section>
+    -->
+
+    <!-- Main 2-Column Age Calculator Grid -->
+    <div class="two-col-grid">
+      <!-- Left Column: Date of Birth & Optional Time Inputs -->
+      <section aria-label="Date of birth inputs" class="card">
+        <div class="panel-head">
+          <h2 class="panel-title">Enter Date of Birth</h2>
+          <button id="resetBtn" type="button" class="link-action">Reset</button>
+        </div>
+
+        <div class="form-stack">
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="dobInput" class="field-label">Date of Birth (Day, Month, Year)</label>
+              <span class="required-pill">Required</span>
+            </div>
+            <input id="dobInput" type="date" class="date-input mono" required />
+            <div class="preset-row" aria-label="Sample birth years">
+              <button type="button" class="preset-btn" data-dob="2002-05-15">2002 (Gen Z)</button>
+              <button type="button" class="preset-btn" data-dob="1994-08-22">1994 (Millennial)</button>
+              <button type="button" class="preset-btn" data-dob="1976-11-04">1976 (Gen X)</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="birthTimeInput" class="field-label">Exact Birth Time</label>
+              <span class="optional-pill">Optional</span>
+            </div>
+            <input id="birthTimeInput" type="time" class="date-input mono" />
+            <p class="field-hint">
+              Leave blank if unknown—defaults to 12:00 AM (00:00) for standard date calculation.
+            </p>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="targetDateInput" class="field-label">Calculate Age on Date</label>
+              <button id="setTodayBtn" type="button" class="link-action">Use Today</button>
+            </div>
+            <input id="targetDateInput" type="date" class="date-input mono" />
+          </div>
+
+          <div id="dateErrorBanner" class="error-banner" role="alert">
+            Date of birth cannot be after the target calculation date.
+          </div>
+
+          <button id="copySummaryBtn" type="button" class="primary-btn">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copySummaryText">Copy Age Summary</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: Exact Age, Countdown, Total Time, Generation & Zodiac -->
+      <section aria-label="Calculated age results" class="results-stack">
+        <div class="card">
+          <div class="hero-age-box">
+            <span class="eyebrow-label mono">Exact Chronological Age</span>
+            <div class="age-headline">
+              <div class="age-unit-block">
+                <span id="ageYearsDisplay" class="age-big-num mono">24</span>
+                <span class="age-unit-text">Years</span>
+              </div>
+              <div class="age-unit-block">
+                <span id="ageMonthsDisplay" class="age-big-num mono">0</span>
+                <span class="age-unit-text">Months</span>
+              </div>
+              <div class="age-unit-block">
+                <span id="ageDaysDisplay" class="age-big-num mono">0</span>
+                <span class="age-unit-text">Days</span>
+              </div>
+            </div>
+            <p id="bornDaySummary" class="born-day-line">
+              Born on a Wednesday &bull; Exact time mode: Standard (00:00)
+            </p>
+          </div>
+
+          <!-- Next Birthday Countdown -->
+          <div class="birthday-box">
+            <div>
+              <span class="bday-title">Next Birthday Countdown</span>
+              <div id="nextBirthdayCountdown" class="bday-main mono">365 days remaining</div>
+            </div>
+            <div id="nextBirthdayDate" class="bday-sub">Turns 25 on Wednesday</div>
+          </div>
+
+          <!-- Total Time Lived Breakdown -->
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <span class="stat-name">Total Months</span>
+              <span id="totalMonthsDisplay" class="stat-val mono">288</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-name">Total Weeks</span>
+              <span id="totalWeeksDisplay" class="stat-val mono">1,252</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-name">Total Days</span>
+              <span id="totalDaysDisplay" class="stat-val mono">8,766</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-name">Total Hours</span>
+              <span id="totalHoursDisplay" class="stat-val mono">210,384</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-name">Total Minutes</span>
+              <span id="totalMinutesDisplay" class="stat-val mono">12,623,040</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-name">Total Seconds</span>
+              <span id="totalSecondsDisplay" class="stat-val mono">757,382,400</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generation & Western Zodiac Cards with Descriptions -->
+        <div class="persona-grid">
+          <article class="persona-card" aria-label="Generation profile">
+            <div class="persona-header">
+              <span class="persona-tag mono">Your Generation</span>
+              <span id="genYearsBadge" class="persona-range mono">1997 – 2012</span>
+            </div>
+            <h3 id="genNameDisplay" class="persona-title">Generation Z (Gen Z)</h3>
+            <p id="genDescDisplay" class="persona-desc">
+              Digital natives who grew up with smartphones, high-speed internet, and social platforms. Known for pragmatic thinking, self-directed learning, and global connectivity.
+            </p>
+            <p id="genTraitsDisplay" class="persona-traits">
+              Key Hallmarks: Mobile-first fluency, entrepreneurial drive, value-conscious decisions
+            </p>
+          </article>
+
+          <article class="persona-card" aria-label="Western zodiac profile">
+            <div class="persona-header">
+              <span class="persona-tag mono">Western Zodiac</span>
+              <span id="zodiacDatesBadge" class="persona-range mono">May 21 – Jun 20</span>
+            </div>
+            <h3 id="zodiacNameDisplay" class="persona-title">Gemini (Air Sign)</h3>
+            <p id="zodiacDescDisplay" class="persona-desc">
+              Symbolized by the Twins and ruled by Mercury, Gemini is known for quick wit, curiosity, adaptability, and expressive communication across diverse interests.
+            </p>
+            <p id="zodiacTraitsDisplay" class="persona-traits">
+              Element: Air &bull; Core Strengths: Curiosity, versatility, social agility
+            </p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- AdSense Portion 2: Lower Content Slot (Uncomment when AdSense is active) -->
+    <!--
+    <section aria-label="Sponsored placement" class="card" style="padding: 12px; text-align: center; margin-top: 24px;">
+      <p style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; margin-bottom: 6px;">Advertisement</p>
+      <ins
+        class="adsbygoogle"
+        style="display:block;width:100%;"
+        data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+        data-ad-slot="2222222222"
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      ></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </section>
+    -->
+
+    <!-- How to Use Section (SEO / AEO / GEO) -->
+    <section aria-labelledby="howToUseHeading" class="card info-section">
+      <div class="panel-head" style="margin-bottom: 0;">
+        <div>
+          <span class="section-eyebrow mono">Quick Guide</span>
+          <h2 id="howToUseHeading" class="section-heading">How to Use the Age Calculator</h2>
+          <p class="section-desc">
+            Calculate your exact chronological age, next birthday countdown, generation, and Western zodiac sign in four steps.
+          </p>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-badge mono">1</span>
+          <h3 class="step-title">Enter Date of Birth</h3>
+          <p class="step-text">
+            Choose your birth day, month, and year in the <strong>Date of Birth</strong> picker (or test a quick sample preset).
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-badge mono">2</span>
+          <h3 class="step-title">Add Optional Birth Time</h3>
+          <p class="step-text">
+            Enter your <strong>Exact Birth Time</strong> if you know it for hour-and-minute precision, or leave it blank to use standard day calculation.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-badge mono">3</span>
+          <h3 class="step-title">View Life Stats &amp; Zodiac</h3>
+          <p class="step-text">
+            Check your years, months, days, total weeks and hours lived, <strong>Next Birthday</strong> countdown, <strong>Generation</strong>, and <strong>Western Zodiac</strong> description.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-badge mono">4</span>
+          <h3 class="step-title">Copy Age Summary</h3>
+          <p class="step-text">
+            Click <strong>Copy Age Summary</strong> to copy your full age breakdown, birthday countdown, generation, and zodiac sign to your clipboard.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Dropdown FAQ Section (3 Questions for SEO / AEO / GEO) -->
+    <section aria-labelledby="faqHeading" class="card info-section">
+      <div class="panel-head" style="margin-bottom: 0;">
+        <div>
+          <span class="section-eyebrow mono">Age, Generation &amp; Privacy Reference</span>
+          <h2 id="faqHeading" class="section-heading">Frequently Asked Questions</h2>
+          <p class="section-desc">
+            Tap any question below to expand clear answers about leap-year math, optional birth time, and browser privacy.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>1. How is exact age calculated across months with different lengths and leap years?</span>
+            <span class="faq-plus mono" aria-hidden="true">+</span>
+          </summary>
+          <p class="faq-answer">
+            The OryoHub Age Calculator uses exact calendar arithmetic rather than a rough 365-day division. It accounts for <strong>28-, 29-, 30-, and 31-day months</strong> as well as leap years (such as February 29) so your years, months, and remaining days match official calendar milestones.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>2. Do I have to enter my exact birth time to use the Age Calculator?</span>
+            <span class="faq-plus mono" aria-hidden="true">+</span>
+          </summary>
+          <p class="faq-answer">
+            No. The <strong>Exact Birth Time</strong> field is completely optional. If you leave it empty, the tool automatically defaults to <strong>00:00 (12:00 AM)</strong> on your birth date so you still get accurate years, months, days, weeks, birthday countdown, generation, and zodiac insights.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>3. Are my date of birth and personal details stored on OryoHub servers?</span>
+            <span class="faq-plus mono" aria-hidden="true">+</span>
+          </summary>
+          <p class="faq-answer">
+            No. All date and age calculations run <strong>100% locally inside your web browser</strong>. Your date of birth, optional birth time, and generated results are never transmitted, logged, or stored on any external server.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Single-Row Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img
+          src="../../assets/images/icon.png"
+          alt="OryoHub Icon"
+          class="footer-icon"
+          width="28"
+          height="28"
+          loading="lazy"
+          decoding="async"
+        />
+        <span>OryoHub</span>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../pages/about.html">About</a>
+        <a href="../../pages/privacy-policy.html">Privacy Policy</a>
+        <a href="../../pages/terms.html">Terms of Service</a>
+        <a href="../../pages/contact.html">Contact</a>
+      </nav>
+
+      <p class="footer-copy">&copy; <span id="currentYear">2026</span> OryoHub. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      const DAYS_OF_WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+      const GENERATIONS = [
+        {
+          minYear: 2013,
+          maxYear: 2028,
+          name: 'Generation Alpha (Gen Alpha)',
+          range: '2013 – Present',
+          desc: 'The first generation born entirely in the 21st century, growing up alongside AI assistants, tablets, interactive media, and connected classrooms.',
+          traits: 'Key Hallmarks: AI-native adaptability, visual learning, digital-first interaction'
+        },
+        {
+          minYear: 1997,
+          maxYear: 2012,
+          name: 'Generation Z (Gen Z)',
+          range: '1997 – 2012',
+          desc: 'True digital natives who grew up with smartphones, high-speed internet, and social video platforms. Known for pragmatic thinking, self-directed learning, and global awareness.',
+          traits: 'Key Hallmarks: Mobile-first fluency, entrepreneurial drive, practical realism'
+        },
+        {
+          minYear: 1981,
+          maxYear: 1996,
+          name: 'Millennials (Generation Y)',
+          range: '1981 – 1996',
+          desc: 'The bridge generation that witnessed the rise of the web, social media, and mobile computing. Known for valuing meaningful work, collaboration, and digital flexibility.',
+          traits: 'Key Hallmarks: Tech adaptability, experience-focused, collaborative mindset'
+        },
+        {
+          minYear: 1965,
+          maxYear: 1980,
+          name: 'Generation X (Gen X)',
+          range: '1965 – 1980',
+          desc: 'Often called the latchkey generation, Gen X grew up during the birth of personal computers and cable TV. Known for independence, resourcefulness, and work-life pragmatism.',
+          traits: 'Key Hallmarks: Self-reliance, adaptability, grounded skepticism'
+        },
+        {
+          minYear: 1946,
+          maxYear: 1964,
+          name: 'Baby Boomers',
+          range: '1946 – 1964',
+          desc: 'Born during the post-World War II population boom, Boomers shaped modern industry, broadcast culture, and civic institutions through strong work ethic and optimism.',
+          traits: 'Key Hallmarks: Goal-oriented drive, institutional loyalty, leadership focus'
+        },
+        {
+          minYear: 1900,
+          maxYear: 1945,
+          name: 'The Silent Generation',
+          range: '1928 – 1945',
+          desc: 'Shaped by resilience, civic duty, and post-war rebuilding, this generation is admired for discipline, patience, and long-term dedication.',
+          traits: 'Key Hallmarks: Resilience, respect for tradition, steady perseverance'
+        }
+      ];
+
+      const ZODIAC_SIGNS = [
+        {
+          name: 'Capricorn',
+          element: 'Earth Sign',
+          dates: 'Dec 22 – Jan 19',
+          startMonth: 12, startDay: 22, endMonth: 1, endDay: 19,
+          desc: 'Symbolized by the Sea-Goat and ruled by Saturn, Capricorn is grounded, ambitious, and disciplined, steadily turning long-term plans into tangible achievements.',
+          traits: 'Element: Earth • Core Strengths: Discipline, strategic focus, dependability'
+        },
+        {
+          name: 'Aquarius',
+          element: 'Air Sign',
+          dates: 'Jan 20 – Feb 18',
+          startMonth: 1, startDay: 20, endMonth: 2, endDay: 18,
+          desc: 'Symbolized by the Water-Bearer and ruled by Uranus, Aquarius is forward-thinking, independent, and inventive, drawn to original ideas and community progress.',
+          traits: 'Element: Air • Core Strengths: Originality, humanitarian vision, independence'
+        },
+        {
+          name: 'Pisces',
+          element: 'Water Sign',
+          dates: 'Feb 19 – Mar 20',
+          startMonth: 2, startDay: 19, endMonth: 3, endDay: 20,
+          desc: 'Symbolized by Two Fishes and ruled by Neptune, Pisces is empathetic, imaginative, and intuitive, blending artistic sensitivity with deep emotional understanding.',
+          traits: 'Element: Water • Core Strengths: Empathy, creativity, intuition'
+        },
+        {
+          name: 'Aries',
+          element: 'Fire Sign',
+          dates: 'Mar 21 – Apr 19',
+          startMonth: 3, startDay: 21, endMonth: 4, endDay: 19,
+          desc: 'The first sign of the zodiac, symbolized by the Ram and ruled by Mars. Aries is bold, energetic, and pioneering, eager to take initiative and lead new ventures.',
+          traits: 'Element: Fire • Core Strengths: Courage, initiative, dynamic energy'
+        },
+        {
+          name: 'Taurus',
+          element: 'Earth Sign',
+          dates: 'Apr 20 – May 20',
+          startMonth: 4, startDay: 20, endMonth: 5, endDay: 20,
+          desc: 'Symbolized by the Bull and ruled by Venus, Taurus values stability, patience, and craftsmanship, bringing calm determination and reliability to every goal.',
+          traits: 'Element: Earth • Core Strengths: Patience, loyalty, practical consistency'
+        },
+        {
+          name: 'Gemini',
+          element: 'Air Sign',
+          dates: 'May 21 – Jun 20',
+          startMonth: 5, startDay: 21, endMonth: 6, endDay: 20,
+          desc: 'Symbolized by the Twins and ruled by Mercury, Gemini is known for quick wit, curiosity, adaptability, and expressive communication across diverse interests.',
+          traits: 'Element: Air • Core Strengths: Curiosity, versatility, social agility'
+        },
+        {
+          name: 'Cancer',
+          element: 'Water Sign',
+          dates: 'Jun 21 – Jul 22',
+          startMonth: 6, startDay: 21, endMonth: 7, endDay: 22,
+          desc: 'Symbolized by the Crab and ruled by the Moon, Cancer is protective, intuitive, and deeply loyal, creating strong bonds and supportive environments.',
+          traits: 'Element: Water • Core Strengths: Loyalty, emotional intelligence, care'
+        },
+        {
+          name: 'Leo',
+          element: 'Fire Sign',
+          dates: 'Jul 23 – Aug 22',
+          startMonth: 7, startDay: 23, endMonth: 8, endDay: 22,
+          desc: 'Symbolized by the Lion and ruled by the Sun, Leo radiates warmth, confidence, and generosity, inspiring others through creativity and natural leadership.',
+          traits: 'Element: Fire • Core Strengths: Confidence, generosity, creative leadership'
+        },
+        {
+          name: 'Virgo',
+          element: 'Earth Sign',
+          dates: 'Aug 23 – Sep 22',
+          startMonth: 8, startDay: 23, endMonth: 9, endDay: 22,
+          desc: 'Symbolized by the Maiden and ruled by Mercury, Virgo is analytical, detail-oriented, and thoughtful, excelling at solving problems with precision.',
+          traits: 'Element: Earth • Core Strengths: Precision, analytical clarity, helpfulness'
+        },
+        {
+          name: 'Libra',
+          element: 'Air Sign',
+          dates: 'Sep 23 – Oct 22',
+          startMonth: 9, startDay: 23, endMonth: 10, endDay: 22,
+          desc: 'Symbolized by the Scales and ruled by Venus, Libra seeks balance, fairness, and harmony, bringing diplomacy and aesthetic appreciation to relationships.',
+          traits: 'Element: Air • Core Strengths: Diplomacy, fairness, cooperative charm'
+        },
+        {
+          name: 'Scorpio',
+          element: 'Water Sign',
+          dates: 'Oct 23 – Nov 21',
+          startMonth: 10, startDay: 23, endMonth: 11, endDay: 21,
+          desc: 'Symbolized by the Scorpion and ruled by Pluto and Mars, Scorpio is resourceful, determined, and perceptive, known for deep focus and resilience.',
+          traits: 'Element: Water • Core Strengths: Determination, insight, resilience'
+        },
+        {
+          name: 'Sagittarius',
+          element: 'Fire Sign',
+          dates: 'Nov 22 – Dec 21',
+          startMonth: 11, startDay: 22, endMonth: 12, endDay: 21,
+          desc: 'Symbolized by the Archer and ruled by Jupiter, Sagittarius is optimistic, adventurous, and philosophical, driven by a love for exploration and truth.',
+          traits: 'Element: Fire • Core Strengths: Optimism, curiosity, adventurous spirit'
+        }
+      ];
+
+      const el = {
+        dobInput: document.getElementById('dobInput'),
+        birthTimeInput: document.getElementById('birthTimeInput'),
+        targetDateInput: document.getElementById('targetDateInput'),
+        setTodayBtn: document.getElementById('setTodayBtn'),
+        resetBtn: document.getElementById('resetBtn'),
+        dateErrorBanner: document.getElementById('dateErrorBanner'),
+        copySummaryBtn: document.getElementById('copySummaryBtn'),
+        copySummaryText: document.getElementById('copySummaryText'),
+
+        ageYearsDisplay: document.getElementById('ageYearsDisplay'),
+        ageMonthsDisplay: document.getElementById('ageMonthsDisplay'),
+        ageDaysDisplay: document.getElementById('ageDaysDisplay'),
+        bornDaySummary: document.getElementById('bornDaySummary'),
+
+        nextBirthdayCountdown: document.getElementById('nextBirthdayCountdown'),
+        nextBirthdayDate: document.getElementById('nextBirthdayDate'),
+
+        totalMonthsDisplay: document.getElementById('totalMonthsDisplay'),
+        totalWeeksDisplay: document.getElementById('totalWeeksDisplay'),
+        totalDaysDisplay: document.getElementById('totalDaysDisplay'),
+        totalHoursDisplay: document.getElementById('totalHoursDisplay'),
+        totalMinutesDisplay: document.getElementById('totalMinutesDisplay'),
+        totalSecondsDisplay: document.getElementById('totalSecondsDisplay'),
+
+        genYearsBadge: document.getElementById('genYearsBadge'),
+        genNameDisplay: document.getElementById('genNameDisplay'),
+        genDescDisplay: document.getElementById('genDescDisplay'),
+        genTraitsDisplay: document.getElementById('genTraitsDisplay'),
+
+        zodiacDatesBadge: document.getElementById('zodiacDatesBadge'),
+        zodiacNameDisplay: document.getElementById('zodiacNameDisplay'),
+        zodiacDescDisplay: document.getElementById('zodiacDescDisplay'),
+        zodiacTraitsDisplay: document.getElementById('zodiacTraitsDisplay')
+      };
+
+      let lastSummaryText = '';
+
+      function formatDateInputValue(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function parseLocalDateTime(dateStr, timeStr, useCurrentTimeIfBlank) {
+        if (!dateStr) return null;
+        const parts = dateStr.split('-').map(Number);
+        if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+
+        let hours = 0;
+        let minutes = 0;
+        let seconds = 0;
+
+        if (timeStr && timeStr.includes(':')) {
+          const tParts = timeStr.split(':').map(Number);
+          hours = tParts[0] || 0;
+          minutes = tParts[1] || 0;
+        } else if (useCurrentTimeIfBlank) {
+          const now = new Date();
+          hours = now.getHours();
+          minutes = now.getMinutes();
+          seconds = now.getSeconds();
+        }
+
+        return new Date(parts[0], parts[1] - 1, parts[2], hours, minutes, seconds);
+      }
+
+      function getGeneration(year) {
+        for (let i = 0; i < GENERATIONS.length; i++) {
+          if (year >= GENERATIONS[i].minYear && year <= GENERATIONS[i].maxYear) {
+            return GENERATIONS[i];
+          }
+        }
+        return year > 2028 ? GENERATIONS[0] : GENERATIONS[GENERATIONS.length - 1];
+      }
+
+      function getWesternZodiac(month, day) {
+        for (let i = 0; i < ZODIAC_SIGNS.length; i++) {
+          const z = ZODIAC_SIGNS[i];
+          if (z.startMonth === 12 && z.endMonth === 1) {
+            if ((month === 12 && day >= z.startDay) || (month === 1 && day <= z.endDay)) {
+              return z;
+            }
+          } else if (
+            (month === z.startMonth && day >= z.startDay) ||
+            (month === z.endMonth && day <= z.endDay)
+          ) {
+            return z;
+          }
+        }
+        return ZODIAC_SIGNS[0];
+      }
+
+      function calculateAge() {
+        const dobVal = el.dobInput.value;
+        const timeVal = el.birthTimeInput.value;
+        const targetVal = el.targetDateInput.value;
+
+        const now = new Date();
+        const todayStr = formatDateInputValue(now);
+        const isTargetToday = !targetVal || targetVal === todayStr;
+
+        const birthDate = parseLocalDateTime(dobVal, timeVal, false);
+        const targetDate = parseLocalDateTime(targetVal || todayStr, timeVal ? null : '00:00', Boolean(timeVal && isTargetToday));
+
+        if (!birthDate || !targetDate) return;
+
+        if (birthDate.getTime() > targetDate.getTime()) {
+          el.dateErrorBanner.classList.add('visible');
+          return;
+        }
+        el.dateErrorBanner.classList.remove('visible');
+
+        // Exact calendar Years, Months, Days
+        let years = targetDate.getFullYear() - birthDate.getFullYear();
+        let months = targetDate.getMonth() - birthDate.getMonth();
+        let days = targetDate.getDate() - birthDate.getDate();
+
+        if (days < 0) {
+          months -= 1;
+          const prevMonthLastDay = new Date(targetDate.getFullYear(), targetDate.getMonth(), 0).getDate();
+          days += prevMonthLastDay;
+        }
+
+        if (months < 0) {
+          years -= 1;
+          months += 12;
+        }
+
+        // Totals from exact elapsed milliseconds
+        const diffMs = Math.max(0, targetDate.getTime() - birthDate.getTime());
+        const totalSeconds = Math.floor(diffMs / 1000);
+        const totalMinutes = Math.floor(totalSeconds / 60);
+        const totalHours = Math.floor(totalMinutes / 60);
+        const totalDays = Math.floor(totalHours / 24);
+        const totalWeeks = Math.floor(totalDays / 7);
+        const totalMonths = (years * 12) + months;
+
+        // Next Birthday Countdown
+        const birthMonth = birthDate.getMonth();
+        const birthDay = birthDate.getDate();
+        let nextBdayYear = targetDate.getFullYear();
+        let nextBday = new Date(nextBdayYear, birthMonth, birthDay);
+
+        const targetMidnight = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
+        if (nextBday.getTime() < targetMidnight.getTime()) {
+          nextBdayYear += 1;
+          nextBday = new Date(nextBdayYear, birthMonth, birthDay);
+        }
+
+        const daysUntilBday = Math.round((nextBday.getTime() - targetMidnight.getTime()) / (1000 * 60 * 60 * 24));
+        const turningAge = nextBdayYear - birthDate.getFullYear();
+        const nextBdayWeekday = DAYS_OF_WEEK[nextBday.getDay()];
+
+        if (daysUntilBday === 0) {
+          el.nextBirthdayCountdown.textContent = 'Happy Birthday! Today is your birthday';
+          el.nextBirthdayDate.textContent = `Turning ${turningAge} today (${nextBdayWeekday})`;
+        } else {
+          el.nextBirthdayCountdown.textContent = `${daysUntilBday.toLocaleString()} ${daysUntilBday === 1 ? 'day' : 'days'} left`;
+          el.nextBirthdayDate.textContent = `Turns ${turningAge} on ${nextBdayWeekday}`;
+        }
+
+        // Update Main Age & Totals UI
+        el.ageYearsDisplay.textContent = String(years);
+        el.ageMonthsDisplay.textContent = String(months);
+        el.ageDaysDisplay.textContent = String(days);
+
+        const bornWeekday = DAYS_OF_WEEK[birthDate.getDay()];
+        const timeModeText = timeVal ? `Exact time (${timeVal})` : 'Standard date mode (00:00)';
+        el.bornDaySummary.textContent = `Born on a ${bornWeekday} • ${timeModeText}`;
+
+        el.totalMonthsDisplay.textContent = totalMonths.toLocaleString();
+        el.totalWeeksDisplay.textContent = totalWeeks.toLocaleString();
+        el.totalDaysDisplay.textContent = totalDays.toLocaleString();
+        el.totalHoursDisplay.textContent = totalHours.toLocaleString();
+        el.totalMinutesDisplay.textContent = totalMinutes.toLocaleString();
+        el.totalSecondsDisplay.textContent = totalSeconds.toLocaleString();
+
+        // Update Generation Card
+        const gen = getGeneration(birthDate.getFullYear());
+        el.genYearsBadge.textContent = gen.range;
+        el.genNameDisplay.textContent = gen.name;
+        el.genDescDisplay.textContent = gen.desc;
+        el.genTraitsDisplay.textContent = gen.traits;
+
+        // Update Western Zodiac Card
+        const zodiac = getWesternZodiac(birthMonth + 1, birthDay);
+        el.zodiacDatesBadge.textContent = zodiac.dates;
+        el.zodiacNameDisplay.textContent = `${zodiac.name} (${zodiac.element})`;
+        el.zodiacDescDisplay.textContent = zodiac.desc;
+        el.zodiacTraitsDisplay.textContent = zodiac.traits;
+
+        lastSummaryText = `Age Result (OryoHub): ${years} Years, ${months} Months, ${days} Days | Total: ${totalDays.toLocaleString()} days (${totalWeeks.toLocaleString()} weeks) | Next Birthday: ${daysUntilBday} days | Generation: ${gen.name} | Zodiac: ${zodiac.name}`;
+      }
+
+      function initDefaults() {
+        const today = new Date();
+        el.targetDateInput.value = formatDateInputValue(today);
+        el.dobInput.value = '2002-05-15';
+        el.birthTimeInput.value = '';
+        calculateAge();
+      }
+
+      el.dobInput.addEventListener('input', calculateAge);
+      el.birthTimeInput.addEventListener('input', calculateAge);
+      el.targetDateInput.addEventListener('input', calculateAge);
+
+      el.setTodayBtn.addEventListener('click', () => {
+        el.targetDateInput.value = formatDateInputValue(new Date());
+        calculateAge();
+      });
+
+      el.resetBtn.addEventListener('click', initDefaults);
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          el.dobInput.value = btn.dataset.dob;
+          calculateAge();
+        });
+      });
+
+      el.copySummaryBtn.addEventListener('click', () => {
+        if (!lastSummaryText) return;
+        const ta = document.createElement('textarea');
+        ta.value = lastSummaryText;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          el.copySummaryText.textContent = 'Copied to Clipboard!';
+          setTimeout(() => {
+            el.copySummaryText.textContent = 'Copy Age Summary';
+          }, 1800);
+        } catch (_) {}
+        document.body.removeChild(ta);
+      });
+
+      initDefaults();
+    })();
+  </script>
+
+  <!-- Deferred GTM so it never blocks initial render -->
+  <script>
+    window.addEventListener('load', function () {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV';
+      document.head.appendChild(s);
+    });
+  </script>
+</body>
+</html>

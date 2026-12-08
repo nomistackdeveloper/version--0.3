@@ -1,0 +1,3155 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>OryoHub PDF Editor – Free Online Multi-Page PDF Editor, Text &amp; Image Tool</title>
+  <meta name="description" content="Edit PDF files free online with OryoHub PDF Editor. Add or edit text, whiteout old text, insert, crop &amp; custom-resize images, and manage multi-page PDFs right in your browser with 100% privacy." />
+  <meta name="keywords" content="OryoHub PDF Editor, free online PDF editor, edit PDF text online, add image to PDF, crop image in PDF, multi-page PDF editor, browser PDF editor, oryohub" />
+  <meta name="author" content="OryoHub" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://oryohub.com/tools/pdf-editor/" />
+
+  <!-- Tab Logo (Matches Main index.html) -->
+  <link rel="icon" href="../../assets/images/icon.png" type="image/png" />
+
+  <!-- Google AdSense Account & Auto Ads Script (Commented out for AdSense application) -->
+  <!--
+  <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OryoHub PDF Editor" />
+  <meta property="og:title" content="OryoHub PDF Editor – Free Online Multi-Page PDF Editor" />
+  <meta property="og:description" content="Add text, whiteout old text, insert, crop &amp; resize images freely, and manage multi-page PDFs directly in your browser. Fast, private, and 100% free." />
+  <meta property="og:url" content="https://oryohub.com/tools/pdf-editor/" />
+  <meta property="og:image" content="https://oryohub.com/assets/images/og-banner.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OryoHub PDF Editor – Free Online Multi-Page PDF Editor" />
+  <meta name="twitter:description" content="Edit PDFs in your browser with zero uploads. Add text, crop &amp; custom-resize images, whiteout text, and organize multi-page PDFs." />
+  <meta name="twitter:image" content="https://oryohub.com/assets/images/og-banner.png" />
+
+  <!-- Structured Data: SoftwareApplication + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "OryoHub PDF Editor",
+        "url": "https://oryohub.com/tools/pdf-editor/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser (Windows, macOS, Linux, iOS, Android)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free browser-based multi-page PDF editor to add and edit text, whiteout old text, insert, crop, and freely resize images, and reorder or merge PDF pages locally.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "OryoHub",
+          "url": "https://oryohub.com"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is OryoHub PDF Editor completely free and private?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. OryoHub PDF Editor runs 100% locally inside your web browser. Your PDF files and images are never uploaded to any external server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I crop and freely resize images to any custom size on a PDF page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can upload or drag-and-drop PNG, JPG, or WebP images onto any page, crop them freely or with aspect-ratio presets, and resize them freely to any custom width and height."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does OryoHub PDF Editor work on mobile phones and tablets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. OryoHub PDF Editor renders crisp high-DPI PDF pages on mobile screens with pinch-to-zoom, button-controlled positioning, and dedicated resize and crop tools."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Tailwind CSS & Global Stylesheet -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../../assets/css/main.css" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- PDF.js & pdf-lib -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* === Custom Floating Navy Pill Toolbar & Mobile Sticky Bar === */
+    .orio-toolbar-dock {
+      position: sticky;
+      top: 64px; /* Sits right below the 64px (h-16) sticky header */
+      z-index: 35;
+      background-color: #f1f5f9;
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .orio-pill-bar {
+      background-color: #132245;
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 8px 14px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.28), 0 4px 10px -4px rgba(15, 23, 42, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .orio-pill-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .orio-tool-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 62px;
+      height: 50px;
+      padding: 4px 8px;
+      border-radius: 12px;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .orio-tool-item:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .orio-tool-item.active-tool {
+      background-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+    }
+
+    .orio-divider {
+      width: 1px;
+      height: 32px;
+      background-color: rgba(148, 163, 184, 0.28);
+      flex-shrink: 0;
+    }
+
+    .orio-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background-color: #243763;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .orio-circle-btn:hover:not(:disabled) {
+      background-color: #324a82;
+    }
+
+    .orio-circle-btn:disabled {
+      opacity: 0.38;
+      pointer-events: none;
+    }
+
+    .orio-zoom-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      padding: 0 6px;
+      border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background-color: rgba(255, 255, 255, 0.04);
+      flex-shrink: 0;
+    }
+
+    .orio-preview-btn {
+      height: 42px;
+      padding: 0 15px;
+      border-radius: 12px;
+      background-color: #243763;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      transition: background-color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .orio-preview-btn:hover {
+      background-color: #324a82;
+    }
+
+    .orio-download-btn {
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 12px;
+      background-color: #059669;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+      transition: background-color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .orio-download-btn:hover {
+      background-color: #10b981;
+    }
+
+    /* Mobile & Tablet Two-Row Toolbar Layout (Desktop stays single-row at >= 1024px) */
+    @media (max-width: 1023px) {
+      .orio-toolbar-dock {
+        top: 64px;
+        padding: 6px 8px;
+      }
+
+      .orio-pill-bar {
+        border-radius: 16px;
+        padding: 8px;
+        gap: 8px;
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+
+      .orio-pill-tools-row {
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px;
+      }
+
+      .orio-pill-actions-row {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+        padding-top: 6px;
+        border-top: 1px solid rgba(148, 163, 184, 0.22);
+      }
+
+      .orio-tool-item {
+        flex: 1 1 0;
+        min-width: 0;
+        height: 44px;
+        padding: 3px 4px;
+        font-size: 10px;
+        gap: 3px;
+      }
+
+      .orio-tool-item svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .orio-divider {
+        height: 26px;
+      }
+
+      .orio-circle-btn {
+        width: 34px;
+        height: 34px;
+      }
+
+      .orio-zoom-pill {
+        height: 34px;
+        padding: 0 4px;
+      }
+
+      .orio-preview-btn, .orio-download-btn {
+        height: 36px;
+        padding: 0 10px;
+        font-size: 12px;
+        border-radius: 10px;
+        gap: 5px;
+      }
+
+      /* Keep contextual Move / Size / Font bar pinned right below the 2-row toolbar */
+      #properties-bar {
+        position: sticky;
+        top: 168px;
+        z-index: 34;
+        box-shadow: 0 4px 10px -2px rgba(15, 23, 42, 0.08);
+      }
+    }
+
+    /* Annotation Overlays */
+    .pdf-annotation {
+      position: absolute;
+      user-select: none;
+      transition: box-shadow 0.15s ease, outline-color 0.15s ease;
+    }
+
+    .pdf-annotation.text-annotation {
+      user-select: text;
+    }
+
+    /* Desktop: grab cursor for mouse drag */
+    @media (pointer: fine) and (min-width: 768px) {
+      .pdf-annotation {
+        cursor: grab;
+      }
+      .pdf-annotation:active {
+        cursor: grabbing;
+      }
+      .pdf-annotation.text-annotation.selected {
+        cursor: text;
+      }
+    }
+
+    /* Mobile / Touch: prevent accidental touch dragging */
+    @media (pointer: coarse), (max-width: 767px) {
+      .pdf-annotation {
+        cursor: pointer;
+        touch-action: pan-x pan-y pinch-zoom;
+      }
+    }
+
+    .pdf-annotation.selected {
+      outline: 2px solid #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.22), 0 8px 20px -4px rgba(15, 23, 42, 0.25);
+      z-index: 30 !important;
+    }
+
+    .pdf-annotation.pulse-move {
+      outline: 2.5px solid #10b981;
+      box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.28);
+    }
+
+    .text-drag-bar {
+      position: absolute;
+      top: -22px;
+      right: 0;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px 4px 0 0;
+      cursor: grab;
+      user-select: none;
+      letter-spacing: 0.03em;
+      z-index: 45;
+    }
+    .text-drag-bar:active {
+      cursor: grabbing;
+    }
+
+    /* Live HUD badge above selected item */
+    .annotation-hud {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 0;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1;
+      padding: 4px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      z-index: 45;
+    }
+
+    /* Desktop Resize Handles */
+    .resize-handle {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      background: #ffffff;
+      border: 2px solid #2563eb;
+      border-radius: 9999px;
+      z-index: 40;
+      display: none;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    @media (pointer: fine) and (min-width: 768px) {
+      .pdf-annotation.selected .resize-handle {
+        display: block;
+      }
+    }
+
+    .resize-handle.nw { top: -6px; left: -6px; cursor: nwse-resize; }
+    .resize-handle.ne { top: -6px; right: -6px; cursor: nesw-resize; }
+    .resize-handle.sw { bottom: -6px; left: -6px; cursor: nesw-resize; }
+    .resize-handle.se { bottom: -6px; right: -6px; cursor: nwse-resize; }
+    .resize-handle.e  { top: 50%; right: -6px; transform: translateY(-50%); cursor: ew-resize; }
+    .resize-handle.s  { bottom: -6px; left: 50%; transform: translateX(-50%); cursor: ns-resize; }
+
+    /* Crop Box Handles */
+    .crop-handle {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: #2563eb;
+      border: 2.5px solid #ffffff;
+      border-radius: 9999px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      z-index: 20;
+      touch-action: none;
+    }
+    .crop-handle.nw { top: -9px; left: -9px; cursor: nwse-resize; }
+    .crop-handle.ne { top: -9px; right: -9px; cursor: nesw-resize; }
+    .crop-handle.sw { bottom: -9px; left: -9px; cursor: nesw-resize; }
+    .crop-handle.se { bottom: -9px; right: -9px; cursor: nwse-resize; }
+    .crop-handle.n  { top: -9px; left: 50%; transform: translateX(-50%); cursor: ns-resize; }
+    .crop-handle.s  { bottom: -9px; left: 50%; transform: translateX(-50%); cursor: ns-resize; }
+    .crop-handle.w  { top: 50%; left: -9px; transform: translateY(-50%); cursor: ew-resize; }
+    .crop-handle.e  { top: 50%; right: -9px; transform: translateY(-50%); cursor: ew-resize; }
+
+    .text-editable-box {
+      outline: none;
+      min-width: 40px;
+      min-height: 1.2em;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.25;
+      padding: 2px 4px;
+      user-select: text !important;
+      -webkit-user-select: text !important;
+      cursor: text;
+      -webkit-tap-highlight-color: rgba(37,99,235,0.2);
+    }
+
+    .drop-active {
+      border-color: #2563eb !important;
+      background-color: rgba(37, 99, 235, 0.06) !important;
+    }
+
+    .format-option-card.active-format {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+    }
+
+    .preview-format-tab.active-preview-tab {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+    }
+  </style>
+
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Hidden File Inputs -->
+  <input type="file" id="pdf-upload-input" accept="application/pdf,.pdf" class="hidden" multiple />
+  <input type="file" id="pdf-merge-input" accept="application/pdf,.pdf" class="hidden" multiple />
+  <input type="file" id="image-upload-input" accept="image/png,image/jpeg,image/jpg,image/webp" class="hidden" />
+
+  <!-- Top Navigation Bar (Matches Main index.html) -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="../../index.html" class="flex items-center group">
+        <img src="../../assets/images/logo.svg" alt="OryoHub Logo" class="h-20 w-auto object-contain">
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="../../index.html#tools-section" class="hover:text-brand-600 transition">All Tools</a>
+        <a href="../../index.html#tools-section" class="hover:text-brand-600 transition">Calculators</a>
+        <a href="../../index.html#tools-section" class="hover:text-brand-600 transition">Converters</a>
+        <a href="../../index.html#tools-section" class="hover:text-brand-600 transition">Generators</a>
+        <a href="../../index.html#tools-section" class="hover:text-brand-600 transition">Checkers</a>
+        <a href="../../pages/about.html" class="hover:text-brand-600 transition">About</a>
+      </nav>
+
+      <!-- Quick Action / Search Badge -->
+      <button type="button" id="header-upload-btn" class="flex items-center gap-2 text-xs font-medium text-slate-500 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg border border-slate-200 transition" title="Open PDF File">
+        <i data-lucide="file-up" class="w-3.5 h-3.5 text-brand-600"></i>
+        <span class="hidden sm:inline">Open PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-10 pb-8 sm:pt-14 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold mb-4">
+      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      100% Browser-Based • No Server Uploads • Free Forever
+    </div>
+
+    <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight max-w-3xl mx-auto leading-tight">
+      Edit Multi-Page PDFs, Crop &amp; Resize Images <span class="text-blue-600">Instantly</span>
+    </h1>
+    <p class="mt-3 sm:mt-4 text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto">
+      Add text, whiteout old text, insert, crop, and freely customize image sizes to any exact dimension, and organize multi-page PDFs right on your laptop or phone.
+    </p>
+
+    <!-- Primary Dropzone Box -->
+    <div id="hero-dropzone" class="mt-7 max-w-2xl mx-auto bg-white border-2 border-dashed border-slate-300 rounded-2xl p-6 sm:p-8 shadow-sm hover:border-blue-500 transition cursor-pointer">
+      <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+        </svg>
+      </div>
+      <p class="text-base sm:text-lg font-bold text-slate-800">Drop your PDF file(s) here or tap to browse</p>
+      <p class="text-xs sm:text-sm text-slate-500 mt-1">Supports single &amp; multi-page PDFs • Drop multiple PDFs to merge automatically</p>
+
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+        <button type="button" id="hero-upload-btn" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition">
+          Choose PDF File
+        </button>
+        <button type="button" id="loadSampleBtn" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold border border-slate-200 transition">
+          Try Multi-Page Sample
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Google AdSense Banner #1 (Commented out for AdSense application) -->
+  <!--
+  <aside aria-label="Advertisement" class="max-w-5xl mx-auto px-4 sm:px-6 mb-8 w-full min-h-[90px]">
+    <div class="w-full min-h-[90px] bg-white border border-slate-200/80 rounded-xl p-2 flex flex-col items-center justify-center overflow-hidden">
+      <span class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Advertisement</span>
+      <ins class="adsbygoogle"
+           style="display:block; width:100%; min-height:90px;"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="1111111111"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+    </div>
+  </aside>
+  -->
+
+  <!-- Interactive PDF Editor Workspace -->
+  <main id="editor-workspace" class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 pb-14">
+    <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-clip">
+
+      <!-- Sticky Floating Navy Pill Toolbar -->
+      <div class="orio-toolbar-dock">
+        <div class="orio-pill-bar no-scrollbar">
+
+          <!-- Left Vertical Icon-Over-Text Tools with Dividers -->
+          <div class="orio-pill-tools-row flex items-center gap-1 sm:gap-2 shrink-0">
+            <button type="button" data-tool="select" class="tool-btn orio-tool-item active-tool" title="Select & Inspect">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5" />
+              </svg>
+              <span>Select</span>
+            </button>
+
+            <div class="orio-divider"></div>
+
+            <button type="button" data-tool="text" class="tool-btn orio-tool-item" title="Click on PDF page to add text">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M12 6v14" />
+              </svg>
+              <span>Add Text</span>
+            </button>
+
+            <div class="orio-divider"></div>
+
+            <button type="button" data-tool="whiteout" class="tool-btn orio-tool-item" title="Cover old text with whiteout box">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <rect x="4" y="5" width="16" height="14" rx="3" />
+              </svg>
+              <span>Whiteout</span>
+            </button>
+
+            <div class="orio-divider"></div>
+
+            <button type="button" id="add-image-tool-btn" class="orio-tool-item" title="Upload or drop an image onto this page">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span>Add Image</span>
+            </button>
+          </div>
+
+          <!-- Center & Right Controls (Undo/Redo, Zoom, Preview & Download) -->
+          <div class="orio-pill-actions-row flex items-center gap-2 lg:gap-4 shrink-0">
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <button type="button" id="undo-btn" disabled class="orio-circle-btn" title="Undo (Ctrl+Z)">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a5 5 0 015 5v2M3 10l4-4m-4 4l4 4" />
+                </svg>
+              </button>
+
+              <button type="button" id="redo-btn" disabled class="orio-circle-btn" title="Redo (Ctrl+Y)">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 10H11a5 5 0 00-5 5v2m15-7l-4-4m4 4l-4 4" />
+                </svg>
+              </button>
+
+              <div class="orio-zoom-pill">
+                <button type="button" id="zoom-out-btn" class="w-7 h-7 rounded-md text-sm font-bold text-slate-200 hover:bg-white/10 transition" title="Zoom Out">−</button>
+                <span id="zoom-level-label" class="px-1.5 text-xs font-semibold text-white">100%</span>
+                <button type="button" id="zoom-fit-btn" class="px-1.5 py-0.5 rounded text-[10px] font-semibold text-blue-300 hover:bg-white/10 transition" title="Fit Page to Screen">Fit</button>
+                <button type="button" id="zoom-in-btn" class="w-7 h-7 rounded-md text-sm font-bold text-slate-200 hover:bg-white/10 transition" title="Zoom In">+</button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <button type="button" id="preview-doc-btn" class="orio-preview-btn" title="Preview your document in PDF, DOC, TEXT, or DOCX format">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                <span>Preview</span>
+              </button>
+
+              <button type="button" id="open-download-modal-btn" class="orio-download-btn" title="Choose file name and format (PDF, Text, DOC, DOCX)">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Download</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Contextual Properties & Mobile Positioning Bar -->
+      <div id="properties-bar" class="bg-slate-50 border-b border-slate-200 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div id="default-tool-hint" class="text-slate-600 flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-blue-600 shrink-0"></span>
+          <span id="tool-instruction-text">Select an item on the page to move, crop, or customize its size, or choose <strong>Add Text</strong> / <strong>Add Image</strong>.</span>
+        </div>
+
+        <!-- Selected Element Controls -->
+        <div id="selected-controls" class="hidden flex-wrap items-center gap-2 w-full justify-between">
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Text Specific Controls -->
+            <div id="text-props" class="hidden flex-wrap items-center gap-1.5">
+              <label class="font-semibold text-slate-600">Size (pt):</label>
+              <input type="number" id="prop-font-size" min="4" max="200" step="0.5" value="12" class="w-16 px-1.5 py-1 rounded border border-slate-300 bg-white text-slate-800 font-semibold" />
+              <div class="flex items-center bg-white border border-slate-300 rounded overflow-hidden">
+                <button type="button" id="font-size-minus" class="px-1.5 py-1 hover:bg-slate-100 font-bold text-slate-700" title="Decrease Font Size">A−</button>
+                <button type="button" id="font-size-plus" class="px-1.5 py-1 hover:bg-slate-100 font-bold text-slate-700 border-l border-slate-200" title="Increase Font Size">A+</button>
+              </div>
+              <input type="color" id="prop-font-color" value="#0f172a" class="w-7 h-7 p-0.5 rounded border border-slate-300 bg-white cursor-pointer" title="Text Color" />
+              <button type="button" id="prop-font-bold" class="px-2 py-1 rounded border border-slate-300 bg-white font-bold text-slate-700 hover:bg-slate-100" title="Toggle Bold">B</button>
+              <button type="button" id="prop-copy-text" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-100" title="Copy Text">Copy</button>
+              <button type="button" id="prop-paste-text" class="px-2 py-1 rounded border border-slate-300 bg-white font-semibold text-slate-700 hover:bg-slate-100" title="Paste Text">Paste</button>
+            </div>
+
+            <!-- Box / Image Custom Size & Crop Controls -->
+            <div id="box-props" class="hidden flex-wrap items-center gap-1.5">
+              <button type="button" id="prop-crop-image" class="hidden px-2.5 py-1 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white font-semibold flex items-center gap-1 shadow-xs transition" title="Crop Image">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 2v14a2 2 0 002 2h14M18 22V8a2 2 0 00-2-2H2" /></svg>
+                <span>Crop</span>
+              </button>
+
+              <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-md px-1.5 py-0.5">
+                <span class="text-[11px] font-semibold text-slate-500">W:</span>
+                <input type="number" id="prop-box-width" min="10" max="2000" value="150" class="w-14 text-xs font-mono font-semibold text-slate-800 focus:outline-none" title="Custom Width (pt)" />
+                <span class="text-slate-300">|</span>
+                <span class="text-[11px] font-semibold text-slate-500">H:</span>
+                <input type="number" id="prop-box-height" min="10" max="2000" value="100" class="w-14 text-xs font-mono font-semibold text-slate-800 focus:outline-none" title="Custom Height (pt)" />
+              </div>
+
+              <button type="button" id="prop-aspect-lock" class="px-2 py-1 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 font-semibold flex items-center gap-1 transition" title="Toggle Aspect Ratio Lock">
+                <span id="aspect-lock-icon">🔓</span>
+                <span id="aspect-lock-label">Free Size</span>
+              </button>
+
+              <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-md p-0.5">
+                <button type="button" id="size-w-minus" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 font-bold text-slate-700" title="Decrease Width">W−</button>
+                <button type="button" id="size-w-plus" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 font-bold text-slate-700" title="Increase Width">W+</button>
+                <button type="button" id="size-h-minus" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 font-bold text-slate-700" title="Decrease Height">H−</button>
+                <button type="button" id="size-h-plus" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 font-bold text-slate-700" title="Increase Height">H+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Way Hold-to-Move Nudge D-Pad -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-1.5 py-0.5 shadow-2xs">
+              <span class="text-[11px] font-semibold text-slate-500 mr-0.5">Move:</span>
+              <button type="button" data-nudge="left" class="nudge-btn w-7 h-7 rounded bg-slate-100 hover:bg-blue-600 hover:text-white active:bg-blue-700 font-bold text-slate-800 flex items-center justify-center transition" title="Move Left">◀</button>
+              <button type="button" data-nudge="up" class="nudge-btn w-7 h-7 rounded bg-slate-100 hover:bg-blue-600 hover:text-white active:bg-blue-700 font-bold text-slate-800 flex items-center justify-center transition" title="Move Up">▲</button>
+              <button type="button" data-nudge="down" class="nudge-btn w-7 h-7 rounded bg-slate-100 hover:bg-blue-600 hover:text-white active:bg-blue-700 font-bold text-slate-800 flex items-center justify-center transition" title="Move Down">▼</button>
+              <button type="button" data-nudge="right" class="nudge-btn w-7 h-7 rounded bg-slate-100 hover:bg-blue-600 hover:text-white active:bg-blue-700 font-bold text-slate-800 flex items-center justify-center transition" title="Move Right">▶</button>
+
+              <select id="nudge-step-select" class="ml-1 text-[11px] font-semibold bg-slate-100 border border-slate-200 rounded px-1 py-1 text-slate-700" title="Step distance">
+                <option value="1">1px</option>
+                <option value="5" selected>5px</option>
+                <option value="15">15px</option>
+              </select>
+            </div>
+
+            <button type="button" id="delete-selected-btn" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 font-semibold transition" title="Delete Selected Item">
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workspace Body -->
+      <div class="flex flex-col md:flex-row min-h-[560px]">
+        <aside id="pages-sidebar" class="w-full md:w-60 bg-slate-100 border-b md:border-b-0 md:border-r border-slate-200 p-3 flex flex-col gap-2.5 shrink-0">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Pages (<span id="page-count-badge">1</span>)</span>
+            <div class="flex items-center gap-1">
+              <button type="button" id="add-blank-page-btn" class="px-2 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold transition" title="Insert Blank Page">
+                + Page
+              </button>
+              <button type="button" id="merge-pdf-btn" class="px-2 py-1 rounded bg-white hover:bg-slate-200 text-slate-700 border border-slate-300 text-[11px] font-semibold transition" title="Append another PDF">
+                + Merge
+              </button>
+            </div>
+          </div>
+
+          <div id="thumbnails-container" class="flex md:flex-col gap-2.5 overflow-x-auto md:overflow-y-auto md:max-h-[560px] pb-1 no-scrollbar"></div>
+        </aside>
+
+        <div id="canvas-scroll-container" class="flex-1 bg-slate-200/80 overflow-auto p-3 sm:p-6 flex items-start justify-center relative min-h-[500px]">
+          <div id="pdf-stage-wrapper" class="relative bg-white shadow-xl border border-slate-300 my-auto select-none">
+            <canvas id="pdf-render-canvas" class="block"></canvas>
+            <div id="annotations-layer" class="absolute inset-0 overflow-visible"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Status Bar -->
+      <div class="bg-white border-t border-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+        <div class="flex items-center gap-2">
+          <button type="button" id="prev-page-btn" class="px-2.5 py-1 rounded-md border border-slate-300 hover:bg-slate-100 font-semibold disabled:opacity-40">← Prev</button>
+          <span class="font-semibold text-slate-800">Page <span id="current-page-num">1</span> of <span id="total-pages-num">1</span></span>
+          <button type="button" id="next-page-btn" class="px-2.5 py-1 rounded-md border border-slate-300 hover:bg-slate-100 font-semibold disabled:opacity-40">Next →</button>
+        </div>
+        <div class="text-[11px] text-slate-500">
+          <span class="hidden md:inline">Desktop: Drag items or corner handles freely • </span>
+          <span>Mobile: Tap text to type or use Move / Size buttons</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Google AdSense Banner #2 (Commented out for AdSense application) -->
+  <!--
+  <aside aria-label="Advertisement" class="max-w-5xl mx-auto px-4 sm:px-6 mb-12 w-full min-h-[90px]">
+    <div class="w-full min-h-[90px] bg-white border border-slate-200/80 rounded-xl p-2 flex flex-col items-center justify-center overflow-hidden">
+      <span class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Advertisement</span>
+      <ins class="adsbygoogle"
+           style="display:block; width:100%; min-height:90px;"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="2222222222"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+    </div>
+  </aside>
+  -->
+
+  <!-- Features Section -->
+  <section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-slate-200">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Everything You Need to Edit PDFs</h2>
+      <p class="mt-2 text-sm sm:text-base text-slate-600">Built for speed, precision, and privacy across desktop, tablet, and mobile devices.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold mb-3">T</div>
+        <h3 class="font-bold text-slate-900">Add &amp; Edit Text</h3>
+        <p class="mt-1.5 text-xs sm:text-sm text-slate-600">Place new text anywhere on any page—automatically matching nearby PDF font size—and customize weight and color.</p>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold mb-3">✂️</div>
+        <h3 class="font-bold text-slate-900">Crop &amp; Free Custom Image Size</h3>
+        <p class="mt-1.5 text-xs sm:text-sm text-slate-600">Insert signatures, logos, or photos, crop them with precision, and stretch or scale width &amp; height freely to any custom size.</p>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold mb-3">📄</div>
+        <h3 class="font-bold text-slate-900">Multi-Page Organizer</h3>
+        <p class="mt-1.5 text-xs sm:text-sm text-slate-600">Insert blank pages, merge multiple PDFs together, reorder thumbnails, or delete unwanted pages in one click.</p>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold mb-3">🔒</div>
+        <h3 class="font-bold text-slate-900">100% Client-Side Privacy</h3>
+        <p class="mt-1.5 text-xs sm:text-sm text-slate-600">Your documents never leave your device. All rendering, cropping, and PDF generation happens locally in your browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <h2 class="text-2xl font-extrabold text-slate-900 text-center mb-6">Frequently Asked Questions</h2>
+    <div class="space-y-3">
+      <details class="bg-white border border-slate-200 rounded-xl p-4" open>
+        <summary class="font-bold text-sm sm:text-base text-slate-900 cursor-pointer">Is OryoHub PDF Editor completely free and private?</summary>
+        <p class="mt-2 text-xs sm:text-sm text-slate-600">Yes. OryoHub PDF Editor runs 100% locally inside your web browser. Your PDF files and images are never uploaded to any server.</p>
+      </details>
+
+      <details class="bg-white border border-slate-200 rounded-xl p-4">
+        <summary class="font-bold text-sm sm:text-base text-slate-900 cursor-pointer">Does my PDF get saved on your server?</summary>
+        <p class="mt-2 text-xs sm:text-sm text-slate-600">No. Your PDF never leaves your device. Everything happens locally in your browser. We don't upload or store your files.</p>
+      </details>
+
+      <details class="bg-white border border-slate-200 rounded-xl p-4">
+        <summary class="font-bold text-sm sm:text-base text-slate-900 cursor-pointer">Can I crop and freely resize images to any custom size on a PDF page?</summary>
+        <p class="mt-2 text-xs sm:text-sm text-slate-600">Yes! Select any placed image and click <strong>Crop</strong> to trim it freely, then resize it freely to any custom width and height.</p>
+      </details>
+
+      <details class="bg-white border border-slate-200 rounded-xl p-4">
+        <summary class="font-bold text-sm sm:text-base text-slate-900 cursor-pointer">Does OryoHub PDF Editor work on mobile phones and tablets?</summary>
+        <p class="mt-2 text-xs sm:text-sm text-slate-600">Yes. Mobile devices get crisp high-DPI rendering, pinch-to-zoom, and button-controlled positioning and sizing so scrolling never shifts your layout accidentally.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-8 px-4 sm:px-6 text-center text-xs sm:text-sm text-slate-500">
+    <p class="font-semibold text-slate-700">OryoHub PDF Editor — <a href="../../index.html" class="text-blue-600 hover:underline">oryohub.com</a></p>
+    <p class="mt-1">© <span id="footer-year">2026</span> OryoHub. All processing occurs securely in your browser.</p>
+  </footer>
+
+  <!-- Multi-Format Document Preview Modal (PDF, DOC, TEXT, DOCX) -->
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-4xl w-full overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-sm">Document Preview</span>
+          <span id="preview-page-summary" class="text-[11px] font-mono bg-slate-800 text-blue-300 px-2 py-0.5 rounded">0 Pages</span>
+        </div>
+        <button type="button" id="close-preview-modal-btn" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+
+      <!-- 4-Format Preview Switcher Bar -->
+      <div class="px-4 py-2.5 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-bold text-slate-600 mr-1">Preview Format:</span>
+          <button type="button" data-preview-format="pdf" class="preview-format-tab active-preview-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-bold transition">
+            PDF (.pdf)
+          </button>
+          <button type="button" data-preview-format="doc" class="preview-format-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-bold transition">
+            DOC (.doc)
+          </button>
+          <button type="button" data-preview-format="txt" class="preview-format-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-bold transition">
+            TEXT (.txt)
+          </button>
+          <button type="button" data-preview-format="docx" class="preview-format-tab px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-bold transition">
+            DOCX (.docx)
+          </button>
+        </div>
+        <span id="preview-format-badge" class="text-[11px] font-semibold text-slate-500">Full visual layout, images &amp; annotations</span>
+      </div>
+
+      <div id="preview-pages-container" class="flex-1 bg-slate-200/90 p-4 sm:p-6 overflow-y-auto flex flex-col items-center gap-6">
+        <!-- Rendered preview pages appear here -->
+      </div>
+
+      <div class="px-4 py-3 bg-white border-t border-slate-200 flex items-center justify-between gap-2">
+        <span id="preview-footer-note" class="text-xs text-slate-500 hidden sm:inline">Previewing as PDF (.pdf)</span>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" id="close-preview-footer-btn" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-100">Close</button>
+          <button type="button" id="preview-to-download-btn" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">Download as PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Download File Name & Format Modal -->
+  <div id="download-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden">
+      <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+        <h2 class="font-bold text-sm sm:text-base">Download Document</h2>
+        <button type="button" id="close-download-modal-btn" class="text-slate-400 hover:text-white text-lg font-bold px-1">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <!-- File Name Input -->
+        <div>
+          <label for="export-filename-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+            File Name
+          </label>
+          <div class="flex items-center rounded-xl border border-slate-300 bg-slate-50 focus-within:border-blue-600 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-500/20 overflow-hidden transition">
+            <input
+              type="text"
+              id="export-filename-input"
+              value="oryohub-edited-document"
+              placeholder="Enter file name..."
+              class="flex-1 px-3.5 py-2.5 text-sm font-medium text-slate-900 bg-transparent focus:outline-none"
+            />
+            <span id="export-extension-badge" class="px-3 py-2.5 text-xs font-mono font-bold text-blue-700 bg-blue-50 border-l border-slate-200">
+              .pdf
+            </span>
+          </div>
+        </div>
+
+        <!-- Format Selector -->
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+            Choose Format
+          </span>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-export-format="pdf" class="format-option-card active-format text-left p-3 rounded-xl border border-slate-200 hover:border-blue-400 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-slate-900">PDF Document</span>
+                <span class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-700">.pdf</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">Full layout, images &amp; edits</p>
+            </button>
+
+            <button type="button" data-export-format="docx" class="format-option-card text-left p-3 rounded-xl border border-slate-200 hover:border-blue-400 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-slate-900">Word (DOCX)</span>
+                <span class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-700">.docx</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">Modern Word document</p>
+            </button>
+
+            <button type="button" data-export-format="doc" class="format-option-card text-left p-3 rounded-xl border border-slate-200 hover:border-blue-400 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-slate-900">Word (DOC)</span>
+                <span class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700">.doc</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">Classic Word format</p>
+            </button>
+
+            <button type="button" data-export-format="txt" class="format-option-card text-left p-3 rounded-xl border border-slate-200 hover:border-blue-400 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-slate-900">Plain Text</span>
+                <span class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">.txt</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1">Clean text from all pages</p>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+        <button type="button" id="cancel-download-btn" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-100">
+          Cancel
+        </button>
+        <button type="button" id="confirm-download-btn" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
+          Download Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Image Crop Modal -->
+  <div id="crop-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-3xl w-full overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-sm">Crop Image</span>
+          <span id="crop-dimensions-badge" class="text-[11px] font-mono bg-slate-800 text-blue-300 px-2 py-0.5 rounded">0 × 0 px</span>
+        </div>
+        <button type="button" id="close-crop-modal-btn" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+
+      <div class="px-4 py-2 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-semibold text-slate-600">Ratio:</span>
+          <button type="button" data-crop-ratio="free" class="crop-ratio-btn active px-2.5 py-1 rounded bg-blue-600 text-white font-semibold">Free</button>
+          <button type="button" data-crop-ratio="original" class="crop-ratio-btn px-2.5 py-1 rounded bg-white border border-slate-300 text-slate-700 font-semibold">Original</button>
+          <button type="button" data-crop-ratio="1" class="crop-ratio-btn px-2.5 py-1 rounded bg-white border border-slate-300 text-slate-700 font-semibold">1:1</button>
+          <button type="button" data-crop-ratio="1.3333" class="crop-ratio-btn px-2.5 py-1 rounded bg-white border border-slate-300 text-slate-700 font-semibold">4:3</button>
+          <button type="button" data-crop-ratio="1.7778" class="crop-ratio-btn px-2.5 py-1 rounded bg-white border border-slate-300 text-slate-700 font-semibold">16:9</button>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <button type="button" id="crop-inset-btn" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-slate-200 font-semibold text-slate-700">Inset −</button>
+          <button type="button" id="crop-expand-btn" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-slate-200 font-semibold text-slate-700">Expand +</button>
+          <button type="button" id="crop-reset-btn" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-slate-200 font-semibold text-slate-700">Reset</button>
+        </div>
+      </div>
+
+      <div class="flex-1 bg-slate-900 p-4 flex items-center justify-center overflow-auto min-h-[280px]">
+        <div id="crop-stage" class="relative inline-block select-none">
+          <img id="crop-preview-img" src="" alt="Crop Preview" class="max-h-[55vh] max-w-full block pointer-events-none" />
+          <div id="crop-box" class="absolute border-2 border-blue-400 bg-blue-500/10 shadow-[0_0_0_9999px_rgba(15,23,42,0.62)] cursor-move touch-none">
+            <div class="crop-handle nw" data-crop-dir="nw"></div>
+            <div class="crop-handle ne" data-crop-dir="ne"></div>
+            <div class="crop-handle sw" data-crop-dir="sw"></div>
+            <div class="crop-handle se" data-crop-dir="se"></div>
+            <div class="crop-handle n"  data-crop-dir="n"></div>
+            <div class="crop-handle s"  data-crop-dir="s"></div>
+            <div class="crop-handle w"  data-crop-dir="w"></div>
+            <div class="crop-handle e"  data-crop-dir="e"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 py-3 bg-white border-t border-slate-200 flex items-center justify-end gap-2">
+        <button type="button" id="cancel-crop-btn" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-100">Cancel</button>
+        <button type="button" id="apply-crop-btn" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm">Apply Crop</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg border border-slate-700"></div>
+
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+
+    const yearEl = document.getElementById('footer-year');
+    if (yearEl) {
+      yearEl.textContent = Math.max(2026, new Date().getFullYear());
+    }
+
+    /* Google AdSense initialization (Commented out for AdSense application)
+    function initAdSenseSlots() {
+      requestAnimationFrame(() => {
+        const slots = document.querySelectorAll('ins.adsbygoogle');
+        slots.forEach((slot) => {
+          if (!slot.dataset.adsbygoogleStatus && slot.offsetWidth > 0) {
+            try {
+              (window.adsbygoogle = window.adsbygoogle || []).push({});
+            } catch (e) {}
+          }
+        });
+      });
+    }
+    window.addEventListener('load', initAdSenseSlots);
+    */
+
+    const state = {
+      pdfBytes: null,
+      pdfJsDoc: null,
+      totalPages: 1,
+      currentPage: 1,
+      scale: 1.0,
+      fitToWidth: true,
+      activeTool: 'select',
+      selectedId: null,
+      focusTextId: null,
+      aspectLocked: false,
+      exportFormat: 'pdf',
+      previewFormat: 'pdf',
+      annotations: [],
+      pageTextItemsCache: {},
+      history: [],
+      historyIndex: -1,
+      activeRenderTask: null,
+      renderSequence: 0,
+      cropState: {
+        annotationId: null,
+        naturalWidth: 0,
+        naturalHeight: 0,
+        displayWidth: 0,
+        displayHeight: 0,
+        x: 0,
+        y: 0,
+        w: 0,
+        h: 0,
+        ratio: null
+      }
+    };
+
+    const pdfRenderCanvas = document.getElementById('pdf-render-canvas');
+    const pdfStageWrapper = document.getElementById('pdf-stage-wrapper');
+    const annotationsLayer = document.getElementById('annotations-layer');
+    const canvasScrollContainer = document.getElementById('canvas-scroll-container');
+    const thumbnailsContainer = document.getElementById('thumbnails-container');
+
+    function isMobileOrTouchDevice() {
+      return window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function generateId() {
+      return 'ann_' + Math.random().toString(36).substring(2, 10) + Date.now().toString(36);
+    }
+
+    function sanitizeFileName(rawName, fallback = 'oryohub-edited-document') {
+      const cleaned = (rawName || '')
+        .trim()
+        .replace(/\.(pdf|docx|doc|txt)$/i, '')
+        .replace(/[\\/:*?"<>|]+/g, '-')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '');
+      return cleaned || fallback;
+    }
+
+    function triggerBlobDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function extractPageTextMetrics(pageNum) {
+      if (state.pageTextItemsCache[pageNum]) return state.pageTextItemsCache[pageNum];
+      if (!state.pdfJsDoc) return [];
+
+      try {
+        const page = await state.pdfJsDoc.getPage(pageNum);
+        const viewport = page.getViewport({ scale: 1.0 });
+        const textContent = await page.getTextContent();
+        const items = [];
+
+        for (const item of textContent.items) {
+          if (!item.str || !item.str.trim()) continue;
+          const tx = pdfjsLib.Util.transform(viewport.transform, item.transform);
+          const fontHeight = Math.hypot(tx[2], tx[3]) || Math.hypot(tx[0], tx[1]) || item.height || 12;
+          const roundedSize = Math.max(6, Math.min(144, Math.round(fontHeight * 2) / 2));
+
+          items.push({
+            text: item.str,
+            x: tx[4],
+            y: tx[5] - fontHeight,
+            width: item.width || 20,
+            height: fontHeight,
+            fontSize: roundedSize
+          });
+        }
+        state.pageTextItemsCache[pageNum] = items;
+        return items;
+      } catch (err) {
+        return [];
+      }
+    }
+
+    async function detectFontSizeAtPoint(pageNum, clickX, clickY) {
+      const items = await extractPageTextMetrics(pageNum);
+      if (!items.length) return 12;
+
+      let directHit = null;
+      let minDirectDist = Infinity;
+      for (const item of items) {
+        if (
+          clickX >= item.x - 14 &&
+          clickX <= item.x + item.width + 14 &&
+          clickY >= item.y - 10 &&
+          clickY <= item.y + item.height + 10
+        ) {
+          const dist = Math.abs(clickY - (item.y + item.height / 2));
+          if (dist < minDirectDist) {
+            minDirectDist = dist;
+            directHit = item;
+          }
+        }
+      }
+      if (directHit) return directHit.fontSize;
+
+      let nearest = null;
+      let minDist = Infinity;
+      for (const item of items) {
+        const d = Math.hypot(clickX - (item.x + item.width / 2), clickY - (item.y + item.height / 2));
+        if (d < minDist) {
+          minDist = d;
+          nearest = item;
+        }
+      }
+      return nearest ? nearest.fontSize : 12;
+    }
+
+    function pushHistory() {
+      const snapshot = {
+        pdfBytes: state.pdfBytes ? new Uint8Array(state.pdfBytes) : null,
+        totalPages: state.totalPages,
+        currentPage: state.currentPage,
+        annotations: JSON.parse(JSON.stringify(state.annotations))
+      };
+      state.history = state.history.slice(0, state.historyIndex + 1);
+      state.history.push(snapshot);
+      if (state.history.length > 35) state.history.shift();
+      state.historyIndex = state.history.length - 1;
+      updateHistoryButtons();
+    }
+
+    function updateHistoryButtons() {
+      document.getElementById('undo-btn').disabled = state.historyIndex <= 0;
+      document.getElementById('redo-btn').disabled = state.historyIndex >= state.history.length - 1;
+    }
+
+    async function restoreHistorySnapshot(index) {
+      if (index < 0 || index >= state.history.length) return;
+      state.historyIndex = index;
+      const snap = state.history[index];
+      state.annotations = JSON.parse(JSON.stringify(snap.annotations));
+      state.selectedId = null;
+      state.focusTextId = null;
+      updateHistoryButtons();
+      updatePropertiesBar();
+
+      if (snap.pdfBytes) {
+        const bytesCopy = new Uint8Array(snap.pdfBytes);
+        state.pdfBytes = bytesCopy;
+        state.pageTextItemsCache = {};
+        state.pdfJsDoc = await pdfjsLib.getDocument({ data: new Uint8Array(bytesCopy) }).promise;
+        state.totalPages = state.pdfJsDoc.numPages;
+        state.currentPage = Math.min(Math.max(1, snap.currentPage), state.totalPages);
+      }
+      await renderThumbnails();
+      await renderCurrentPage();
+    }
+
+    document.getElementById('undo-btn').addEventListener('click', () => {
+      if (state.historyIndex > 0) {
+        restoreHistorySnapshot(state.historyIndex - 1);
+        showToast('Undid last change');
+      }
+    });
+
+    document.getElementById('redo-btn').addEventListener('click', () => {
+      if (state.historyIndex < state.history.length - 1) {
+        restoreHistorySnapshot(state.historyIndex + 1);
+        showToast('Redid change');
+      }
+    });
+
+    async function createSamplePDFBytes() {
+      const { PDFDocument, StandardFonts, rgb } = PDFLib;
+      const doc = await PDFDocument.create();
+      const fontBold = await doc.embedFont(StandardFonts.HelveticaBold);
+      const fontReg = await doc.embedFont(StandardFonts.Helvetica);
+
+      const pagesData = [
+        {
+          badge: 'PAGE 1 OF 3 • PROJECT PROPOSAL',
+          title: 'OryoHub Multi-Page PDF Sample',
+          subtitle: 'Edit text, insert & freely resize images, or crop graphics on every page.',
+          body: [
+            '1. Select "Add Text" in the toolbar and tap anywhere on this page to write.',
+            '2. Use "Whiteout" to cover existing text and place replacement text over it.',
+            '3. Click "Add Image" to insert a logo or signature, crop it, and set any custom size.',
+            '4. Switch between Page 1, Page 2, and Page 3 using the Pages sidebar.'
+          ]
+        },
+        {
+          badge: 'PAGE 2 OF 3 • INVOICE & SUMMARY',
+          title: 'Service Breakdown & Deliverables',
+          subtitle: 'Each page keeps its own independent text, whiteouts, and image layers.',
+          body: [
+            '• Client-Side PDF Rendering & High-DPI Mobile Support',
+            '• Custom Image Cropping & Free Dimension Resizing',
+            '• Multi-Page Merging, Reordering & Blank Page Insertion',
+            '• Multi-Format Preview & Export in PDF, DOCX, DOC, or TXT'
+          ]
+        },
+        {
+          badge: 'PAGE 3 OF 3 • APPROVAL & SIGNATURE',
+          title: 'Authorized Sign-Off Sheet',
+          subtitle: 'Place your signature image or approval stamp below.',
+          body: [
+            'Prepared By: OryoHub Digital Studio (oryohub.com)',
+            'Date: December 2026',
+            '',
+            'Signature / Stamp Area: [Insert & resize your signature image here]'
+          ]
+        }
+      ];
+
+      pagesData.forEach((p) => {
+        const page = doc.addPage([595.28, 841.89]);
+        const { width, height } = page.getSize();
+
+        page.drawRectangle({ x: 45, y: height - 95, width: width - 90, height: 48, color: rgb(0.94, 0.96, 1) });
+        page.drawText(p.badge, { x: 60, y: height - 76, size: 11, font: fontBold, color: rgb(0.15, 0.39, 0.92) });
+        page.drawText(p.title, { x: 45, y: height - 145, size: 22, font: fontBold, color: rgb(0.06, 0.09, 0.16) });
+        page.drawText(p.subtitle, { x: 45, y: height - 170, size: 12, font: fontReg, color: rgb(0.39, 0.45, 0.55) });
+        page.drawLine({ start: { x: 45, y: height - 188 }, end: { x: width - 45, y: height - 188 }, thickness: 1, color: rgb(0.88, 0.91, 0.94) });
+
+        let cursorY = height - 225;
+        p.body.forEach((line) => {
+          page.drawText(line, { x: 45, y: cursorY, size: 12, font: fontReg, color: rgb(0.15, 0.2, 0.28) });
+          cursorY -= 26;
+        });
+
+        page.drawText('Generated locally by OryoHub PDF Editor • oryohub.com', {
+          x: 45, y: 42, size: 9.5, font: fontReg, color: rgb(0.55, 0.6, 0.68)
+        });
+      });
+
+      return await doc.save();
+    }
+
+    async function loadPDFFromBytes(bytes, resetAnnotations = true) {
+      try {
+        const cleanBytes = new Uint8Array(bytes);
+        state.pdfBytes = cleanBytes;
+        state.pageTextItemsCache = {};
+        state.pdfJsDoc = await pdfjsLib.getDocument({ data: new Uint8Array(cleanBytes) }).promise;
+        state.totalPages = state.pdfJsDoc.numPages;
+        state.currentPage = 1;
+        state.fitToWidth = true;
+        if (resetAnnotations) {
+          state.annotations = [];
+          state.selectedId = null;
+          state.focusTextId = null;
+          state.history = [];
+          state.historyIndex = -1;
+        }
+        pushHistory();
+        updatePropertiesBar();
+        await renderThumbnails();
+        await renderCurrentPage();
+      } catch (err) {
+        showToast('Could not read PDF file.');
+      }
+    }
+
+    async function mergePDFBytes(extraBytes) {
+      try {
+        const { PDFDocument } = PDFLib;
+        const baseDoc = await PDFDocument.load(state.pdfBytes);
+        const donorDoc = await PDFDocument.load(extraBytes);
+        const copiedPages = await baseDoc.copyPages(donorDoc, donorDoc.getPageIndices());
+        copiedPages.forEach((p) => baseDoc.addPage(p));
+
+        const mergedBytes = await baseDoc.save();
+        state.pdfBytes = new Uint8Array(mergedBytes);
+        state.pageTextItemsCache = {};
+        state.pdfJsDoc = await pdfjsLib.getDocument({ data: new Uint8Array(mergedBytes) }).promise;
+        state.totalPages = state.pdfJsDoc.numPages;
+        pushHistory();
+        await renderThumbnails();
+        await renderCurrentPage();
+        showToast(`Merged ${copiedPages.length} page(s)!`);
+      } catch (err) {
+        showToast('Failed to merge PDF file.');
+      }
+    }
+
+    async function renderCurrentPage() {
+      if (!state.pdfJsDoc) return;
+      const seq = ++state.renderSequence;
+
+      if (state.activeRenderTask) {
+        try { state.activeRenderTask.cancel(); } catch (e) {}
+        state.activeRenderTask = null;
+      }
+
+      const page = await state.pdfJsDoc.getPage(state.currentPage);
+      if (seq !== state.renderSequence) return;
+
+      extractPageTextMetrics(state.currentPage);
+
+      const unscaledViewport = page.getViewport({ scale: 1.0 });
+      if (state.fitToWidth) {
+        const containerPadding = window.innerWidth < 768 ? 24 : 48;
+        const availableWidth = Math.max(260, canvasScrollContainer.clientWidth - containerPadding);
+        state.scale = Math.min(1.45, Math.max(0.4, availableWidth / unscaledViewport.width));
+      }
+
+      const cssViewport = page.getViewport({ scale: state.scale });
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const renderViewport = page.getViewport({ scale: state.scale * dpr });
+
+      pdfRenderCanvas.width = Math.floor(renderViewport.width);
+      pdfRenderCanvas.height = Math.floor(renderViewport.height);
+      pdfRenderCanvas.style.width = `${Math.floor(cssViewport.width)}px`;
+      pdfRenderCanvas.style.height = `${Math.floor(cssViewport.height)}px`;
+
+      pdfStageWrapper.style.width = `${Math.floor(cssViewport.width)}px`;
+      pdfStageWrapper.style.height = `${Math.floor(cssViewport.height)}px`;
+
+      const ctx = pdfRenderCanvas.getContext('2d');
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, pdfRenderCanvas.width, pdfRenderCanvas.height);
+
+      const renderTask = page.render({ canvasContext: ctx, viewport: renderViewport });
+      state.activeRenderTask = renderTask;
+
+      try {
+        await renderTask.promise;
+      } catch (err) {
+        if (err && err.name === 'RenderingCancelledException') return;
+      } finally {
+        if (state.activeRenderTask === renderTask) state.activeRenderTask = null;
+      }
+
+      if (seq !== state.renderSequence) return;
+
+      document.getElementById('zoom-level-label').textContent = `${Math.round(state.scale * 100)}%`;
+      document.getElementById('current-page-num').textContent = state.currentPage;
+      document.getElementById('total-pages-num').textContent = state.totalPages;
+      document.getElementById('page-count-badge').textContent = state.totalPages;
+      document.getElementById('prev-page-btn').disabled = state.currentPage <= 1;
+      document.getElementById('next-page-btn').disabled = state.currentPage >= state.totalPages;
+
+      renderAnnotationsLayer();
+      highlightActiveThumbnail();
+    }
+
+    async function renderThumbnails() {
+      if (!state.pdfJsDoc) return;
+      thumbnailsContainer.innerHTML = '';
+
+      for (let pageNum = 1; pageNum <= state.totalPages; pageNum++) {
+        const page = await state.pdfJsDoc.getPage(pageNum);
+        const vp = page.getViewport({ scale: 0.22 });
+
+        const card = document.createElement('div');
+        card.dataset.page = pageNum;
+        card.className = `thumb-card shrink-0 w-24 md:w-full bg-white rounded-xl border-2 p-1.5 flex flex-col items-center gap-1 cursor-pointer transition ${
+          pageNum === state.currentPage ? 'border-blue-600 shadow-sm' : 'border-slate-200 hover:border-blue-300'
+        }`;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.floor(vp.width);
+        canvas.height = Math.floor(vp.height);
+        canvas.className = 'rounded border border-slate-100 max-h-28 object-contain';
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+
+        const footer = document.createElement('div');
+        footer.className = 'w-full flex items-center justify-between px-1 text-[11px] font-semibold text-slate-600';
+        footer.innerHTML = `<span>Page ${pageNum}</span>`;
+
+        if (state.totalPages > 1) {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'text-rose-500 hover:text-rose-700 font-bold px-1';
+          delBtn.textContent = '✕';
+          delBtn.title = `Delete Page ${pageNum}`;
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            deletePage(pageNum);
+          });
+          footer.appendChild(delBtn);
+        }
+
+        card.appendChild(canvas);
+        card.appendChild(footer);
+
+        card.addEventListener('click', () => {
+          state.currentPage = pageNum;
+          state.selectedId = null;
+          state.focusTextId = null;
+          updatePropertiesBar();
+          renderCurrentPage();
+        });
+
+        thumbnailsContainer.appendChild(card);
+      }
+    }
+
+    function highlightActiveThumbnail() {
+      document.querySelectorAll('.thumb-card').forEach((el) => {
+        const p = Number(el.dataset.page);
+        if (p === state.currentPage) {
+          el.classList.add('border-blue-600', 'shadow-sm');
+          el.classList.remove('border-slate-200');
+        } else {
+          el.classList.remove('border-blue-600', 'shadow-sm');
+          el.classList.add('border-slate-200');
+        }
+      });
+    }
+
+    document.getElementById('add-blank-page-btn').addEventListener('click', async () => {
+      if (!state.pdfBytes) return;
+      const { PDFDocument } = PDFLib;
+      const doc = await PDFDocument.load(state.pdfBytes);
+      const refPage = doc.getPage(state.currentPage - 1);
+      const { width, height } = refPage.getSize();
+      doc.insertPage(state.currentPage, [width, height]);
+
+      state.annotations.forEach((ann) => {
+        if (ann.page > state.currentPage) ann.page += 1;
+      });
+
+      const updated = await doc.save();
+      state.pdfBytes = new Uint8Array(updated);
+      state.pageTextItemsCache = {};
+      state.pdfJsDoc = await pdfjsLib.getDocument({ data: new Uint8Array(updated) }).promise;
+      state.totalPages = state.pdfJsDoc.numPages;
+      state.currentPage += 1;
+      state.selectedId = null;
+      state.focusTextId = null;
+      pushHistory();
+      updatePropertiesBar();
+      await renderThumbnails();
+      await renderCurrentPage();
+      showToast(`Added blank Page ${state.currentPage}`);
+    });
+
+    async function deletePage(pageNum) {
+      if (state.totalPages <= 1) return;
+      const { PDFDocument } = PDFLib;
+      const doc = await PDFDocument.load(state.pdfBytes);
+      doc.removePage(pageNum - 1);
+
+      state.annotations = state.annotations
+        .filter((ann) => ann.page !== pageNum)
+        .map((ann) => (ann.page > pageNum ? { ...ann, page: ann.page - 1 } : ann));
+
+      const updated = await doc.save();
+      state.pdfBytes = new Uint8Array(updated);
+      state.pageTextItemsCache = {};
+      state.pdfJsDoc = await pdfjsLib.getDocument({ data: new Uint8Array(updated) }).promise;
+      state.totalPages = state.pdfJsDoc.numPages;
+      state.currentPage = Math.min(state.currentPage, state.totalPages);
+      state.selectedId = null;
+      state.focusTextId = null;
+      pushHistory();
+      updatePropertiesBar();
+      await renderThumbnails();
+      await renderCurrentPage();
+      showToast(`Deleted Page ${pageNum}`);
+    }
+
+    function focusEditableTextBox(textDiv, selectAll = false) {
+      requestAnimationFrame(() => {
+        textDiv.focus();
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(textDiv);
+        if (!selectAll) range.collapse(false);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      });
+    }
+
+    function renderAnnotationsLayer() {
+      annotationsLayer.innerHTML = '';
+      const pageAnns = state.annotations.filter((a) => a.page === state.currentPage);
+      const mobileMode = isMobileOrTouchDevice();
+
+      pageAnns.forEach((ann) => {
+        const el = document.createElement('div');
+        el.dataset.id = ann.id;
+        const isSelected = ann.id === state.selectedId;
+        el.className = `pdf-annotation ${ann.type === 'text' ? 'text-annotation' : ''} ${isSelected ? 'selected' : ''}`;
+        el.style.left = `${ann.x * state.scale}px`;
+        el.style.top = `${ann.y * state.scale}px`;
+
+        if (ann.type === 'text') {
+          const textDiv = document.createElement('div');
+          textDiv.className = 'text-editable-box';
+          textDiv.contentEditable = 'true';
+          textDiv.spellcheck = false;
+          textDiv.textContent = ann.text;
+          textDiv.style.fontSize = `${ann.fontSize * state.scale}px`;
+          textDiv.style.color = ann.color;
+          textDiv.style.fontWeight = ann.bold ? '700' : '400';
+
+          let textChanged = false;
+
+          textDiv.addEventListener('focus', () => {
+            if (state.selectedId !== ann.id) {
+              state.selectedId = ann.id;
+              updatePropertiesBar();
+              annotationsLayer.querySelectorAll('.pdf-annotation').forEach((node) => {
+                node.classList.toggle('selected', node.dataset.id === ann.id);
+              });
+            }
+          });
+
+          textDiv.addEventListener('input', () => {
+            ann.text = textDiv.innerText;
+            textChanged = true;
+          });
+
+          textDiv.addEventListener('paste', (e) => {
+            e.preventDefault();
+            const pastedText = (e.clipboardData || window.clipboardData).getData('text/plain');
+            const selection = window.getSelection();
+            if (selection.rangeCount) {
+              const range = selection.getRangeAt(0);
+              range.deleteContents();
+              const textNode = document.createTextNode(pastedText);
+              range.insertNode(textNode);
+              range.setStartAfter(textNode);
+              range.setEndAfter(textNode);
+              selection.removeAllRanges();
+              selection.addRange(range);
+            } else {
+              textDiv.textContent += pastedText;
+            }
+            ann.text = textDiv.innerText;
+            textChanged = true;
+          });
+
+          textDiv.addEventListener('blur', () => {
+            ann.text = textDiv.innerText;
+            if (textChanged) {
+              textChanged = false;
+              pushHistory();
+            }
+          });
+
+          textDiv.addEventListener('mousedown', (e) => {
+            e.stopPropagation();
+            if (state.selectedId !== ann.id) {
+              state.selectedId = ann.id;
+              updatePropertiesBar();
+              annotationsLayer.querySelectorAll('.pdf-annotation').forEach((node) => {
+                node.classList.toggle('selected', node.dataset.id === ann.id);
+              });
+            }
+          });
+
+          textDiv.addEventListener('touchstart', (e) => {
+            e.stopPropagation();
+            if (state.selectedId !== ann.id) {
+              state.selectedId = ann.id;
+              updatePropertiesBar();
+              annotationsLayer.querySelectorAll('.pdf-annotation').forEach((node) => {
+                node.classList.toggle('selected', node.dataset.id === ann.id);
+              });
+            }
+          }, { passive: true });
+
+          el.appendChild(textDiv);
+
+          // Desktop drag handle bar
+          if (isSelected && !mobileMode) {
+            const dragTab = document.createElement('div');
+            dragTab.className = 'text-drag-bar';
+            dragTab.textContent = '✥ Drag';
+            dragTab.title = 'Drag to move text box';
+            dragTab.addEventListener('mousedown', (e) => {
+              e.stopPropagation();
+              startDesktopDrag(e, ann, el);
+            });
+            el.appendChild(dragTab);
+          }
+
+          if (state.focusTextId === ann.id) {
+            state.focusTextId = null;
+            focusEditableTextBox(textDiv, ann.text === 'Type text here');
+          }
+        } else if (ann.type === 'whiteout') {
+          el.style.width = `${ann.width * state.scale}px`;
+          el.style.height = `${ann.height * state.scale}px`;
+          el.style.backgroundColor = '#ffffff';
+          el.style.border = isSelected ? '1px dashed #2563eb' : '1px solid #e2e8f0';
+        } else if (ann.type === 'image') {
+          el.style.width = `${ann.width * state.scale}px`;
+          el.style.height = `${ann.height * state.scale}px`;
+          const img = document.createElement('img');
+          img.src = ann.dataUrl;
+          img.alt = 'Inserted PDF Image';
+          img.className = 'w-full h-full block pointer-events-none';
+          img.style.objectFit = 'fill';
+          el.appendChild(img);
+        }
+
+        if (isSelected) {
+          const hud = document.createElement('div');
+          hud.className = 'annotation-hud';
+          if (ann.type === 'text') {
+            hud.textContent = `X:${Math.round(ann.x)} Y:${Math.round(ann.y)} • ${ann.fontSize}pt`;
+          } else {
+            hud.textContent = `X:${Math.round(ann.x)} Y:${Math.round(ann.y)} • ${Math.round(ann.width)}×${Math.round(ann.height)}`;
+          }
+          el.appendChild(hud);
+        }
+
+        if (ann.type === 'image' || ann.type === 'whiteout') {
+          ['nw', 'ne', 'sw', 'se', 'e', 's'].forEach((dir) => {
+            const handle = document.createElement('div');
+            handle.className = `resize-handle ${dir}`;
+            handle.dataset.dir = dir;
+            handle.addEventListener('mousedown', (e) => startDesktopResize(e, ann, dir));
+            el.appendChild(handle);
+          });
+        }
+
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (state.selectedId !== ann.id) {
+            state.selectedId = ann.id;
+            updatePropertiesBar();
+            if (ann.type !== 'text') {
+              renderAnnotationsLayer();
+            } else {
+              annotationsLayer.querySelectorAll('.pdf-annotation').forEach((node) => {
+                node.classList.toggle('selected', node.dataset.id === ann.id);
+              });
+              const box = el.querySelector('.text-editable-box');
+              if (box && document.activeElement !== box) {
+                focusEditableTextBox(box, ann.text === 'Type text here');
+              }
+            }
+          }
+        });
+
+        if (!mobileMode && ann.type !== 'text') {
+          el.addEventListener('mousedown', (e) => {
+            if (e.target.classList.contains('resize-handle')) return;
+            startDesktopDrag(e, ann, el);
+          });
+        }
+
+        annotationsLayer.appendChild(el);
+      });
+    }
+
+    function startDesktopDrag(e, ann, el) {
+      if (e.button !== 0) return;
+      if (state.selectedId !== ann.id) {
+        state.selectedId = ann.id;
+        updatePropertiesBar();
+        renderAnnotationsLayer();
+      }
+
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const origX = ann.x;
+      const origY = ann.y;
+      let moved = false;
+
+      function onMouseMove(ev) {
+        const dx = (ev.clientX - startX) / state.scale;
+        const dy = (ev.clientY - startY) / state.scale;
+        if (Math.abs(dx) > 1.5 || Math.abs(dy) > 1.5) moved = true;
+        if (!moved) return;
+
+        ann.x = Math.max(0, origX + dx);
+        ann.y = Math.max(0, origY + dy);
+        el.style.left = `${ann.x * state.scale}px`;
+        el.style.top = `${ann.y * state.scale}px`;
+        const hud = el.querySelector('.annotation-hud');
+        if (hud) {
+          hud.textContent = ann.type === 'text'
+            ? `X:${Math.round(ann.x)} Y:${Math.round(ann.y)} • ${ann.fontSize}pt`
+            : `X:${Math.round(ann.x)} Y:${Math.round(ann.y)} • ${Math.round(ann.width)}×${Math.round(ann.height)}`;
+        }
+      }
+
+      function onMouseUp() {
+        window.removeEventListener('mousemove', onMouseMove);
+        window.removeEventListener('mouseup', onMouseUp);
+        if (moved) {
+          pushHistory();
+          renderAnnotationsLayer();
+        }
+      }
+
+      window.addEventListener('mousemove', onMouseMove);
+      window.addEventListener('mouseup', onMouseUp);
+    }
+
+    function startDesktopResize(e, ann, dir) {
+      e.stopPropagation();
+      e.preventDefault();
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const origX = ann.x;
+      const origY = ann.y;
+      const origW = ann.width;
+      const origH = ann.height;
+      const ratio = origW / Math.max(1, origH);
+
+      function onMouseMove(ev) {
+        const dx = (ev.clientX - startX) / state.scale;
+        const dy = (ev.clientY - startY) / state.scale;
+
+        let newX = origX, newY = origY, newW = origW, newH = origH;
+        if (dir.includes('e')) newW = Math.max(16, origW + dx);
+        if (dir.includes('s')) newH = Math.max(16, origH + dy);
+        if (dir.includes('w')) {
+          newW = Math.max(16, origW - dx);
+          newX = origX + (origW - newW);
+        }
+        if (dir.includes('n')) {
+          newH = Math.max(16, origH - dy);
+          newY = origY + (origH - newH);
+        }
+
+        if (state.aspectLocked && (dir === 'nw' || dir === 'ne' || dir === 'sw' || dir === 'se')) {
+          newH = Math.max(16, newW / ratio);
+          if (dir.includes('n')) newY = origY + (origH - newH);
+        }
+
+        ann.x = Math.max(0, newX);
+        ann.y = Math.max(0, newY);
+        ann.width = newW;
+        ann.height = newH;
+
+        updatePropertiesBar();
+        renderAnnotationsLayer();
+      }
+
+      function onMouseUp() {
+        window.removeEventListener('mousemove', onMouseMove);
+        window.removeEventListener('mouseup', onMouseUp);
+        pushHistory();
+      }
+
+      window.addEventListener('mousemove', onMouseMove);
+      window.addEventListener('mouseup', onMouseUp);
+    }
+
+    // Canvas Tap/Click Handler (Works seamlessly on mobile touch & desktop click)
+    pdfStageWrapper.addEventListener('click', async (e) => {
+      if (e.target !== pdfRenderCanvas && e.target !== annotationsLayer) return;
+
+      const rect = pdfStageWrapper.getBoundingClientRect();
+      const clickX = (e.clientX - rect.left) / state.scale;
+      const clickY = (e.clientY - rect.top) / state.scale;
+
+      if (state.activeTool === 'text') {
+        const detectedFontSize = await detectFontSizeAtPoint(state.currentPage, clickX, clickY);
+
+        const newText = {
+          id: generateId(),
+          page: state.currentPage,
+          type: 'text',
+          x: Math.max(10, clickX),
+          y: Math.max(10, clickY - detectedFontSize * 0.65),
+          text: 'Type text here',
+          fontSize: detectedFontSize,
+          color: '#0f172a',
+          bold: false
+        };
+        state.annotations.push(newText);
+        state.selectedId = newText.id;
+        state.focusTextId = newText.id;
+        setActiveTool('select');
+        pushHistory();
+        updatePropertiesBar();
+        renderAnnotationsLayer();
+        showToast(`Added text (${detectedFontSize}pt)`);
+      } else if (state.activeTool === 'whiteout') {
+        const newWhiteout = {
+          id: generateId(),
+          page: state.currentPage,
+          type: 'whiteout',
+          x: Math.max(10, clickX),
+          y: Math.max(10, clickY),
+          width: 160,
+          height: 32
+        };
+        state.annotations.push(newWhiteout);
+        state.selectedId = newWhiteout.id;
+        setActiveTool('select');
+        pushHistory();
+        updatePropertiesBar();
+        renderAnnotationsLayer();
+      } else {
+        state.selectedId = null;
+        state.focusTextId = null;
+        updatePropertiesBar();
+        renderAnnotationsLayer();
+      }
+    });
+
+    function setActiveTool(tool) {
+      state.activeTool = tool;
+      document.querySelectorAll('.tool-btn').forEach((btn) => {
+        btn.classList.toggle('active-tool', btn.dataset.tool === tool);
+      });
+
+      const hints = {
+        select: 'Select an item on the page to move, crop, or customize its size, or choose Add Text / Add Image.',
+        text: 'Tap anywhere on the PDF page to add text (automatically matches nearby PDF font size).',
+        whiteout: 'Tap on the PDF page to place a whiteout mask over old text.'
+      };
+      document.getElementById('tool-instruction-text').textContent = hints[tool] || hints.select;
+    }
+
+    document.querySelectorAll('.tool-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setActiveTool(btn.dataset.tool));
+    });
+
+    function updatePropertiesBar() {
+      const selected = state.annotations.find((a) => a.id === state.selectedId);
+      const defaultHint = document.getElementById('default-tool-hint');
+      const selectedControls = document.getElementById('selected-controls');
+      const textProps = document.getElementById('text-props');
+      const boxProps = document.getElementById('box-props');
+      const cropBtn = document.getElementById('prop-crop-image');
+
+      if (!selected) {
+        defaultHint.classList.remove('hidden');
+        selectedControls.classList.add('hidden');
+        selectedControls.classList.remove('flex');
+        return;
+      }
+
+      defaultHint.classList.add('hidden');
+      selectedControls.classList.remove('hidden');
+      selectedControls.classList.add('flex');
+
+      if (selected.type === 'text') {
+        textProps.classList.remove('hidden');
+        textProps.classList.add('flex');
+        boxProps.classList.add('hidden');
+        boxProps.classList.remove('flex');
+
+        document.getElementById('prop-font-size').value = selected.fontSize;
+        document.getElementById('prop-font-color').value = selected.color;
+        document.getElementById('prop-font-bold').classList.toggle('bg-blue-100', selected.bold);
+      } else {
+        textProps.classList.add('hidden');
+        textProps.classList.remove('flex');
+        boxProps.classList.remove('hidden');
+        boxProps.classList.add('flex');
+
+        document.getElementById('prop-box-width').value = Math.round(selected.width);
+        document.getElementById('prop-box-height').value = Math.round(selected.height);
+
+        if (selected.type === 'image') {
+          cropBtn.classList.remove('hidden');
+        } else {
+          cropBtn.classList.add('hidden');
+        }
+      }
+    }
+
+    document.getElementById('prop-font-size').addEventListener('input', (e) => {
+      const ann = state.annotations.find((a) => a.id === state.selectedId);
+      if (ann && ann.type === 'text') {
+        ann.fontSize = Math.max(4, Math.min(200, Number(e.target.value) || 12));
+        renderAnnotationsLayer();
+      }
+    });
+    document.getElementById('prop-font-size').addEventListener('change', pushHistory);
+
+    document.getElementById('font-size-minus').addEventListener('click', () => {
+      const ann = state.annotations.find((a) => a.id === state.selectedId);
+      if (ann && ann.type === 'text') {
+        ann.fontSize = Math.max(4, +(ann.fontSize - 1).toFixed(1));
+        document.getElementById('prop-font-size').value = ann.fontSize;
+        pushHistory();
+        renderAnnotationsLayer();
+      }
+    });
+
+    document.getElementById('font-size-plus').addEventListener('click', () => {
+      const ann = state.annotations.find((a) => a.id === state.selectedId);
+      if (ann && ann.type === 'text') {
+        ann.fontSize = Math.min(200, +(ann.fontSize + 1).toFixed(1));
+        document.getElementById('prop-font-size').value = ann.fontSize;
+        pushHistory();
+        renderAnnotationsLayer();
+      }
+    });
+
+    document.getElementById('prop-font-color').addEventListener('input', (e) => {
+      const ann = state.annotations.find((a) => a.id === state.selectedId);
+      if (ann && ann.type === 'text') {
+        ann.color = e.target.value;
+        renderAnnotationsLayer();
+      }
+    });
+    document.getElementById('prop-font-color').addEventListener('change', pushHistory);
+
+    document.getElementById('prop-font-bold').addEventListener('click', () => {
+      const ann = state.annotations.find((a) => a.id === state.selectedId);
+      if (ann && ann.type === 'text') {
+        ann.bold = !ann.bold;
+        pushHistory();
+        updatePropertiesBar();
+        renderAnnotationsLayer();
+      }
+    });
+
+    document.getElementById('prop-copy-text').addEventListener('click', async () => {
+      const ann = state.annotations.find((a) => a.id === state.selectedId);
+      if (!ann || ann.type !== 'text') return;
+      try {
+        await navigator.clipboard.writeText(ann.text || '');
+        showToast('Text copied!');
+      } catch (err) {
+        showToast('Press and hold text to copy');
+      }
+    });
+
+    document.getElementById('prop-paste-text').addEventListener('click', async () => {
+      const ann = state.annotations.find((a) => a.id === state.selectedId);
+      if (!ann || ann.type !== 'text') return;
+      try {
+        const clipText = await navigator.clipboard.readText();
+        if (clipText) {
+          ann.text = (ann.text === 'Type text here' ? '' : ann.text) + clipText;
+          state.focusTextId = ann.id;
+          pushHistory();
+          renderAnnotationsLayer();
+          showToast('Pasted text!');
+        }
+      } catch (err) {
+        showToast('Tap inside text box to paste');
+      }
+    });
+
+    document.getElementById('prop-box-width').addEventListener('input', (e) => {
+      const ann = state.annotations.find((a) => a.id === state.selectedId);
+      if (!ann || (ann.type !== 'image' && ann.type !== 'whiteout')) return;
+      const val = Math.max(10, Number(e.target.value) || 10);
+      if (state.aspectLocked && ann.height > 0) {
+        const ratio = ann.width / ann.height;
+        ann.height = Math.max(10, Math.round(val / ratio));
+        document.getElementById('prop-box-height').value = ann.height;
+      }
+      ann.width = val;
+      renderAnnotationsLayer();
+    });
+    document.getElementById('prop-box-width').addEventListener('change', pushHistory);
+
+    document.getElementById('prop-box-height').addEventListener('input', (e) => {
+      const ann = state.annotations.find((a) => a.id === state.selectedId);
+      if (!ann || (ann.type !== 'image' && ann.type !== 'whiteout')) return;
+      const val = Math.max(10, Number(e.target.value) || 10);
+      if (state.aspectLocked && ann.width > 0) {
+        const ratio = ann.width / ann.height;
+        ann.width = Math.max(10, Math.round(val * ratio));
+        document.getElementById('prop-box-width').value = ann.width;
+      }
+      ann.height = val;
+      renderAnnotationsLayer();
+    });
+    document.getElementById('prop-box-height').addEventListener('change', pushHistory);
+
+    document.getElementById('prop-aspect-lock').addEventListener('click', () => {
+      state.aspectLocked = !state.aspectLocked;
+      document.getElementById('aspect-lock-icon').textContent = state.aspectLocked ? '🔒' : '🔓';
+      document.getElementById('aspect-lock-label').textContent = state.aspectLocked ? 'Locked' : 'Free Size';
+      showToast(state.aspectLocked ? 'Aspect ratio locked' : 'Free custom sizing enabled');
+    });
+
+    function adjustBoxSize(dw, dh) {
+      const ann = state.annotations.find((a) => a.id === state.selectedId);
+      if (!ann || (ann.type !== 'image' && ann.type !== 'whiteout')) return;
+      const step = Number(document.getElementById('nudge-step-select').value) || 5;
+      if (dw !== 0) {
+        ann.width = Math.max(12, ann.width + dw * step);
+        if (state.aspectLocked && ann.naturalWidth && ann.naturalHeight) {
+          ann.height = Math.max(12, Math.round(ann.width * (ann.naturalHeight / ann.naturalWidth)));
+        }
+      }
+      if (dh !== 0) {
+        ann.height = Math.max(12, ann.height + dh * step);
+        if (state.aspectLocked && ann.naturalWidth && ann.naturalHeight) {
+          ann.width = Math.max(12, Math.round(ann.height * (ann.naturalWidth / ann.naturalHeight)));
+        }
+      }
+      updatePropertiesBar();
+      renderAnnotationsLayer();
+      pulseSelectedElement();
+    }
+
+    document.getElementById('size-w-minus').addEventListener('click', () => { adjustBoxSize(-1, 0); pushHistory(); });
+    document.getElementById('size-w-plus').addEventListener('click', () => { adjustBoxSize(1, 0); pushHistory(); });
+    document.getElementById('size-h-minus').addEventListener('click', () => { adjustBoxSize(0, -1); pushHistory(); });
+    document.getElementById('size-h-plus').addEventListener('click', () => { adjustBoxSize(0, 1); pushHistory(); });
+
+    function nudgeSelected(dir) {
+      const ann = state.annotations.find((a) => a.id === state.selectedId);
+      if (!ann) return;
+      const step = Number(document.getElementById('nudge-step-select').value) || 5;
+      if (dir === 'left') ann.x = Math.max(0, ann.x - step);
+      if (dir === 'right') ann.x += step;
+      if (dir === 'up') ann.y = Math.max(0, ann.y - step);
+      if (dir === 'down') ann.y += step;
+      renderAnnotationsLayer();
+      pulseSelectedElement();
+    }
+
+    function pulseSelectedElement() {
+      const el = annotationsLayer.querySelector(`.pdf-annotation[data-id="${state.selectedId}"]`);
+      if (el) {
+        el.classList.add('pulse-move');
+        clearTimeout(el._pulseTimer);
+        el._pulseTimer = setTimeout(() => el.classList.remove('pulse-move'), 350);
+      }
+    }
+
+    document.querySelectorAll('.nudge-btn').forEach((btn) => {
+      let holdInterval = null;
+      let movedDuringHold = false;
+
+      const startHold = (e) => {
+        e.preventDefault();
+        movedDuringHold = true;
+        nudgeSelected(btn.dataset.nudge);
+        holdInterval = setInterval(() => nudgeSelected(btn.dataset.nudge), 90);
+      };
+
+      const endHold = () => {
+        if (holdInterval) {
+          clearInterval(holdInterval);
+          holdInterval = null;
+        }
+        if (movedDuringHold) {
+          movedDuringHold = false;
+          pushHistory();
+        }
+      };
+
+      btn.addEventListener('mousedown', startHold);
+      btn.addEventListener('touchstart', startHold, { passive: false });
+      btn.addEventListener('mouseup', endHold);
+      btn.addEventListener('mouseleave', endHold);
+      btn.addEventListener('touchend', endHold);
+    });
+
+    document.getElementById('delete-selected-btn').addEventListener('click', () => {
+      if (!state.selectedId) return;
+      state.annotations = state.annotations.filter((a) => a.id !== state.selectedId);
+      state.selectedId = null;
+      state.focusTextId = null;
+      pushHistory();
+      updatePropertiesBar();
+      renderAnnotationsLayer();
+      showToast('Item removed');
+    });
+
+    function insertImageFromDataUrl(dataUrl, dropX = 70, dropY = 90) {
+      const img = new Image();
+      img.onload = () => {
+        const maxInitW = 190;
+        const scaleDown = img.naturalWidth > maxInitW ? maxInitW / img.naturalWidth : 1;
+        const initW = Math.round(img.naturalWidth * scaleDown);
+        const initH = Math.round(img.naturalHeight * scaleDown);
+
+        const newImg = {
+          id: generateId(),
+          page: state.currentPage,
+          type: 'image',
+          x: Math.max(10, dropX),
+          y: Math.max(10, dropY),
+          width: initW,
+          height: initH,
+          dataUrl,
+          naturalWidth: img.naturalWidth,
+          naturalHeight: img.naturalHeight
+        };
+        state.annotations.push(newImg);
+        state.selectedId = newImg.id;
+        setActiveTool('select');
+        pushHistory();
+        updatePropertiesBar();
+        renderAnnotationsLayer();
+        showToast('Image added!');
+      };
+      img.src = dataUrl;
+    }
+
+    document.getElementById('add-image-tool-btn').addEventListener('click', () => {
+      document.getElementById('image-upload-input').click();
+    });
+
+    document.getElementById('image-upload-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => insertImageFromDataUrl(ev.target.result);
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    // Crop Modal Logic
+    const cropModal = document.getElementById('crop-modal');
+    const cropPreviewImg = document.getElementById('crop-preview-img');
+    const cropBox = document.getElementById('crop-box');
+
+    function updateCropBoxUI() {
+      const cs = state.cropState;
+      cropBox.style.left = `${cs.x}px`;
+      cropBox.style.top = `${cs.y}px`;
+      cropBox.style.width = `${cs.w}px`;
+      cropBox.style.height = `${cs.h}px`;
+
+      const scaleX = cs.naturalWidth / Math.max(1, cs.displayWidth);
+      const scaleY = cs.naturalHeight / Math.max(1, cs.displayHeight);
+      document.getElementById('crop-dimensions-badge').textContent = `${Math.round(cs.w * scaleX)} × ${Math.round(cs.h * scaleY)} px`;
+    }
+
+    document.getElementById('prop-crop-image').addEventListener('click', () => {
+      const ann = state.annotations.find((a) => a.id === state.selectedId);
+      if (!ann || ann.type !== 'image') return;
+
+      state.cropState.annotationId = ann.id;
+      state.cropState.ratio = null;
+      cropPreviewImg.src = ann.dataUrl;
+      cropModal.classList.remove('hidden');
+
+      cropPreviewImg.onload = () => {
+        const rect = cropPreviewImg.getBoundingClientRect();
+        state.cropState.naturalWidth = cropPreviewImg.naturalWidth;
+        state.cropState.naturalHeight = cropPreviewImg.naturalHeight;
+        state.cropState.displayWidth = rect.width;
+        state.cropState.displayHeight = rect.height;
+        state.cropState.x = 0;
+        state.cropState.y = 0;
+        state.cropState.w = rect.width;
+        state.cropState.h = rect.height;
+        updateCropBoxUI();
+      };
+    });
+
+    document.querySelectorAll('.crop-ratio-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.crop-ratio-btn').forEach((b) => {
+          b.classList.remove('bg-blue-600', 'text-white');
+          b.classList.add('bg-white', 'text-slate-700');
+        });
+        btn.classList.add('bg-blue-600', 'text-white');
+        btn.classList.remove('bg-white', 'text-slate-700');
+
+        const cs = state.cropState;
+        const val = btn.dataset.cropRatio;
+        if (val === 'free') cs.ratio = null;
+        else if (val === 'original') cs.ratio = cs.naturalWidth / Math.max(1, cs.naturalHeight);
+        else cs.ratio = parseFloat(val);
+
+        if (cs.ratio) {
+          let newW = cs.w;
+          let newH = newW / cs.ratio;
+          if (cs.y + newH > cs.displayHeight) {
+            newH = cs.displayHeight - cs.y;
+            newW = newH * cs.ratio;
+          }
+          cs.w = Math.max(24, newW);
+          cs.h = Math.max(24, newH);
+          updateCropBoxUI();
+        }
+      });
+    });
+
+    document.getElementById('crop-inset-btn').addEventListener('click', () => {
+      const cs = state.cropState;
+      if (cs.w > 48 && cs.h > 48) {
+        cs.x += 12; cs.y += 12; cs.w -= 24; cs.h -= 24;
+        updateCropBoxUI();
+      }
+    });
+
+    document.getElementById('crop-expand-btn').addEventListener('click', () => {
+      const cs = state.cropState;
+      cs.x = Math.max(0, cs.x - 12);
+      cs.y = Math.max(0, cs.y - 12);
+      cs.w = Math.min(cs.displayWidth - cs.x, cs.w + 24);
+      cs.h = Math.min(cs.displayHeight - cs.y, cs.h + 24);
+      updateCropBoxUI();
+    });
+
+    document.getElementById('crop-reset-btn').addEventListener('click', () => {
+      const cs = state.cropState;
+      cs.x = 0; cs.y = 0; cs.w = cs.displayWidth; cs.h = cs.displayHeight;
+      updateCropBoxUI();
+    });
+
+    function initCropPointerEvents() {
+      let mode = null;
+      let startX = 0, startY = 0;
+      let orig = { x: 0, y: 0, w: 0, h: 0 };
+      const getPoint = (e) => (e.touches && e.touches[0]) ? e.touches[0] : e;
+
+      const onStart = (e) => {
+        const pt = getPoint(e);
+        if (e.target.classList.contains('crop-handle')) mode = e.target.dataset.cropDir;
+        else if (e.target === cropBox) mode = 'move';
+        else return;
+        e.preventDefault();
+        startX = pt.clientX; startY = pt.clientY;
+        const cs = state.cropState;
+        orig = { x: cs.x, y: cs.y, w: cs.w, h: cs.h };
+      };
+
+      const onMove = (e) => {
+        if (!mode) return;
+        const pt = getPoint(e);
+        const dx = pt.clientX - startX;
+        const dy = pt.clientY - startY;
+        const cs = state.cropState;
+
+        if (mode === 'move') {
+          cs.x = Math.min(Math.max(0, orig.x + dx), cs.displayWidth - cs.w);
+          cs.y = Math.min(Math.max(0, orig.y + dy), cs.displayHeight - cs.h);
+        } else {
+          let nx = orig.x, ny = orig.y, nw = orig.w, nh = orig.h;
+          if (mode.includes('e')) nw = Math.min(cs.displayWidth - orig.x, Math.max(24, orig.w + dx));
+          if (mode.includes('s')) nh = Math.min(cs.displayHeight - orig.y, Math.max(24, orig.h + dy));
+          if (mode.includes('w')) {
+            const shift = Math.min(orig.w - 24, Math.max(-orig.x, dx));
+            nx = orig.x + shift; nw = orig.w - shift;
+          }
+          if (mode.includes('n')) {
+            const shift = Math.min(orig.h - 24, Math.max(-orig.y, dy));
+            ny = orig.y + shift; nh = orig.h - shift;
+          }
+          if (cs.ratio) {
+            nh = Math.min(cs.displayHeight - ny, nw / cs.ratio);
+            nw = nh * cs.ratio;
+          }
+          cs.x = nx; cs.y = ny; cs.w = nw; cs.h = nh;
+        }
+        updateCropBoxUI();
+      };
+
+      const onEnd = () => { mode = null; };
+
+      cropBox.addEventListener('mousedown', onStart);
+      cropBox.addEventListener('touchstart', onStart, { passive: false });
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('mouseup', onEnd);
+      window.addEventListener('touchend', onEnd);
+    }
+    initCropPointerEvents();
+
+    function closeCropModal() { cropModal.classList.add('hidden'); }
+    document.getElementById('close-crop-modal-btn').addEventListener('click', closeCropModal);
+    document.getElementById('cancel-crop-btn').addEventListener('click', closeCropModal);
+
+    document.getElementById('apply-crop-btn').addEventListener('click', () => {
+      const cs = state.cropState;
+      const ann = state.annotations.find((a) => a.id === cs.annotationId);
+      if (!ann) return closeCropModal();
+
+      const scaleX = cs.naturalWidth / Math.max(1, cs.displayWidth);
+      const scaleY = cs.naturalHeight / Math.max(1, cs.displayHeight);
+      const sx = Math.round(cs.x * scaleX);
+      const sy = Math.round(cs.y * scaleY);
+      const sw = Math.max(1, Math.round(cs.w * scaleX));
+      const sh = Math.max(1, Math.round(cs.h * scaleY));
+
+      const offCanvas = document.createElement('canvas');
+      offCanvas.width = sw; offCanvas.height = sh;
+      const offCtx = offCanvas.getContext('2d');
+      offCtx.drawImage(cropPreviewImg, sx, sy, sw, sh, 0, 0, sw, sh);
+
+      ann.dataUrl = offCanvas.toDataURL('image/png');
+      ann.naturalWidth = sw;
+      ann.naturalHeight = sh;
+      ann.height = Math.max(16, Math.round(ann.width * (sh / sw)));
+
+      pushHistory();
+      updatePropertiesBar();
+      renderAnnotationsLayer();
+      closeCropModal();
+      showToast('Image cropped successfully!');
+    });
+
+    // Zoom Controls & Mobile Pinch-to-Zoom
+    document.getElementById('zoom-in-btn').addEventListener('click', () => {
+      state.fitToWidth = false;
+      state.scale = Math.min(3.0, +(state.scale + 0.2).toFixed(2));
+      renderCurrentPage();
+    });
+
+    document.getElementById('zoom-out-btn').addEventListener('click', () => {
+      state.fitToWidth = false;
+      state.scale = Math.max(0.4, +(state.scale - 0.2).toFixed(2));
+      renderCurrentPage();
+    });
+
+    document.getElementById('zoom-fit-btn').addEventListener('click', () => {
+      state.fitToWidth = true;
+      renderCurrentPage();
+    });
+
+    let initialPinchDist = null;
+    let initialPinchScale = 1;
+    canvasScrollContainer.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        initialPinchDist = Math.hypot(dx, dy);
+        initialPinchScale = state.scale;
+      }
+    }, { passive: true });
+
+    canvasScrollContainer.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2 && initialPinchDist) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const factor = Math.hypot(dx, dy) / initialPinchDist;
+        state.fitToWidth = false;
+        state.scale = Math.min(3.0, Math.max(0.4, +(initialPinchScale * factor).toFixed(2)));
+        renderCurrentPage();
+      }
+    }, { passive: true });
+
+    canvasScrollContainer.addEventListener('touchend', () => { initialPinchDist = null; });
+
+    document.getElementById('prev-page-btn').addEventListener('click', () => {
+      if (state.currentPage > 1) {
+        state.currentPage--;
+        state.selectedId = null;
+        state.focusTextId = null;
+        updatePropertiesBar();
+        renderCurrentPage();
+      }
+    });
+
+    document.getElementById('next-page-btn').addEventListener('click', () => {
+      if (state.currentPage < state.totalPages) {
+        state.currentPage++;
+        state.selectedId = null;
+        state.focusTextId = null;
+        updatePropertiesBar();
+        renderCurrentPage();
+      }
+    });
+
+    async function handlePDFFiles(files) {
+      const pdfFiles = Array.from(files).filter((f) => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
+      if (!pdfFiles.length) return;
+
+      const baseName = sanitizeFileName(pdfFiles[0].name.replace(/\.pdf$/i, '') + '-edited');
+      const filenameInput = document.getElementById('export-filename-input');
+      if (filenameInput) filenameInput.value = baseName;
+
+      const firstBuf = await pdfFiles[0].arrayBuffer();
+      await loadPDFFromBytes(firstBuf, true);
+
+      for (let i = 1; i < pdfFiles.length; i++) {
+        const extraBuf = await pdfFiles[i].arrayBuffer();
+        await mergePDFBytes(extraBuf);
+      }
+
+      document.getElementById('editor-workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(`Loaded ${pdfFiles[0].name}`);
+    }
+
+    document.getElementById('hero-upload-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('pdf-upload-input').click();
+    });
+    document.getElementById('header-upload-btn').addEventListener('click', () => {
+      document.getElementById('pdf-upload-input').click();
+    });
+    document.getElementById('hero-dropzone').addEventListener('click', () => {
+      document.getElementById('pdf-upload-input').click();
+    });
+    document.getElementById('pdf-upload-input').addEventListener('change', (e) => {
+      handlePDFFiles(e.target.files);
+      e.target.value = '';
+    });
+
+    document.getElementById('merge-pdf-btn').addEventListener('click', () => {
+      document.getElementById('pdf-merge-input').click();
+    });
+    document.getElementById('pdf-merge-input').addEventListener('change', async (e) => {
+      for (const f of Array.from(e.target.files)) {
+        await mergePDFBytes(await f.arrayBuffer());
+      }
+      e.target.value = '';
+    });
+
+    const heroDropzone = document.getElementById('hero-dropzone');
+    ['dragenter', 'dragover'].forEach((evtName) => {
+      heroDropzone.addEventListener(evtName, (e) => { e.preventDefault(); heroDropzone.classList.add('drop-active'); });
+      pdfStageWrapper.addEventListener(evtName, (e) => { e.preventDefault(); pdfStageWrapper.classList.add('ring-4', 'ring-blue-500/40'); });
+    });
+
+    ['dragleave', 'drop'].forEach((evtName) => {
+      heroDropzone.addEventListener(evtName, () => heroDropzone.classList.remove('drop-active'));
+      pdfStageWrapper.addEventListener(evtName, () => pdfStageWrapper.classList.remove('ring-4', 'ring-blue-500/40'));
+    });
+
+    heroDropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      if (e.dataTransfer.files.length) handlePDFFiles(e.dataTransfer.files);
+    });
+
+    pdfStageWrapper.addEventListener('drop', async (e) => {
+      e.preventDefault();
+      const files = Array.from(e.dataTransfer.files);
+      if (!files.length) return;
+
+      const rect = pdfStageWrapper.getBoundingClientRect();
+      const dropX = (e.clientX - rect.left) / state.scale;
+      const dropY = (e.clientY - rect.top) / state.scale;
+
+      const imageFile = files.find((f) => f.type.startsWith('image/'));
+      if (imageFile) {
+        const reader = new FileReader();
+        reader.onload = (ev) => insertImageFromDataUrl(ev.target.result, dropX, dropY);
+        reader.readAsDataURL(imageFile);
+        return;
+      }
+
+      const pdfFiles = files.filter((f) => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
+      if (pdfFiles.length) await handlePDFFiles(pdfFiles);
+    });
+
+    async function triggerLoadSamplePDF(e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      showToast('Loading 3-page sample PDF...');
+      const sampleBytes = await createSamplePDFBytes();
+      await loadPDFFromBytes(sampleBytes, true);
+      document.getElementById('editor-workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.getElementById('loadSampleBtn').addEventListener('click', triggerLoadSamplePDF);
+
+    function hexToRgbNorm(hex) {
+      const clean = (hex || '#0f172a').replace('#', '');
+      const num = parseInt(clean, 16) || 0x0f172a;
+      return {
+        r: ((num >> 16) & 255) / 255,
+        g: ((num >> 8) & 255) / 255,
+        b: (num & 255) / 255
+      };
+    }
+
+    function escapeXml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    // Build exported PDF bytes including all annotations
+    async function buildEditedPDFBytes() {
+      const { PDFDocument, StandardFonts, rgb } = PDFLib;
+      const pdfDoc = await PDFDocument.load(state.pdfBytes);
+      const fontReg = await pdfDoc.embedFont(StandardFonts.Helvetica);
+      const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+      const pages = pdfDoc.getPages();
+
+      for (const ann of state.annotations) {
+        const page = pages[ann.page - 1];
+        if (!page) continue;
+        const { height: pageH } = page.getSize();
+
+        if (ann.type === 'whiteout') {
+          page.drawRectangle({
+            x: ann.x,
+            y: pageH - ann.y - ann.height,
+            width: ann.width,
+            height: ann.height,
+            color: rgb(1, 1, 1)
+          });
+        } else if (ann.type === 'text') {
+          const c = hexToRgbNorm(ann.color || '#0f172a');
+          const lines = (ann.text || '').split('\n');
+          const usedFont = ann.bold ? fontBold : fontReg;
+          lines.forEach((line, idx) => {
+            page.drawText(line, {
+              x: ann.x + 4,
+              y: pageH - ann.y - ann.fontSize - idx * (ann.fontSize * 1.25),
+              size: ann.fontSize,
+              font: usedFont,
+              color: rgb(c.r, c.g, c.b)
+            });
+          });
+        } else if (ann.type === 'image' && ann.dataUrl) {
+          const isPng = ann.dataUrl.startsWith('data:image/png');
+          const embeddedImg = isPng ? await pdfDoc.embedPng(ann.dataUrl) : await pdfDoc.embedJpg(ann.dataUrl);
+          page.drawImage(embeddedImg, {
+            x: ann.x,
+            y: pageH - ann.y - ann.height,
+            width: ann.width,
+            height: ann.height
+          });
+        }
+      }
+
+      return await pdfDoc.save();
+    }
+
+    // Extract structured text per page (including added text annotations)
+    async function extractAllPagesText() {
+      const pagesResult = [];
+      for (let p = 1; p <= state.totalPages; p++) {
+        const page = await state.pdfJsDoc.getPage(p);
+        const textContent = await page.getTextContent();
+        const baseText = textContent.items.map((item) => item.str).join(' ').replace(/\s+/g, ' ').trim();
+        const addedTexts = state.annotations
+          .filter((a) => a.page === p && a.type === 'text' && (a.text || '').trim())
+          .map((a) => ({
+            text: a.text.trim(),
+            color: a.color || '#0f172a',
+            bold: Boolean(a.bold)
+          }));
+        pagesResult.push({ pageNum: p, baseText, addedTexts });
+      }
+      return pagesResult;
+    }
+
+    // Multi-Format Document Preview Modal Logic (PDF, DOC, TEXT, DOCX)
+    const previewModal = document.getElementById('preview-modal');
+    const previewPagesContainer = document.getElementById('preview-pages-container');
+
+    const previewFormatMeta = {
+      pdf: {
+        label: 'PDF (.pdf)',
+        desc: 'Full visual layout, images & annotations',
+        downloadBtn: 'Download as PDF'
+      },
+      doc: {
+        label: 'DOC (.doc)',
+        desc: 'Classic Microsoft Word document layout',
+        downloadBtn: 'Download as DOC'
+      },
+      txt: {
+        label: 'TEXT (.txt)',
+        desc: 'Clean unformatted plain text output',
+        downloadBtn: 'Download as TEXT'
+      },
+      docx: {
+        label: 'DOCX (.docx)',
+        desc: 'Modern Word OpenXML document layout',
+        downloadBtn: 'Download as DOCX'
+      }
+    };
+
+    async function renderPreviewByFormat(fmt) {
+      if (!state.pdfBytes || !state.pdfJsDoc) return;
+      state.previewFormat = fmt;
+
+      document.querySelectorAll('.preview-format-tab').forEach((btn) => {
+        btn.classList.toggle('active-preview-tab', btn.dataset.previewFormat === fmt);
+      });
+
+      const meta = previewFormatMeta[fmt] || previewFormatMeta.pdf;
+      document.getElementById('preview-format-badge').textContent = meta.desc;
+      document.getElementById('preview-footer-note').textContent = `Previewing as ${meta.label}`;
+      document.getElementById('preview-to-download-btn').textContent = meta.downloadBtn;
+
+      previewPagesContainer.innerHTML = `<div class="text-sm font-semibold text-slate-600 py-10">Rendering ${meta.label} preview...</div>`;
+
+      try {
+        if (fmt === 'pdf') {
+          const editedBytes = await buildEditedPDFBytes();
+          const previewDoc = await pdfjsLib.getDocument({ data: new Uint8Array(editedBytes) }).promise;
+          const numPages = previewDoc.numPages;
+          document.getElementById('preview-page-summary').textContent = `${numPages} ${numPages === 1 ? 'Page' : 'Pages'} • PDF`;
+          previewPagesContainer.innerHTML = '';
+
+          const maxPreviewWidth = Math.min(720, Math.max(260, previewPagesContainer.clientWidth - 36));
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+          for (let p = 1; p <= numPages; p++) {
+            const page = await previewDoc.getPage(p);
+            const unscaledVp = page.getViewport({ scale: 1.0 });
+            const displayScale = maxPreviewWidth / unscaledVp.width;
+            const cssVp = page.getViewport({ scale: displayScale });
+            const renderVp = page.getViewport({ scale: displayScale * dpr });
+
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-xl shadow-md border border-slate-300 p-2.5 flex flex-col items-center gap-2 max-w-full';
+
+            const label = document.createElement('div');
+            label.className = 'w-full flex items-center justify-between px-1 text-[11px] font-bold uppercase tracking-wider text-slate-500';
+            label.innerHTML = `<span>Page ${p} of ${numPages}</span><span>${Math.round(unscaledVp.width)} × ${Math.round(unscaledVp.height)} pt</span>`;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.floor(renderVp.width);
+            canvas.height = Math.floor(renderVp.height);
+            canvas.style.width = `${Math.floor(cssVp.width)}px`;
+            canvas.style.height = `${Math.floor(cssVp.height)}px`;
+            canvas.className = 'rounded border border-slate-200 max-w-full block';
+
+            await page.render({ canvasContext: canvas.getContext('2d'), viewport: renderVp }).promise;
+
+            card.appendChild(label);
+            card.appendChild(canvas);
+            previewPagesContainer.appendChild(card);
+          }
+        } else if (fmt === 'txt') {
+          const pagesData = await extractAllPagesText();
+          document.getElementById('preview-page-summary').textContent = `${pagesData.length} ${pagesData.length === 1 ? 'Page' : 'Pages'} • TXT`;
+          previewPagesContainer.innerHTML = '';
+
+          const plainTextOutput = pagesData.map((p) => {
+            const lines = [`=== Page ${p.pageNum} ===`];
+            if (p.baseText) lines.push(p.baseText);
+            if (p.addedTexts.length) {
+              lines.push('--- Added / Edited Text ---');
+              p.addedTexts.forEach((t) => lines.push(t.text));
+            }
+            return lines.join('\n');
+          }).join('\n\n');
+
+          const sheet = document.createElement('div');
+          sheet.className = 'bg-slate-900 text-slate-100 rounded-xl shadow-lg border border-slate-700 w-full max-w-3xl p-5 sm:p-7 font-mono text-xs sm:text-sm leading-relaxed whitespace-pre-wrap break-words';
+          sheet.textContent = plainTextOutput || '(No text found in document)';
+          previewPagesContainer.appendChild(sheet);
+        } else {
+          // DOC or DOCX Word Sheet Preview
+          const pagesData = await extractAllPagesText();
+          const tagLabel = fmt === 'docx' ? 'DOCX' : 'DOC';
+          const badgeColor = fmt === 'docx' ? 'bg-blue-100 text-blue-700' : 'bg-indigo-100 text-indigo-700';
+          document.getElementById('preview-page-summary').textContent = `${pagesData.length} ${pagesData.length === 1 ? 'Page' : 'Pages'} • ${tagLabel}`;
+          previewPagesContainer.innerHTML = '';
+
+          pagesData.forEach((p) => {
+            const wordPage = document.createElement('div');
+            wordPage.className = 'bg-white rounded-xl shadow-md border border-slate-300 w-full max-w-3xl p-6 sm:p-10 text-slate-900';
+            wordPage.style.fontFamily = "'Calibri', 'Inter', sans-serif";
+
+            const headerBar = document.createElement('div');
+            headerBar.className = 'flex items-center justify-between pb-2 mb-4 border-b border-slate-300';
+            headerBar.innerHTML = `
+              <span class="text-base sm:text-lg font-bold text-blue-900">Page ${p.pageNum}</span>
+              <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded ${badgeColor}">Word ${tagLabel}</span>
+            `;
+            wordPage.appendChild(headerBar);
+
+            if (p.baseText) {
+              const basePara = document.createElement('p');
+              basePara.className = 'text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-wrap mb-4';
+              basePara.textContent = p.baseText;
+              wordPage.appendChild(basePara);
+            } else {
+              const emptyNote = document.createElement('p');
+              emptyNote.className = 'text-xs italic text-slate-400 mb-4';
+              emptyNote.textContent = '(No embedded base text on this page)';
+              wordPage.appendChild(emptyNote);
+            }
+
+            if (p.addedTexts.length > 0) {
+              const addedHeading = document.createElement('div');
+              addedHeading.className = 'text-xs font-bold uppercase tracking-wider text-blue-700 mt-4 mb-2 pt-3 border-t border-dashed border-slate-200';
+              addedHeading.textContent = `Added / Edited Content (Page ${p.pageNum}):`;
+              wordPage.appendChild(addedHeading);
+
+              p.addedTexts.forEach((ann) => {
+                const annPara = document.createElement('p');
+                annPara.className = 'text-xs sm:text-sm leading-relaxed whitespace-pre-wrap mb-2';
+                annPara.style.color = ann.color || '#0f172a';
+                annPara.style.fontWeight = ann.bold ? '700' : '400';
+                annPara.textContent = ann.text;
+                wordPage.appendChild(annPara);
+              });
+            }
+
+            previewPagesContainer.appendChild(wordPage);
+          });
+        }
+      } catch (err) {
+        previewPagesContainer.innerHTML = `<div class="text-sm font-semibold text-rose-600 py-10">Could not generate preview.</div>`;
+      }
+    }
+
+    async function openDocumentPreview() {
+      if (!state.pdfBytes) return;
+      previewModal.classList.remove('hidden');
+      await renderPreviewByFormat(state.previewFormat || 'pdf');
+    }
+
+    function closeDocumentPreview() {
+      previewModal.classList.add('hidden');
+    }
+
+    document.querySelectorAll('.preview-format-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        renderPreviewByFormat(tab.dataset.previewFormat);
+      });
+    });
+
+    document.getElementById('preview-doc-btn').addEventListener('click', openDocumentPreview);
+    document.getElementById('close-preview-modal-btn').addEventListener('click', closeDocumentPreview);
+    document.getElementById('close-preview-footer-btn').addEventListener('click', closeDocumentPreview);
+    document.getElementById('preview-to-download-btn').addEventListener('click', () => {
+      const chosenPreviewFmt = state.previewFormat || 'pdf';
+      closeDocumentPreview();
+      setSelectedExportFormat(chosenPreviewFmt);
+      openDownloadModal();
+    });
+
+    // Pure client-side ZIP + OpenXML (.docx) generator (no external dependencies needed)
+    const crcTable = (() => {
+      const table = new Uint32Array(256);
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        table[n] = c >>> 0;
+      }
+      return table;
+    })();
+
+    function crc32(bytes) {
+      let crc = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) {
+        crc = crcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+      }
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function createZipBlob(entries) {
+      const encoder = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (const entry of entries) {
+        const nameBytes = encoder.encode(entry.name);
+        const dataBytes = typeof entry.data === 'string' ? encoder.encode(entry.data) : entry.data;
+        const checksum = crc32(dataBytes);
+
+        // Local file header (30 bytes + name + data)
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(localHeader.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true); // UTF-8 filename flag
+        lv.setUint16(8, 0, true); // Store (uncompressed)
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, checksum, true);
+        lv.setUint32(18, dataBytes.length, true);
+        lv.setUint32(22, dataBytes.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        localHeader.set(nameBytes, 30);
+
+        localParts.push(localHeader, dataBytes);
+
+        // Central directory header (46 bytes + name)
+        const centralHeader = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(centralHeader.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, checksum, true);
+        cv.setUint32(20, dataBytes.length, true);
+        cv.setUint32(24, dataBytes.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        centralHeader.set(nameBytes, 46);
+
+        centralParts.push(centralHeader);
+        offset += localHeader.length + dataBytes.length;
+      }
+
+      const centralSize = centralParts.reduce((sum, part) => sum + part.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob([...localParts, ...centralParts, eocd], {
+        type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+      });
+    }
+
+    async function generateDocxBlob(pagesData) {
+      const paragraphsXml = [];
+
+      pagesData.forEach((p, idx) => {
+        paragraphsXml.push(`
+          <w:p>
+            <w:pPr><w:pStyle w:val="Heading2"/><w:spacing w:before="200" w:after="100"/></w:pPr>
+            <w:r><w:rPr><w:b/><w:color w:val="1E3A8A"/><w:sz w:val="28"/></w:rPr><w:t xml:space="preserve">Page ${p.pageNum}</w:t></w:r>
+          </w:p>
+        `);
+
+        if (p.baseText) {
+          paragraphsXml.push(`
+            <w:p>
+              <w:pPr><w:spacing w:after="140"/></w:pPr>
+              <w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">${escapeXml(p.baseText)}</w:t></w:r>
+            </w:p>
+          `);
+        }
+
+        if (p.addedTexts.length) {
+          paragraphsXml.push(`
+            <w:p>
+              <w:r><w:rPr><w:b/><w:color w:val="2563EB"/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">Added / Edited Text:</w:t></w:r>
+            </w:p>
+          `);
+          p.addedTexts.forEach((item) => {
+            const hex = (item.color || '#0f172a').replace('#', '').toUpperCase();
+            paragraphsXml.push(`
+              <w:p>
+                <w:r>
+                  <w:rPr>${item.bold ? '<w:b/>' : ''}<w:color w:val="${hex}"/><w:sz w:val="22"/></w:rPr>
+                  <w:t xml:space="preserve">${escapeXml(item.text)}</w:t>
+                </w:r>
+              </w:p>
+            `);
+          });
+        }
+
+        if (idx < pagesData.length - 1) {
+          paragraphsXml.push(`<w:p><w:r><w:br w:type="page"/></w:r></w:p>`);
+        }
+      });
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+</Types>`;
+
+      const relsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+
+      const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    ${paragraphsXml.join('\n')}
+    <w:sectPr>
+      <w:pgSz w:w="12240" w:h="15840"/>
+      <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/>
+    </w:sectPr>
+  </w:body>
+</w:document>`;
+
+      return createZipBlob([
+        { name: '[Content_Types].xml', data: contentTypesXml },
+        { name: '_rels/.rels', data: relsXml },
+        { name: 'word/document.xml', data: documentXml }
+      ]);
+    }
+
+    function generateDocHtmlBlob(pagesData) {
+      let fullHtmlContent = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+          <meta charset='utf-8'>
+          <title>OryoHub Document Export</title>
+          <style>
+            body { font-family: 'Calibri', 'Arial', sans-serif; font-size: 11pt; color: #111827; line-height: 1.5; margin: 1in; }
+            h2 { color: #1e3a8a; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-top: 24px; }
+            p { margin-bottom: 12px; white-space: pre-wrap; }
+          </style>
+        </head>
+        <body>
+      `;
+
+      pagesData.forEach((p, idx) => {
+        fullHtmlContent += `<h2>Page ${p.pageNum}</h2>`;
+        if (p.baseText) {
+          fullHtmlContent += `<p>${escapeXml(p.baseText)}</p>`;
+        }
+        if (p.addedTexts.length > 0) {
+          fullHtmlContent += `<h3>Added / Edited Content (Page ${p.pageNum}):</h3>`;
+          p.addedTexts.forEach((ann) => {
+            fullHtmlContent += `<p style="color: ${ann.color}; font-weight: ${ann.bold ? 'bold' : 'normal'};">${escapeXml(ann.text)}</p>`;
+          });
+        }
+        if (idx < pagesData.length - 1) {
+          fullHtmlContent += `<br clear="all" style="page-break-before:always;" />`;
+        }
+      });
+
+      fullHtmlContent += `</body></html>`;
+      return new Blob(['\ufeff' + fullHtmlContent], { type: 'application/msword' });
+    }
+
+    function generateTxtBlob(pagesData) {
+      const blocks = pagesData.map((p) => {
+        const lines = [`=== Page ${p.pageNum} ===`];
+        if (p.baseText) lines.push(p.baseText);
+        if (p.addedTexts.length) {
+          lines.push('--- Added / Edited Text ---');
+          p.addedTexts.forEach((t) => lines.push(t.text));
+        }
+        return lines.join('\n');
+      });
+      return new Blob([blocks.join('\n\n')], { type: 'text/plain;charset=utf-8' });
+    }
+
+    // Download Modal Controls
+    const downloadModal = document.getElementById('download-modal');
+    const exportFilenameInput = document.getElementById('export-filename-input');
+    const exportExtensionBadge = document.getElementById('export-extension-badge');
+
+    function setSelectedExportFormat(fmt) {
+      state.exportFormat = fmt;
+      exportExtensionBadge.textContent = `.${fmt}`;
+      document.querySelectorAll('.format-option-card').forEach((card) => {
+        card.classList.toggle('active-format', card.dataset.exportFormat === fmt);
+      });
+    }
+
+    function openDownloadModal() {
+      if (!state.pdfBytes || !state.pdfJsDoc) return;
+      setSelectedExportFormat(state.exportFormat || 'pdf');
+      downloadModal.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        exportFilenameInput.focus();
+        exportFilenameInput.select();
+      });
+    }
+
+    function closeDownloadModal() {
+      downloadModal.classList.add('hidden');
+    }
+
+    document.getElementById('open-download-modal-btn').addEventListener('click', openDownloadModal);
+    document.getElementById('close-download-modal-btn').addEventListener('click', closeDownloadModal);
+    document.getElementById('cancel-download-btn').addEventListener('click', closeDownloadModal);
+
+    document.querySelectorAll('.format-option-card').forEach((card) => {
+      card.addEventListener('click', () => setSelectedExportFormat(card.dataset.exportFormat));
+    });
+
+    exportFilenameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('confirm-download-btn').click();
+      }
+    });
+
+    document.getElementById('confirm-download-btn').addEventListener('click', async () => {
+      if (!state.pdfBytes || !state.pdfJsDoc) return;
+
+      const baseName = sanitizeFileName(exportFilenameInput.value, 'oryohub-edited-document');
+      const fmt = state.exportFormat;
+      const fullFileName = `${baseName}.${fmt}`;
+
+      closeDownloadModal();
+      showToast(`Preparing ${fullFileName}...`);
+
+      try {
+        if (fmt === 'pdf') {
+          const outBytes = await buildEditedPDFBytes();
+          triggerBlobDownload(new Blob([outBytes], { type: 'application/pdf' }), fullFileName);
+          showToast(`Downloaded ${fullFileName}`);
+        } else if (fmt === 'docx') {
+          const pagesData = await extractAllPagesText();
+          const docxBlob = await generateDocxBlob(pagesData);
+          triggerBlobDownload(docxBlob, fullFileName);
+          showToast(`Downloaded ${fullFileName}`);
+        } else if (fmt === 'doc') {
+          const pagesData = await extractAllPagesText();
+          const docBlob = generateDocHtmlBlob(pagesData);
+          triggerBlobDownload(docBlob, fullFileName);
+          showToast(`Downloaded ${fullFileName}`);
+        } else if (fmt === 'txt') {
+          const pagesData = await extractAllPagesText();
+          const txtBlob = generateTxtBlob(pagesData);
+          triggerBlobDownload(txtBlob, fullFileName);
+          showToast(`Downloaded ${fullFileName}`);
+        }
+      } catch (err) {
+        showToast(`Error exporting ${fmt.toUpperCase()} file.`);
+      }
+    });
+
+    let resizeTimer = null;
+    let lastWindowWidth = window.innerWidth;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (document.activeElement && (document.activeElement.classList.contains('text-editable-box') || document.activeElement.isContentEditable)) {
+          return;
+        }
+        if (window.innerWidth === lastWindowWidth) {
+          return;
+        }
+        lastWindowWidth = window.innerWidth;
+        if (state.pdfJsDoc) renderCurrentPage();
+      }, 250);
+    });
+
+    (async function initApp() {
+      const initialBytes = await createSamplePDFBytes();
+      await loadPDFFromBytes(initialBytes, true);
+    })();
+  </script>
+</body>
+</html>

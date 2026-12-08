@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Thumbnail Downloader — OryoHub</title>
+  <meta name="description" content="Preview and download YouTube video thumbnails in HD, SD, HQ, and MQ resolutions from any YouTube URL or video ID on OryoHub." />
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Sticky OryoHub Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand + Home Link -->
+      <a href="https://oryohub.com" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform">
+          <img
+            src="../../assets/images/icon.svg"
+            alt="OryoHub Logo"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg style="display:none" class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="oryoGradYt" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="22" stroke="url(#oryoGradYt)" stroke-width="7" stroke-linecap="round" stroke-dasharray="95 35"/>
+            <path d="M16 40C20 22 44 16 54 26" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 bg-clip-text text-transparent">OryoHub</span>
+          <span class="hidden sm:inline-block text-xs font-medium text-slate-400 dark:text-slate-500 ml-1.5">/ YouTube Thumbnail Downloader</span>
+        </div>
+      </a>
+
+      <!-- Right Navigation & Theme Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="https://oryohub.com"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span class="hidden sm:inline">All Tools</span>
+        </a>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle dark or light theme"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <!-- Title Header -->
+    <div>
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 border border-blue-200/70 dark:border-blue-800/60 mb-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+        Media &amp; Creator Utility
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        YouTube Thumbnail Downloader
+      </h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        Paste any YouTube video, Shorts, or live link—or an 11-character video ID—to preview and download thumbnails in all available sizes.
+      </p>
+    </div>
+
+    <!-- URL Input Bar -->
+    <section aria-label="YouTube URL input" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-3">
+      <form id="ytForm" class="flex flex-col sm:flex-row gap-3">
+        <input
+          id="ytUrlInput"
+          type="text"
+          value="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+          placeholder="Paste YouTube URL or 11-character Video ID (e.g. dQw4w9WgXcQ)..."
+          aria-label="YouTube URL or Video ID"
+          class="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-4 py-3 text-sm font-mono text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+
+        <button
+          type="submit"
+          class="px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>Fetch Thumbnails</span>
+        </button>
+      </form>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span id="videoIdStatus" class="font-mono text-slate-500 dark:text-slate-400">Video ID: dQw4w9WgXcQ</span>
+        <button
+          id="clearYtBtn"
+          type="button"
+          class="font-semibold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
+        >
+          Clear
+        </button>
+      </div>
+    </section>
+
+    <!-- Thumbnails Grid -->
+    <section id="thumbnailsSection" aria-label="Available thumbnails" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated dynamically -->
+    </section>
+  </main>
+
+  <!-- OryoHub Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span>Part of</span>
+        <a href="https://oryohub.com" class="font-semibold text-blue-600 dark:text-sky-400 hover:underline">OryoHub.com</a>
+        <span>• Free Browser Utilities</span>
+      </div>
+      <span>Direct image links served from YouTube's image CDN.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const RESOLUTIONS = [
+        { key: 'maxresdefault', label: 'Maximum HD (1280×720)', badge: 'HD' },
+        { key: 'sddefault', label: 'Standard Def (640×480)', badge: 'SD' },
+        { key: 'hqdefault', label: 'High Quality (480×360)', badge: 'HQ' },
+        { key: 'mqdefault', label: 'Medium Quality (320×180)', badge: 'MQ' },
+        { key: 'default', label: 'Default Small (120×90)', badge: 'STD' }
+      ];
+
+      const el = {
+        html: document.documentElement,
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        ytForm: document.getElementById('ytForm'),
+        ytUrlInput: document.getElementById('ytUrlInput'),
+        clearYtBtn: document.getElementById('clearYtBtn'),
+        videoIdStatus: document.getElementById('videoIdStatus'),
+        thumbnailsSection: document.getElementById('thumbnailsSection')
+      };
+
+      function initTheme() {
+        try {
+          const saved = localStorage.getItem('oryohub_theme');
+          if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            el.html.classList.add('dark');
+          }
+        } catch (_) {}
+      }
+
+      function toggleTheme() {
+        const isDark = el.html.classList.toggle('dark');
+        try {
+          localStorage.setItem('oryohub_theme', isDark ? 'dark' : 'light');
+        } catch (_) {}
+      }
+
+      function extractVideoId(input) {
+        const raw = (input || '').trim();
+        if (!raw) return null;
+
+        // Direct 11-character YouTube ID
+        if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) {
+          return raw;
+        }
+
+        const patterns = [
+          /(?:youtube\.com\/watch\?.*v=|youtube\.com\/embed\/|youtube\.com\/v\/|youtube\.com\/shorts\/|youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/,
+          /youtu\.be\/([a-zA-Z0-9_-]{11})/
+        ];
+
+        for (let i = 0; i < patterns.length; i++) {
+          const m = raw.match(patterns[i]);
+          if (m && m[1]) return m[1];
+        }
+
+        // Fallback query parameter `v`
+        try {
+          const withProto = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+          const urlObj = new URL(withProto);
+          const vParam = urlObj.searchParams.get('v');
+          if (vParam && /^[a-zA-Z0-9_-]{11}$/.test(vParam)) {
+            return vParam;
+          }
+        } catch (_) {}
+
+        return null;
+      }
+
+      function copyUrlText(url, onCopied) {
+        if (!url) return;
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          if (typeof onCopied === 'function') onCopied();
+        } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      function renderThumbnails() {
+        const vid = extractVideoId(el.ytUrlInput.value);
+
+        if (!vid) {
+          el.videoIdStatus.textContent = 'Enter a valid YouTube URL or 11-character video ID.';
+          el.thumbnailsSection.innerHTML = `
+            <div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+              Paste a YouTube link above (such as <span class="font-mono text-slate-700 dark:text-slate-200">https://youtu.be/dQw4w9WgXcQ</span>) to preview thumbnails.
+            </div>
+          `;
+          return;
+        }
+
+        el.videoIdStatus.textContent = `Video ID: ${vid}`;
+
+        el.thumbnailsSection.innerHTML = RESOLUTIONS.map((res) => {
+          const imgUrl = `https://img.youtube.com/vi/${vid}/${res.key}.jpg`;
+          return `
+            <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="aspect-video bg-slate-100 dark:bg-slate-950 overflow-hidden border-b border-slate-100 dark:border-slate-800">
+                  <img
+                    src="${imgUrl}"
+                    alt="${res.label} thumbnail for ${vid}"
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <div class="p-4 flex items-center justify-between gap-2">
+                  <div>
+                    <h2 class="text-sm font-bold text-slate-900 dark:text-white">${res.label}</h2>
+                    <p class="text-[11px] font-mono text-slate-400 mt-0.5">${res.key}.jpg</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400">${res.badge}</span>
+                </div>
+              </div>
+
+              <div class="px-4 pb-4 flex items-center gap-2">
+                <a
+                  href="${imgUrl}"
+                  download="${vid}-${res.key}.jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:opacity-95 text-white text-xs font-bold text-center transition-all"
+                >
+                  Open / Download
+                </a>
+                <button
+                  type="button"
+                  data-copy-url="${imgUrl}"
+                  class="copy-img-url-btn py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                >
+                  Copy URL
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        el.thumbnailsSection.querySelectorAll('.copy-img-url-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            copyUrlText(btn.dataset.copyUrl, () => {
+              const prev = btn.textContent;
+              btn.textContent = 'Copied!';
+              setTimeout(() => {
+                btn.textContent = prev;
+              }, 1400);
+            });
+          });
+        });
+      }
+
+      // Bind Events
+      el.themeToggleBtn.addEventListener('click', toggleTheme);
+
+      el.ytForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        renderThumbnails();
+      });
+
+      el.ytUrlInput.addEventListener('input', renderThumbnails);
+
+      el.clearYtBtn.addEventListener('click', () => {
+        el.ytUrlInput.value = '';
+        renderThumbnails();
+      });
+
+      initTheme();
+      renderThumbnails();
+    })();
+  </script>
+</body>
+</html>

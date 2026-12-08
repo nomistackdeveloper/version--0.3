@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Name Generator — OryoHub</title>
+  <meta name="description" content="Generate creative character names, brand and startup names, usernames, and project codenames locally in your browser on OryoHub." />
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/icon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Sticky OryoHub Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand + Home Link -->
+      <a href="https://oryohub.com" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform">
+          <img
+            src="../../assets/images/icon.svg"
+            alt="OryoHub Logo"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg style="display:none" class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="oryoGradName" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="22" stroke="url(#oryoGradName)" stroke-width="7" stroke-linecap="round" stroke-dasharray="95 35"/>
+            <path d="M16 40C20 22 44 16 54 26" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 bg-clip-text text-transparent">OryoHub</span>
+          <span class="hidden sm:inline-block text-xs font-medium text-slate-400 dark:text-slate-500 ml-1.5">/ Name Generator</span>
+        </div>
+      </a>
+
+      <!-- Right Navigation & Theme Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="https://oryohub.com"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span>All Tools</span>
+        </a>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle dark or light theme"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <!-- Title Header -->
+    <div>
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-sky-400 border border-blue-200/70 dark:border-blue-800/60 mb-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+        Creative &amp; Naming Utility
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        Name Generator
+      </h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        Generate fresh full names, startup &amp; brand names, developer handles, and project codenames in seconds.
+      </p>
+    </div>
+
+    <!-- 2-Column Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column: Generator Settings (5 cols) -->
+      <section aria-label="Name generator settings" class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">Generator Options</h2>
+          <button
+            id="resetBtn"
+            type="button"
+            class="text-xs font-semibold text-blue-600 dark:text-sky-400 hover:underline cursor-pointer"
+          >
+            Reset
+          </button>
+        </div>
+
+        <!-- Name Type -->
+        <div class="space-y-1.5">
+          <label for="categorySelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Name Category
+          </label>
+          <select
+            id="categorySelect"
+            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+          >
+            <option value="person">Full / Character Names</option>
+            <option value="brand">Brand &amp; Startup Names</option>
+            <option value="handle">Username &amp; Dev Handles</option>
+            <option value="codename">Project &amp; App Codenames</option>
+          </select>
+        </div>
+
+        <!-- Style / Vibe -->
+        <div class="space-y-1.5">
+          <label for="styleSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Style / Vibe
+          </label>
+          <select
+            id="styleSelect"
+            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+          >
+            <option value="modern">Modern &amp; Crisp</option>
+            <option value="tech">Tech &amp; Futuristic</option>
+            <option value="classic">Classic &amp; Timeless</option>
+            <option value="bold">Bold &amp; Catchy</option>
+          </select>
+        </div>
+
+        <!-- Keyword / Seed Word -->
+        <div class="space-y-1.5">
+          <label for="keywordInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Keyword or Seed Word <span class="normal-case font-normal text-slate-400">(Optional)</span>
+          </label>
+          <input
+            id="keywordInput"
+            type="text"
+            maxlength="24"
+            placeholder="e.g. oryo, pulse, nova, cloud..."
+            class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <!-- How Many Names -->
+        <div class="space-y-1.5">
+          <label for="countSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Results Per Batch
+          </label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-count="6" class="count-btn py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">6 Names</button>
+            <button type="button" data-count="12" class="count-btn py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-xs cursor-pointer">12 Names</button>
+            <button type="button" data-count="20" class="count-btn py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer">20 Names</button>
+          </div>
+        </div>
+
+        <!-- Generate Button -->
+        <div class="pt-1">
+          <button
+            id="generateBtn"
+            type="button"
+            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span>Generate Names</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: Generated Results & Saved Favorites (7 cols) -->
+      <section aria-label="Generated names" class="lg:col-span-7 space-y-6">
+        <!-- Results Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3.5">
+            <h2 id="resultsHeading" class="text-base font-bold text-slate-900 dark:text-white">Generated Names</h2>
+            <button
+              id="copyAllBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+            >
+              <span id="copyAllText">Copy All</span>
+            </button>
+          </div>
+
+          <div id="resultsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Saved Favorites Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-3.5">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Saved Favorites</h3>
+              <span id="savedCountBadge" class="text-xs font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">0</span>
+            </div>
+            <button
+              id="clearSavedBtn"
+              type="button"
+              class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer"
+            >
+              Clear Saved
+            </button>
+          </div>
+
+          <div id="savedList" class="flex flex-wrap gap-2 min-h-[32px]">
+            <span class="text-xs text-slate-400 italic">Click ★ on any generated name to save it here.</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- OryoHub Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span>Part of</span>
+        <a href="https://oryohub.com" class="font-semibold text-blue-600 dark:text-sky-400 hover:underline">OryoHub.com</a>
+        <span>• Free Browser Utilities</span>
+      </div>
+      <span>100% client-side name generation.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const WORD_BANK = {
+        firstNames: {
+          modern: ['Liam', 'Aria', 'Noah', 'Maya', 'Leo', 'Zara', 'Ethan', 'Nora', 'Owen', 'Elena', 'Lucas', 'Chloe'],
+          tech: ['Kael', 'Nova', 'Zed', 'Lyra', 'Jett', 'Vex', 'Sora', 'Neo', 'Orion', 'Coda', 'Axel', 'Pixel'],
+          classic: ['Arthur', 'Clara', 'Henry', 'Evelyn', 'Julian', 'Margaret', 'Samuel', 'Alice', 'Daniel', 'Grace', 'Oliver', 'Rose'],
+          bold: ['Rex', 'Valko', 'Blaze', 'Kira', 'Maverick', 'Soren', 'Titan', 'Riven', 'Dante', 'Storm', 'Atlas', 'Juno']
+        },
+        lastNames: {
+          modern: ['Bennett', 'Hayes', 'Brooks', 'Reed', 'Cole', 'Parker', 'Grant', 'Lane', 'Shaw', 'Foster', 'Wells', 'Ward'],
+          tech: ['Vance', 'Kovacs', 'Mercer', 'Sterling', 'Cross', 'Kerr', 'Lin', 'Sato', 'Rostova', 'Turing', 'Stark', 'Flux'],
+          classic: ['Hamilton', 'Bennett', 'Montgomery', 'Whitaker', ' Sinclair', 'Balfour', 'Fitzgerald', 'Aldridge', 'Cunningham', 'Mercer', 'Thornton', 'Crawford'],
+          bold: ['Stone', 'Vane', 'Blackwood', 'Kaine', 'Draven', 'Steel', 'Frost', 'Knight', 'Wolf', 'Valor', 'Ryder', 'Shade']
+        },
+        roots: {
+          modern: ['oryo', 'mint', 'loom', 'crest', 'haven', 'drift', 'spark', 'grove', 'kinet', 'solis', 'verve', 'brio'],
+          tech: ['byte', 'node', 'synth', 'core', 'quant', 'nexus', 'cyber', 'cloud', 'logic', 'stack', 'flux', 'hyper'],
+          classic: ['crown', 'forge', 'noble', 'heritage', 'anchor', 'monarch', 'beacon', 'pillar', 'royal', 'crest', 'guild', 'legacy'],
+          bold: ['apex', 'surge', 'blitz', 'turbo', 'vortex', 'ignite', 'zenith', 'titan', 'nova', 'alpha', 'pulse', 'hawk']
+        },
+        suffixes: {
+          modern: ['ly', 'io', 'hq', 'hub', 'lab', 'ify', 'co', 'works', 'space', 'nest', 'way', 'spot'],
+          tech: ['ai', 'dev', 'sys', 'ops', 'cloud', 'sync', 'bot', 'net', 'tech', 'code', 'db', 'x'],
+          classic: ['group', 'co', 'guild', 'press', 'works', 'house', 'hall', 'club', 'union', 'partners'],
+          bold: ['x', 'pro', 'max', 'rush', 'force', 'drop', 'vault', 'zone', 'blast', 'prime']
+        },
+        codenames: {
+          modern: ['Horizon', 'Solstice', 'Compass', 'Beacon', 'Harbor', 'Prism', 'Mosaic', 'Canvas'],
+          tech: ['Helios', 'Aether', 'Vector', 'Matrix', 'Cipher', 'Pulse', 'Quantum', 'Cobalt'],
+          classic: ['Mercury', 'Atlas', 'Vanguard', 'Sentinel', 'Odyssey', 'Pioneer', 'Olympus', 'Aurora'],
+          bold: ['Thunder', 'Falcon', 'Tempest', 'Eclipse', 'Viper', 'Phoenix', 'Cyclone', 'Titan']
+        }
+      };
+
+      const state = {
+        category: 'person',
+        style: 'modern',
+        keyword: '',
+        count: 12,
+        currentNames: [],
+        savedNames: []
+      };
+
+      const el = {
+        html: document.documentElement,
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        resetBtn: document.getElementById('resetBtn'),
+        categorySelect: document.getElementById('categorySelect'),
+        styleSelect: document.getElementById('styleSelect'),
+        keywordInput: document.getElementById('keywordInput'),
+        countBtns: document.querySelectorAll('.count-btn'),
+        generateBtn: document.getElementById('generateBtn'),
+
+        resultsHeading: document.getElementById('resultsHeading'),
+        copyAllBtn: document.getElementById('copyAllBtn'),
+        copyAllText: document.getElementById('copyAllText'),
+        resultsGrid: document.getElementById('resultsGrid'),
+
+        savedCountBadge: document.getElementById('savedCountBadge'),
+        clearSavedBtn: document.getElementById('clearSavedBtn'),
+        savedList: document.getElementById('savedList')
+      };
+
+      function initTheme() {
+        try {
+          const saved = localStorage.getItem('oryohub_theme');
+          if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            el.html.classList.add('dark');
+          }
+        } catch (_) {}
+      }
+
+      function toggleTheme() {
+        const isDark = el.html.classList.toggle('dark');
+        try {
+          localStorage.setItem('oryohub_theme', isDark ? 'dark' : 'light');
+        } catch (_) {}
+      }
+
+      function pick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)].trim();
+      }
+
+      function sanitizeKeyword(raw) {
+        return raw.trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      }
+
+      function capitalize(str) {
+        if (!str) return '';
+        return str.charAt(0).toUpperCase() + str.slice(1);
+      }
+
+      function buildSingleName() {
+        const st = state.style;
+        const kw = sanitizeKeyword(state.keyword);
+        const capKw = capitalize(kw);
+        const lowKw = kw.toLowerCase();
+
+        if (state.category === 'person') {
+          const first = capKw || pick(WORD_BANK.firstNames[st]);
+          const last = pick(WORD_BANK.lastNames[st]);
+          return `${first} ${last}`;
+        }
+
+        if (state.category === 'brand') {
+          const root = capKw || capitalize(pick(WORD_BANK.roots[st]));
+          const suf = pick(WORD_BANK.suffixes[st]);
+          const mode = Math.random();
+          if (mode < 0.5) {
+            return `${root}${capitalize(suf)}`;
+          } else if (mode < 0.8) {
+            return `${root} ${capitalize(suf)}`;
+          } else {
+            return `${capitalize(pick(WORD_BANK.roots[st]))}${root}`;
+          }
+        }
+
+        if (state.category === 'handle') {
+          const base = lowKw || pick(WORD_BANK.roots[st]);
+          const suf = pick(WORD_BANK.suffixes[st]);
+          const num = Math.floor(10 + Math.random() * 980);
+          const sep = Math.random() < 0.5 ? '_' : '';
+          const pattern = Math.random();
+          if (pattern < 0.35) return `${base}${sep}${suf}`;
+          if (pattern < 0.7) return `${base}${sep}${num}`;
+          return `${suf}${sep}${base}`;
+        }
+
+        // codename
+        const codeWord = capKw || pick(WORD_BANK.codenames[st]);
+        const tag = pick(['Core', 'One', 'Go', 'Flow', 'Lab', 'Prime', 'Edge', 'Studio']);
+        return Math.random() < 0.55 ? `${codeWord} ${tag}` : `Project ${codeWord}`;
+      }
+
+      function generateBatch() {
+        const set = new Set();
+        let guard = 0;
+        while (set.size < state.count && guard < state.count * 12) {
+          set.add(buildSingleName());
+          guard++;
+        }
+        state.currentNames = Array.from(set);
+        renderResults();
+      }
+
+      function renderResults() {
+        const titles = {
+          person: 'Generated Full Names',
+          brand: 'Generated Brand Names',
+          handle: 'Generated Handles',
+          codename: 'Generated Codenames'
+        };
+        el.resultsHeading.textContent = titles[state.category] || 'Generated Names';
+
+        el.resultsGrid.innerHTML = state.currentNames
+          .map((name) => {
+            const isSaved = state.savedNames.includes(name);
+            const starCls = isSaved
+              ? 'text-amber-500 border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40'
+              : 'text-slate-400 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:text-amber-500';
+            return `
+              <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                <span class="font-mono text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 truncate select-all">${escapeHtml(name)}</span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    data-star="${encodeURIComponent(name)}"
+                    title="Save to favorites"
+                    class="star-btn w-7 h-7 rounded-lg border ${starCls} flex items-center justify-center text-xs transition-colors cursor-pointer"
+                  >
+                    ★
+                  </button>
+                  <button
+                    type="button"
+                    data-copy="${encodeURIComponent(name)}"
+                    class="item-copy-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                  >
+                    Copy
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        el.resultsGrid.querySelectorAll('.star-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            toggleSavedName(decodeURIComponent(btn.dataset.star));
+          });
+        });
+
+        el.resultsGrid.querySelectorAll('.item-copy-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const txt = decodeURIComponent(btn.dataset.copy);
+            copyText(txt, () => {
+              const prev = btn.textContent;
+              btn.textContent = 'Copied';
+              setTimeout(() => {
+                btn.textContent = prev;
+              }, 1300);
+            });
+          });
+        });
+      }
+
+      function toggleSavedName(name) {
+        const idx = state.savedNames.indexOf(name);
+        if (idx >= 0) {
+          state.savedNames.splice(idx, 1);
+        } else {
+          state.savedNames.unshift(name);
+        }
+        renderSaved();
+        renderResults();
+      }
+
+      function renderSaved() {
+        el.savedCountBadge.textContent = String(state.savedNames.length);
+        if (!state.savedNames.length) {
+          el.savedList.innerHTML = '<span class="text-xs text-slate-400 italic">Click ★ on any generated name to save it here.</span>';
+          return;
+        }
+
+        el.savedList.innerHTML = state.savedNames
+          .map(
+            (name) => `
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200/80 dark:border-blue-800/60 font-mono text-xs font-semibold text-blue-700 dark:text-sky-300">
+                <span>${escapeHtml(name)}</span>
+                <button
+                  type="button"
+                  data-remove="${encodeURIComponent(name)}"
+                  title="Remove"
+                  class="remove-saved-btn text-slate-400 hover:text-rose-500 font-bold ml-0.5 cursor-pointer"
+                >
+                  ×
+                </button>
+              </span>
+            `
+          )
+          .join('');
+
+        el.savedList.querySelectorAll('.remove-saved-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            toggleSavedName(decodeURIComponent(btn.dataset.remove));
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function copyText(text, onDone) {
+        if (!text) return;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          if (typeof onDone === 'function') onDone();
+        } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      // Bind Events
+      el.themeToggleBtn.addEventListener('click', toggleTheme);
+      el.generateBtn.addEventListener('click', generateBatch);
+
+      el.categorySelect.addEventListener('change', (e) => {
+        state.category = e.target.value;
+        generateBatch();
+      });
+
+      el.styleSelect.addEventListener('change', (e) => {
+        state.style = e.target.value;
+        generateBatch();
+      });
+
+      el.keywordInput.addEventListener('input', (e) => {
+        state.keyword = e.target.value;
+        generateBatch();
+      });
+
+      el.countBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.count = Number(btn.dataset.count);
+          el.countBtns.forEach((b) => {
+            const active = Number(b.dataset.count) === state.count;
+            b.className = active
+              ? 'count-btn py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-xs cursor-pointer'
+              : 'count-btn py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer';
+          });
+          generateBatch();
+        });
+      });
+
+      el.copyAllBtn.addEventListener('click', () => {
+        copyText(state.currentNames.join('\n'), () => {
+          el.copyAllText.textContent = 'Copied!';
+          setTimeout(() => {
+            el.copyAllText.textContent = 'Copy All';
+          }, 1500);
+        });
+      });
+
+      el.clearSavedBtn.addEventListener('click', () => {
+        state.savedNames = [];
+        renderSaved();
+        renderResults();
+      });
+
+      el.resetBtn.addEventListener('click', () => {
+        state.category = 'person';
+        state.style = 'modern';
+        state.keyword = '';
+        state.count = 12;
+
+        el.categorySelect.value = 'person';
+        el.styleSelect.value = 'modern';
+        el.keywordInput.value = '';
+        el.countBtns.forEach((b) => {
+          const active = Number(b.dataset.count) === 12;
+          b.className = active
+            ? 'count-btn py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-xs cursor-pointer'
+            : 'count-btn py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer';
+        });
+        generateBatch();
+      });
+
+      initTheme();
+      renderSaved();
+      generateBatch();
+    })();
+  </script>
+</body>
+</html>
