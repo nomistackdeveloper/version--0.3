@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OryoHub – Free Online Calculators, Converters, Generators &amp; AI Tools</title>
-  <meta name="description" content="OryoHub offers 18+ free online web tools including BMI, Loan &amp; Salary Calculators, Image to PDF, QR Code Generator, Plagiarism Checker, and AI Tools." />
+  <meta name="description" content="OryoHub offers 24+ free online web tools including BMI, Loan &amp; Salary Calculators, Image to PDF, PDF Editor, QR Code Generator, Plagiarism Checker, and AI Tools." />
   <meta name="keywords" content="online tools, free calculators, pdf converter, qr code generator, password generator, plagiarism checker, oryohub" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://oryohub.com/index.html" />
@@ -28,13 +28,34 @@
   <!-- Global Stylesheet -->
   <link rel="stylesheet" href="assets/css/main.css" />
 
-  <!-- Google Tag Manager / Analytics -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV"></script>
+  <!-- Deferred Google Tag Manager / Analytics (loads after initial paint/interaction) -->
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag("js", new Date());
+
+    (function loadGtmDeferred() {
+      var loaded = false;
+      function injectGtm() {
+        if (loaded) return;
+        loaded = true;
+        window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.googletagmanager.com/gtm.js?id=GTM-K94ZNMXV";
+        document.head.appendChild(script);
+      }
+      ["scroll", "pointerdown", "keydown"].forEach(function (evt) {
+        window.addEventListener(evt, injectGtm, { once: true, passive: true });
+      });
+      window.addEventListener("load", function () {
+        if ("requestIdleCallback" in window) {
+          requestIdleCallback(injectGtm, { timeout: 2500 });
+        } else {
+          setTimeout(injectGtm, 1500);
+        }
+      }, { once: true });
+    })();
   </script>
 
   <!-- Google AdSense Script (Uncomment when applying/activating and replace ca-pub-XXXXXXXXXXXXXXXX with your Publisher ID) -->
@@ -77,6 +98,8 @@
         <a href="#tools-section" onclick="filterCategory('converter')" class="nav-link">Converters</a>
         <a href="#tools-section" onclick="filterCategory('generator')" class="nav-link">Generators</a>
         <a href="#tools-section" onclick="filterCategory('checker')" class="nav-link">Checkers</a>
+        <a href="#tools-section" onclick="filterCategory('office')" class="nav-link">Office</a>
+        <a href="#tools-section" onclick="filterCategory('ai')" class="nav-link">AI Tools</a>
         <a href="pages/about.html" class="nav-link">About</a>
       </nav>
 
@@ -122,7 +145,7 @@
           type="text"
           id="searchInput"
           aria-label="Search tools"
-          placeholder="Search 18+ tools (e.g., BMI, Image to PDF, QR Code, Salary)..."
+          placeholder="Search 24+ tools (e.g., BMI, Image to PDF, QR Code, Salary)..."
           class="search-input"
         />
         <button
@@ -168,19 +191,20 @@
       <!-- Category Filter Tabs -->
       <div class="filter-bar">
         <div id="categoryTabs" class="category-tabs no-scrollbar" role="tablist" aria-label="Tool categories">
-          <button type="button" data-cat="all" onclick="filterCategory('all')" class="cat-btn active">All Tools</button>
-          <button type="button" data-cat="calculator" onclick="filterCategory('calculator')" class="cat-btn">Calculators</button>
-          <button type="button" data-cat="converter" onclick="filterCategory('converter')" class="cat-btn">Converters</button>
-          <button type="button" data-cat="generator" onclick="filterCategory('generator')" class="cat-btn">Generators</button>
-          <button type="button" data-cat="checker" onclick="filterCategory('checker')" class="cat-btn">Checkers</button>
-          <button type="button" data-cat="ai" onclick="filterCategory('ai')" class="cat-btn">AI Tools</button>
+          <button type="button" role="tab" id="tab-all" aria-selected="true" aria-controls="toolsGrid" data-cat="all" onclick="filterCategory('all')" class="cat-btn active">All Tools</button>
+          <button type="button" role="tab" id="tab-calculator" aria-selected="false" aria-controls="toolsGrid" data-cat="calculator" onclick="filterCategory('calculator')" class="cat-btn">Calculators</button>
+          <button type="button" role="tab" id="tab-converter" aria-selected="false" aria-controls="toolsGrid" data-cat="converter" onclick="filterCategory('converter')" class="cat-btn">Converters</button>
+          <button type="button" role="tab" id="tab-generator" aria-selected="false" aria-controls="toolsGrid" data-cat="generator" onclick="filterCategory('generator')" class="cat-btn">Generators</button>
+          <button type="button" role="tab" id="tab-checker" aria-selected="false" aria-controls="toolsGrid" data-cat="checker" onclick="filterCategory('checker')" class="cat-btn">Checkers</button>
+          <button type="button" role="tab" id="tab-office" aria-selected="false" aria-controls="toolsGrid" data-cat="office" onclick="filterCategory('office')" class="cat-btn">Office</button>
+          <button type="button" role="tab" id="tab-ai" aria-selected="false" aria-controls="toolsGrid" data-cat="ai" onclick="filterCategory('ai')" class="cat-btn">AI Tools</button>
         </div>
 
-        <span id="toolCountLabel" class="tool-count-label">Showing 18 tools</span>
+        <span id="toolCountLabel" class="tool-count-label">Showing 24 tools</span>
       </div>
 
-      <!-- Tools Grid Container -->
-      <div id="toolsGrid" class="tools-grid"></div>
+      <!-- Tools Grid Container (aria-labelledby links to active tab) -->
+      <div id="toolsGrid" class="tools-grid" role="tabpanel" aria-labelledby="tab-all"></div>
 
       <!-- Empty Search State -->
       <div id="noResults" class="no-results hidden">
